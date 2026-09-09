@@ -4,7 +4,7 @@ set -eu
 WP_PATH=/var/www/html
 
 if [ "${1:-}" = "reset" ]; then
-	for slug in sticky-demo-article sticky-demo-sidebar sticky-demo-reveal sticky-demo-multiple; do
+	for slug in sticky-demo-article sticky-demo-sidebar sticky-demo-reveal sticky-demo-multiple sticky-demo-floating-cta sticky-demo-cookie-notice; do
 		existing_id=$(wp --path="$WP_PATH" post list \
 			--post_type=page \
 			--name="$slug" \
@@ -132,7 +132,59 @@ multiple_content=$(cat <<'EOF'
 EOF
 )
 
+floating_cta_content=$(cat <<'EOF'
+<!-- wp:heading {"level":1} -->
+<h1>Floating CTA Demo</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Scroll down at least 30% of this page to reveal the Floating CTA preset, anchored to the bottom-right corner with a minimum sticky width applied.</p>
+<!-- /wp:paragraph -->
+<!-- wp:wpwing/sticky-block {"stickyPosition":"bottom","revealMode":"scroll","scrollTriggerType":"percent","scrollTriggerPercent":30,"dismissible":true,"dismissExpiry":7,"stickyBorderRadius":8,"stickyShadow":"md","stickyExtraClass":"wpwing-pattern-floating-cta","stickyMinWidth":240} -->
+<div class="wp-block-wpwing-sticky-block" data-top-space="0" data-check-for-admin="true" data-z-index="1" data-scroll-direction="always" data-reveal-mode="scroll" data-scroll-trigger-type="percent" data-scroll-trigger-percent="30" data-sticky-shadow="md" data-sticky-extra-class="wpwing-pattern-floating-cta" data-sticky-position="bottom" data-bottom-space="0" data-dismissible="true" data-dismiss-expiry="7" data-sticky-border-radius="8" data-sticky-min-width="240"><button type="button" class="wpwing-sticky-dismiss wpwing-sticky-dismiss--right" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" fill="none"></path></svg></button><!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">Get Started</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:wpwing/sticky-block -->
+EOF
+)
+
+for section in 1 2 3 4 5 6; do
+	floating_cta_content="$floating_cta_content
+<!-- wp:paragraph -->
+<p>Filler section $section - keeps the page tall enough that a 30% scroll trigger is meaningful.</p>
+<!-- /wp:paragraph -->"
+done
+
+cookie_notice_content=$(cat <<'EOF'
+<!-- wp:heading {"level":1} -->
+<h1>Cookie Notice Bar Demo</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>The Cookie Notice Bar preset appears immediately, anchored to the bottom of the viewport.</p>
+<!-- /wp:paragraph -->
+<!-- wp:wpwing/sticky-block {"stickyPosition":"bottom","fullWidthWhenSticky":true,"dismissible":true,"dismissExpiry":30,"stickyBackground":"#1e1e1e","stickyTextColor":"#ffffff"} -->
+<div class="wp-block-wpwing-sticky-block" data-top-space="0" data-check-for-admin="true" data-z-index="1" data-scroll-direction="always" data-sticky-bg="#1e1e1e" data-sticky-text-color="#ffffff" data-full-width-when-sticky="true" data-sticky-position="bottom" data-bottom-space="0" data-dismissible="true" data-dismiss-expiry="30"><button type="button" class="wpwing-sticky-dismiss wpwing-sticky-dismiss--right" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" fill="none"></path></svg></button><!-- wp:group {"layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
+<div class="wp-block-group"><!-- wp:paragraph -->
+<p>We use cookies to improve your experience on this site. By continuing to browse, you agree to our use of cookies.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button -->
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button">Accept</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
+<!-- /wp:group --></div>
+<!-- /wp:wpwing/sticky-block -->
+<!-- wp:paragraph -->
+<p>The bar shows on load and stays dismissed for 30 days once closed.</p>
+<!-- /wp:paragraph -->
+EOF
+)
+
 ensure_page "sticky-demo-article" "Sticky Demo - Long Article" "$article_content"
 ensure_page "sticky-demo-sidebar" "Sticky Demo - Sidebar" "$sidebar_content"
 ensure_page "sticky-demo-reveal" "Sticky Demo - Reveal Triggers" "$reveal_content"
 ensure_page "sticky-demo-multiple" "Sticky Demo - Multiple Blocks" "$multiple_content"
+ensure_page "sticky-demo-floating-cta" "Sticky Demo - Floating CTA" "$floating_cta_content"
+ensure_page "sticky-demo-cookie-notice" "Sticky Demo - Cookie Notice Bar" "$cookie_notice_content"
