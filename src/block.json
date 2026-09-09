@@ -180,6 +180,14 @@
 		"stickyBorderRadius": {
 			"type": "integer",
 			"default": 0
+		},
+		"stickyMinWidth": {
+			"type": "integer",
+			"default": 0
+		},
+		"stickyMaxWidth": {
+			"type": "integer",
+			"default": 0
 		}
 	},
 	"supports": {
