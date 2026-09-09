@@ -23,7 +23,7 @@ A Gutenberg container block that sticks to the top or bottom of the viewport as 
 ### 1. Add the local domain to your hosts file
 
 ```bash
-echo "127.0.0.1 sticky-block.local" | sudo tee -a /etc/hosts
+echo "127.0.0.4 sticky-block.local" | sudo tee -a /etc/hosts
 ```
 
 ### 2. Configure the database (optional)
