@@ -39,7 +39,6 @@ version-bump: ## Update plugin metadata and rebuild assets (VERSION=x.y.z)
 .PHONY: version-bump
 
 dev: ## Start local WordPress development environment
-	docker network inspect wpwing-proxy >/dev/null 2>&1 || docker network create wpwing-proxy
 	docker compose up -d --wait db wordpress
 	docker compose run --rm wpcli
 	docker compose up -d caddy
