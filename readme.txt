@@ -5,7 +5,7 @@ Tags:              sticky, sticky block, gutenberg, block editor, fixed, pattern
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.10.0
+Stable tag:        2.11.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -43,6 +43,7 @@ Unlike CSS `position: sticky` (which only works within its parent scroll contain
 * **Sticky-state border** — add a Solid or Dashed border with custom width and color that appears only in the sticky state.
 * **Sticky-state border radius** - round the block's corners only while it is stuck.
 * **Sticky-state opacity** - make the block semi-transparent while it is stuck, for a subtle see-through floating bar.
+* **Sticky-state min/max width** - set a minimum and/or maximum width the block should hold while stuck, so a nav bar or floating button doesn't stretch or shrink to an awkward size.
 * **Full width when sticky** — instantly expand the block to span the full viewport width the moment it becomes sticky, ideal for navigation bars.
 * **Entry & exit transition** — animate the block smoothly in and out of the sticky state with Fade, Slide down, or Fade + Slide, with a configurable duration.
 * **Custom class when sticky** — add your own CSS classes to the block when it becomes sticky, for advanced theme integration.
@@ -110,6 +111,9 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 4. The block in action on the frontend in sticky (fixed) position.
 
 == Changelog ==
+
+= 2.11.0 - 10/09/2026 =
+* New: Set a minimum and/or maximum width for the block while it is sticky, in the Sticky State Styles panel - keeps a nav bar or floating button from stretching or shrinking to an awkward size once it locks into place.
 
 = 2.10.0 - 01/09/2026 =
 * New: Four ready-made patterns - Sticky Nav Bar, Cookie Notice Bar, Floating CTA, and Back to Top - insertable from the block inserter, pre-configured with sensible defaults.
