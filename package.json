@@ -14,7 +14,8 @@
 		"packages-update": "wp-scripts packages-update",
 		"test:e2e": "playwright test",
 		"test:e2e:backend": "playwright test --project=backend",
-		"start": "wp-scripts start"
+		"start": "wp-scripts start",
+		"screenshots": "node tools/screenshots.js"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.49.1",

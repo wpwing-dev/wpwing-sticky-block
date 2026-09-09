@@ -59,6 +59,12 @@ demo-reset: ## Delete and recreate sticky behavior demo pages
 	docker compose run --rm wpcli sh /docker/wordpress/demo-content.sh
 .PHONY: demo-reset
 
+screenshots: ## Capture WordPress.org listing screenshots into assets/screenshots/ and update readme.txt captions
+	$(MAKE) dev
+	$(MAKE) demo-content
+	npm run screenshots
+.PHONY: screenshots
+
 make-pot: ## Regenerate the translation template from PHP and JS source strings
 	docker compose run --rm wpcli wp i18n make-pot /var/www/html/wp-content/plugins/wpwing-sticky-block /var/www/html/wp-content/plugins/wpwing-sticky-block/languages/wpwing-sticky-block.pot --allow-root
 .PHONY: make-pot
