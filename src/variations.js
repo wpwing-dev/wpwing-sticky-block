@@ -12,7 +12,7 @@ const variations = [
 		attributes: {
 			fullWidthWhenSticky: true,
 			stickyBackground: '#ffffff',
-			stickyShadow: 'small',
+			stickyShadow: 'sm',
 			zIndex: 100,
 		},
 		innerBlocks: [
@@ -100,7 +100,7 @@ const variations = [
 			dismissible: true,
 			dismissExpiry: 7,
 			stickyBorderRadius: 8,
-			stickyShadow: 'medium',
+			stickyShadow: 'md',
 			stickyExtraClass: 'wpwing-pattern-floating-cta',
 		},
 		innerBlocks: [
@@ -130,7 +130,7 @@ const variations = [
 			scrollTriggerPercent: 20,
 			hideBeforeSticky: true,
 			stickyBorderRadius: 999,
-			stickyShadow: 'small',
+			stickyShadow: 'sm',
 			stickyExtraClass: 'wpwing-pattern-back-to-top',
 		},
 		innerBlocks: [
