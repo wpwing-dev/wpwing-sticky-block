@@ -46,6 +46,8 @@ export default function save( { attributes } ) {
 		scrollTriggerOffset,
 		stickyOpacity,
 		stickyBorderRadius,
+		stickyMinWidth,
+		stickyMaxWidth,
 	} = attributes;
 
 	// CSS vars consumed by .wpwing-sticky-dismiss; omitted at defaults so the
@@ -100,6 +102,8 @@ export default function save( { attributes } ) {
 				'data-scroll-trigger-offset': scrollTriggerOffset || undefined,
 				'data-sticky-opacity': stickyOpacity !== 100 ? stickyOpacity : undefined,
 				'data-sticky-border-radius': stickyBorderRadius || undefined,
+				'data-sticky-min-width': stickyMinWidth || undefined,
+				'data-sticky-max-width': stickyMaxWidth || undefined,
 			} ) }
 		>
 			{ dismissible && (
