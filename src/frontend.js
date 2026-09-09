@@ -69,6 +69,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		// '' means "no inline opacity" — used as the fade-in target too.
 		const opacityTarget = stickyOpacity !== 100 ? String( stickyOpacity / 100 ) : '';
 		const stickyBorderRadius = parseInt( dataEl.dataset.stickyBorderRadius ?? 0, 10 );
+		const stickyMinWidth = parseInt( dataEl.dataset.stickyMinWidth ?? 0, 10 );
+		const stickyMaxWidth = parseInt( dataEl.dataset.stickyMaxWidth ?? 0, 10 );
 
 		// Border when sticky.
 		const stickyBorderStyle = dataEl.dataset.stickyBorderStyle ?? 'none';
@@ -143,6 +145,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		function clearStickyStyles() {
 			block.style.width = '';
+			block.style.minWidth = '';
+			block.style.maxWidth = '';
 			block.style.left = '';
 			block.style.right = '';
 			block.style.bottom = '';
@@ -195,6 +199,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					if ( stickyBorderColor ) block.style.borderColor = stickyBorderColor;
 				}
 				if ( stickyBorderRadius ) block.style.borderRadius = `${ stickyBorderRadius }px`;
+				if ( stickyMinWidth ) block.style.minWidth = `${ stickyMinWidth }px`;
+				if ( stickyMaxWidth ) block.style.maxWidth = `${ stickyMaxWidth }px`;
 				if ( stickyTextColor ) block.style.color = stickyTextColor;
 				if ( hasScale ) {
 					block.style.transformOrigin = isBottomSticky ? 'bottom center' : 'top center';
@@ -380,6 +386,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				if ( stickyBorderColor ) block.style.borderColor = stickyBorderColor;
 			}
 			if ( stickyBorderRadius ) block.style.borderRadius = `${ stickyBorderRadius }px`;
+			if ( stickyMinWidth ) block.style.minWidth = `${ stickyMinWidth }px`;
+			if ( stickyMaxWidth ) block.style.maxWidth = `${ stickyMaxWidth }px`;
 			if ( stickyTextColor ) block.style.color = stickyTextColor;
 
 			// Add sticky class (applies position: fixed via CSS) and any extra classes.
