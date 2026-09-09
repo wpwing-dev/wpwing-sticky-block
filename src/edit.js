@@ -73,6 +73,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		scrollTriggerOffset,
 		stickyOpacity,
 		stickyBorderRadius,
+		stickyMinWidth,
+		stickyMaxWidth,
 	} = attributes;
 
 	const [ previewSticky, setPreviewSticky ] = useState( false );
@@ -92,6 +94,8 @@ export default function Edit( { attributes, setAttributes } ) {
 		borderWidth: stickyBorderStyle !== 'none' ? `${ stickyBorderWidth }px` : undefined,
 		borderColor: stickyBorderStyle !== 'none' && stickyBorderColor ? stickyBorderColor : undefined,
 		borderRadius: stickyBorderRadius ? `${ stickyBorderRadius }px` : undefined,
+		minWidth: stickyMinWidth ? `${ stickyMinWidth }px` : undefined,
+		maxWidth: stickyMaxWidth ? `${ stickyMaxWidth }px` : undefined,
 		opacity: stickyOpacity !== 100 ? stickyOpacity / 100 : undefined,
 		transform: stickyScale !== 100 ? `scale(${ stickyScale / 100 })` : undefined,
 	} : {};
@@ -710,6 +714,36 @@ export default function Edit( { attributes, setAttributes } ) {
 								/>
 							</PanelRow>
 						) }
+						<PanelRow>
+							<RangeControl
+								label={ __( "Min width when sticky (px)", "wpwing-sticky-block" ) }
+								value={ stickyMinWidth }
+								min={ 0 }
+								max={ 1920 }
+								onChange={ ( value ) =>
+									setAttributes( { stickyMinWidth: value ?? 0 } )
+								}
+								help={ __(
+									"Prevents the block from shrinking below this width while sticky. 0 = no minimum.",
+									"wpwing-sticky-block"
+								) }
+							/>
+						</PanelRow>
+						<PanelRow>
+							<RangeControl
+								label={ __( "Max width when sticky (px)", "wpwing-sticky-block" ) }
+								value={ stickyMaxWidth }
+								min={ 0 }
+								max={ 1920 }
+								onChange={ ( value ) =>
+									setAttributes( { stickyMaxWidth: value ?? 0 } )
+								}
+								help={ __(
+									"Caps the block's width while sticky. 0 = no maximum.",
+									"wpwing-sticky-block"
+								) }
+							/>
+						</PanelRow>
 						<PanelRow>
 							<RangeControl
 								label={ __( "Scale when sticky (%)", "wpwing-sticky-block" ) }
