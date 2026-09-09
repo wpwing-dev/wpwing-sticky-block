@@ -59,7 +59,7 @@ demo-reset: ## Delete and recreate sticky behavior demo pages
 	docker compose run --rm wpcli sh /docker/wordpress/demo-content.sh
 .PHONY: demo-reset
 
-screenshots: ## Capture WordPress.org listing screenshots into assets/screenshots/ and update readme.txt captions
+screenshots: ## Capture WordPress.org listing screenshots into wporg-assets/ and update readme.txt captions
 	$(MAKE) dev
 	$(MAKE) demo-content
 	npm run screenshots

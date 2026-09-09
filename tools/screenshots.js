@@ -7,7 +7,7 @@ const { chromium, expect } = require( '@playwright/test' );
 
 const BASE_URL = process.env.WP_BASE_URL || 'https://sticky-block.local';
 const REPO_ROOT = path.join( __dirname, '..' );
-const OUT_DIR = path.join( REPO_ROOT, 'assets/screenshots' );
+const OUT_DIR = path.join( REPO_ROOT, 'wporg-assets' );
 const README_PATH = path.join( REPO_ROOT, 'readme.txt' );
 const VIEWPORT = { width: 1280, height: 800 };
 
@@ -257,7 +257,7 @@ async function main() {
 
 	await browser.close();
 	updateReadme();
-	console.log( `\nWrote ${ SHOTS.length } screenshots to assets/screenshots/ and updated readme.txt.` );
+	console.log( `\nWrote ${ SHOTS.length } screenshots to wporg-assets/ and updated readme.txt.` );
 }
 
 main().catch( ( err ) => {
