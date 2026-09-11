@@ -6,7 +6,7 @@ BUILD_DIR   = $(DIST_DIR)/$(PLUGIN_SLUG)
 .DEFAULT_GOAL := help
 
 help: ## Show available commands
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
+	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 .PHONY: help
 
@@ -56,7 +56,7 @@ version: ## Bump version strings - usage: make version V=2.12.0
 	sed -i "s/\\(Stable tag:[[:space:]]*\\)[0-9][0-9.]*/\\1$(V)/" $(SRC_DIR)/readme.txt
 	sed -i "s/\"version\": \".*\"/\"version\": \"$(V)\"/" package.json
 	sed -i "s/\"version\": \".*\"/\"version\": \"$(V)\"/" $(SRC_DIR)/assets/src/block.json
-	npm install --package-lock-only --silent
+	python3 -c "import re,pathlib;p=pathlib.Path('package-lock.json');s=p.read_text();p.write_text(re.sub(r'(\"version\": \")[^\"]+(\")', r'\g<1>$(V)\g<2>', s, count=2))"
 	@echo "Version bumped to $(V)"
 .PHONY: version
 
