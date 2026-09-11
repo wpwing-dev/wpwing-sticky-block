@@ -1,6 +1,7 @@
 # Competitor Research - Sticky Plugins
 
-Last researched: 12-09-2026 (wordpress.org plugin API). Previous pass: 11-07-2026.
+Last researched: 12-09-2026 (wordpress.org plugin API), with a second pass the same day covering
+directory ranking mechanics, new entrants, and the WP release calendar. Previous pass: 11-07-2026.
 Refresh alongside [MARKETING-PLAN.md](MARKETING-PLAN.md) at the start of every quarter, and
 re-check any row before it is used to justify release scope in [UPDATE-PLAN.md](UPDATE-PLAN.md).
 
@@ -124,12 +125,48 @@ sidebar (our container-confined mode), floating button (Floating CTA preset), fl
 announcement (Cookie Notice Bar preset). Their combined install base is the size of the audience
 that wants one of our presets and does not know a block can do it.
 
+## Directory mechanics (second pass, 12-09-2026)
+
+How the directory ranks matters more to us than any rival's feature list, and two of its
+properties are counter-intuitive:
+
+- Search scores a text relevance match, then multiplies it by update recency, current-version
+  compatibility, active install count (logarithmic, no ceiling, the heaviest factor by a wide
+  margin), support resolution rate, and rating value.
+- **Review count is not a factor.** Two reviews and two thousand score the same. The full
+  2.5-to-5.0 rating range is worth a fraction of what installs are worth. This is why
+  `sticky-block` at 8,000 installs and 11 reviews outranks a better plugin at 10 installs, and it
+  would still outrank us at 100 reviews.
+- Multi-word queries are split into component terms, so the listing has to rank for the
+  individual words - "sticky", "header", "floating", "cookie" - not for a phrase.
+
+Practical reading: the levers we own at 10 installs are text relevance, freshness, "Tested up to",
+and support resolution rate. Everything else is downstream of install count, which compounds -
+10 to 100 is worth as much as 100 to 1,000.
+
+## New entrants
+
+A sweep of the directory for sticky, floating and sticky-block search terms returns 67 distinct
+plugins, of which exactly one was listed after 01-01-2025: `sticky-elementor` (500+ installs,
+Elementor-only, 19-06-2025). The block-level niche has had no new competitor in over 18 months.
+Nobody is racing us; the category is simply not being entered. That removes urgency from feature
+work and leaves distribution as the only clock that matters.
+
+## WordPress release calendar
+
+WP 7.2 is planned for December 2026, landing between the 16-12-2026 and 30-12-2026 release slots.
+"Tested up to the current version" is a direct ranking multiplier, so both slots are treated as
+compatibility slots in [UPDATE-PLAN.md](UPDATE-PLAN.md).
+
 ## Structural competition (not plugins)
 
-- **WordPress core.** Since WP 6.0 a top-level Group block can be set to "Sticky" position in
-  the editor. It is free, built in, and the first thing a user finds. It only works on top-level
+- **WordPress core.** Since WP 6.2 (Gutenberg 15.0) a top-level Group block can be set to
+  "Sticky" position in the editor. It is free, built in, and the first thing a user finds. It only works on top-level
   groups in themes that support it, has no offset, no styling, no triggers, and no dismissal -
-  but every piece of marketing copy we write has to answer "why not just use core sticky?"
+  but every piece of marketing copy we write has to answer "why not just use core sticky?".
+  Sticky on nested blocks remains an open Gutenberg follow-up rather than a shipped feature; if
+  core closes it, the simplest reason to install anything in this category disappears and our
+  positioning has to move to triggers, dismissal and styling that same week.
 - **Block suites.** A site already running Kadence or Essential Blocks has a sticky toggle
   somewhere in it. We cannot win that user; we can win the user who does not want a 70-block
   suite for one behavior.
@@ -161,4 +198,9 @@ Where we are behind, in order of how much it costs us:
   or a selector-based mode), because it is the only gap that separates us from a 90,000-install
   category rather than from an 8,000-install one.
 - Every other release should buy visibility, not features: readme keywords, a Playground demo,
-  translate.wordpress.org locales, screenshots, and reviews. See [MARKETING-PLAN.md](MARKETING-PLAN.md).
+  translate.wordpress.org locales, screenshots, and support resolution. See
+  [MARKETING-PLAN.md](MARKETING-PLAN.md).
+- Reviews are a conversion lever, not a ranking lever. Ask for them, but never scope a release
+  around them.
+- Nothing new has entered the block-level niche since 2025, so the cost of a slower feature
+  cadence is low. The cost of another quarter at 10 installs is not.

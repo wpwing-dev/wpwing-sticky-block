@@ -1,10 +1,12 @@
-# Update Plan - Biweekly Releases: Sept 2026 - Mar 2027 (Q4 2026 + Q1 2027)
+# Update Plan - Biweekly Releases: Sept 2026 - Jun 2027 (Q4 2026 - Q2 2027)
 
 **Target plugin:** Sticky Block for Gutenberg (`wpwing-sticky-block`)
 **Current baseline:** v2.11.0 shipped Thursday 10-09-2026 (sticky-state min/max width)
-**Cadence:** biweekly, every second Wednesday, first release 23-09-2026. 14 planned releases
-across a 6-month runway, 23-09-2026 to 24-03-2027, with one holiday release (30-12-2026) kept
+**Cadence:** biweekly, every second Wednesday, first release 23-09-2026. 21 planned releases
+across a 9-month runway, 23-09-2026 to 30-06-2027, with one holiday release (30-12-2026) kept
 deliberately small.
+**Plan revision:** extended through Q2 2027 on 12-09-2026, after a second research pass changed
+what we believe about directory ranking (section 1) and added a fixed WP 7.2 compatibility date.
 **Core objective:** free tier only. Spend this cycle buying distribution - the listing has run
 four years in the lowest install bracket while the feature set became the deepest in its niche.
 
@@ -34,6 +36,14 @@ what actually moves installs.
   feature that cannot hold that line does not ship.
 - **Every release touches the listing.** Changelog, "Tested up to", one readme keyword, and a
   screenshot when the UI changed. Freshness is a ranking input.
+- **Rank is bought with installs and freshness, not with reviews.** The directory scores a text
+  relevance match multiplied by recency of update, current-version compatibility, active install
+  count (a logarithm with no ceiling and by far the heaviest factor), support resolution rate, and
+  rating value. Review *count* is not a factor at all: two reviews and two thousand score the
+  same, and the whole 2.5-to-5.0 rating range is worth a fraction of what installs are worth.
+  That reorders this plan: reviews are a conversion lever on the listing page, not a ranking
+  lever, and the three inputs we fully control at 10 installs are text relevance, freshness, and
+  a perfect support resolution rate.
 
 ---
 
@@ -110,14 +120,22 @@ Must ship:
 
 Gate: a directory-generated language pack exists for at least one locale.
 
-### R4 - 04-11-2026 - v2.15.0 - Review prompt
+### R4 - 04-11-2026 - v2.15.0 - Review prompt and support surface
 
-Theme: the first review.
+Theme: the first review, and the support resolution rate that does affect rank.
+
+Reframed after the ranking findings in section 1: the review prompt stays, because a 0-review
+listing converts badly, but it is no longer justified as a ranking play. The support surface in
+the same release is the ranking play.
 
 Must ship:
 - One-time, permanently dismissible review prompt in the editor sidebar, after 30 days of use,
   stored per site. Never in the canvas, never on the frontend, never on unrelated admin screens
-- Support-thread follow-up habit written into the release checklist
+- A support entry point in the plugin (docs link plus forum link in the action links), so threads
+  land on our listing instead of nowhere - an unanswered thread elsewhere cannot be resolved, and
+  resolution rate is a ranking factor
+- Support-thread follow-up habit written into the release checklist: answer within 48 hours, mark
+  resolved, then ask for the review once
 
 Gate: the prompt appears once, dismisses permanently, and leaves no trace on the frontend or in
 the saved block markup.
@@ -148,9 +166,14 @@ Must ship:
 Gate: matched element sticks with the full style and trigger set; unmatched selector degrades to
 no behavior with a clear editor warning and no console error.
 
-### R7 - 16-12-2026 - v2.18.0 - Locale expansion + accessibility pass
+### R7 - 16-12-2026 - v2.18.0 - WP 7.2 compatibility + locale expansion + accessibility pass
+
+WP 7.2 is planned for December 2026, so this slot and R8 straddle it. Compatibility work takes
+priority over everything else in both slots: "tested up to the current version" is a direct
+ranking factor and the cheapest one we own.
 
 Must ship:
+- Test against WP 7.2 (beta or final, whichever exists on the day) and bump "Tested up to"
 - Two further locales through translate.wordpress.org
 - Accessibility audit of the dismiss button and sticky wrapper: focus order when a block becomes
   fixed, `aria-label` defaults, reduced-motion behavior for entry/exit transitions
@@ -160,8 +183,11 @@ Gate: no axe violations on the four presets; dismiss reachable and operable by k
 
 ### R8 - 30-12-2026 - v2.18.1 - Holiday slot
 
-Deliberately small: compatibility check against the current WP release, dependency updates,
-changelog, screenshots refresh if any UI shifted. No new behavior.
+Deliberately small: confirm WP 7.2 compatibility against the shipped release (not the beta),
+dependency updates, changelog, screenshots refresh if any UI shifted. No new behavior.
+
+Gate: "Tested up to" matches the current WP version on the day this ships. If 7.2 slipped past
+December, this becomes the slot where we verify against the release candidate and re-verify in R9.
 
 ### R9 - 13-01-2027 - v2.19.0 - Scroll progress bar
 
@@ -190,10 +216,62 @@ rivals. If we claim "under 4 KB, no jQuery" in marketing, the number has to be r
 Run the three-part gate in MARKETING-PLAN.md section 6 against real numbers and write the decision
 down here, with the numbers, whichever way it goes.
 
-### R14 - 24-03-2027 - v2.24.0 - Cycle close
+### R14 - 24-03-2027 - v2.24.0 - Q1 close and research refresh
 
-Re-run the competitor research pass, refresh COMPETITORS.md and MARKETING-PLAN.md, and write the
-next cycle's plan against whatever the install curve actually did.
+Re-run the competitor research pass, refresh COMPETITORS.md and MARKETING-PLAN.md against real
+numbers, and confirm or rewrite the Q2 slots below. Q2 scope is deliberately thinner than Q1
+scope: it is written now so the cadence never stalls, and re-decided here once the install curve
+has nine months of evidence behind it.
+
+---
+
+## 4b. Q2 2027 (provisional, re-decided at R14)
+
+The branch point is R13. Q2 runs one of two ways and the slots below are written for both.
+
+**Track A - the R13 gate passed.** Q2 builds the Pro tier's free-side groundwork: nothing is
+paywalled that is free today, and the free plugin keeps shipping.
+**Track B - the gate failed** (the expected case on current numbers). Q2 doubles down on reach
+and relevance, because that means installs are still the binding constraint.
+
+### R15 - 07-04-2027 - v2.25.0 - Second research-driven feature
+
+Track A: licensing and update infrastructure, free side only - settings surface, no gating.
+Track B: the highest-demand item from the R14 research pass, chosen from support threads and
+competitor Pro lists rather than from our own backlog.
+
+### R16 - 21-04-2027 - v2.26.0 - Directory relevance pass 2
+
+Re-test the search terms from R1 and R2 against actual rank. The directory splits multi-word
+queries into their component terms, so a name and readme that rank for "sticky" and for "header"
+separately beat one tuned to an exact phrase. Rewrite whatever underperformed. No feature work.
+
+### R17 - 05-05-2027 - v2.27.0 - WP compatibility slot
+
+Whatever core ships in the first half of 2027, including any change to core's own sticky position
+support (nested sticky is still an open Gutenberg follow-up - if core ever ships sticky on inner
+blocks, our positioning copy needs rewriting the same week).
+
+### R18 - 19-05-2027 - v2.28.0 - Preset library expansion
+
+Four more variations from real support requests and from what the single-purpose rivals sell:
+sticky sidebar CTA, floating contact button, scroll-to-top with progress, announcement bar with a
+schedule. Presets are cheap, they are keyword surface, and they are the thing screenshots sell.
+
+### R19 - 02-06-2027 - v2.29.0 - Performance and compatibility hardening
+
+Re-measure the size budget, test against the three most-installed block themes and the two most
+common page builders, and fix whatever conflicts. Conflict reports are the most common one-star
+cause in this category.
+
+### R20 - 16-06-2027 - v2.30.0 - Accessibility and i18n audit round 2
+
+Full audit against the preset library as it stands, plus locale coverage review.
+
+### R21 - 30-06-2027 - v2.31.0 - Cycle close
+
+Nine-month retrospective: installs, reviews, rank per tracked term, support resolution rate, and
+which of the two tracks we actually ran. Write the next plan against that, not against this one.
 
 ---
 
@@ -217,6 +295,12 @@ next cycle's plan against whatever the install curve actually did.
 - Watch `all-in-one-wp-sticky-anything`: same cadence as us, from a similar standing start, but
   converting it into installs faster. Whatever they are doing outside the directory is the thing
   we are not doing
-- Keep "Tested up to" current with WP point releases
+- Watch core: sticky position support on nested blocks is an open Gutenberg follow-up. Shipping
+  it would not remove our offset, trigger, dismissal or styling features, but it would remove the
+  simplest reason to install anything
+- Keep "Tested up to" current with WP point releases - it is a direct ranking factor, and WP 7.2
+  is due December 2026
+- Answer support threads within 48 hours and mark them resolved; resolution rate is a ranking
+  factor and ours is currently based on zero threads
 - Backlog, unscheduled: horizontal % positioning, multiple-block collision handling, shortcode or
   widget entry point (only if R6 selector mode proves insufficient)

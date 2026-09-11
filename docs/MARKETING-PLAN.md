@@ -26,28 +26,48 @@ wordpress.org reports installs in brackets (10+, 20+, ... 100+, 200+). Honest ta
 | Milestone | Target date | Leading indicators |
 |---|---|---|
 | 10+ installs, 1 review | Nov 2026 | listing page views > 50/week, blueprint demo live |
-| 50+ installs, 5 reviews | Jan 2027 | downloads/day > 5, first-page rank for "sticky block" |
-| 100+ installs, 10 reviews | Mar 2027 | organic installs exceed churn two months running |
+| 50+ installs, 3 reviews | Jan 2027 | downloads/day > 5, first-page rank for "sticky block" |
+| 100+ installs, 5 reviews | Mar 2027 | organic installs exceed churn two months running |
 | 300+ installs | Sep 2027 | at least one external referrer sending weekly traffic |
+
+Review targets are deliberately lower than the first draft of this plan: reviews convert visitors,
+they do not raise rank (see section 1). Install milestones are the ones to hold.
 
 Track weekly: active installs bracket, downloads/day (wordpress.org advanced stats), review count
 and average, directory search position for "sticky block", "sticky", "sticky content",
-"floating cta", support threads answered, and translate.wordpress.org locale coverage.
+"floating cta", support threads answered and resolution rate, "Tested up to" vs the current WP
+version, and translate.wordpress.org locale coverage.
 
 ---
 
 ## 1. Win the wordpress.org directory
 
-At this size, essentially every install will come from directory search. The ranking inputs we
-can move are: readme keyword relevance, active install growth rate, rating count, support thread
-resolution, freshness, and translation coverage.
+At this size, essentially every install will come from directory search. The directory scores a
+text relevance match, then multiplies it by: how recently the plugin was updated, whether it
+claims compatibility with the current WP version, active install count (a logarithm with no
+ceiling - by far the heaviest factor), support resolution rate, and rating value.
+
+Two consequences, both counter-intuitive, both confirmed on the 12-09-2026 second research pass:
+
+- **Review count is not a ranking factor.** Two reviews and two thousand score identically, and
+  the entire 2.5-to-5.0 rating range is worth a fraction of what install count is worth. Reviews
+  still matter - they are what converts a listing visit into an install - but chasing them will
+  not move rank.
+- **Installs compound.** Because the install factor is logarithmic with no ceiling, going from 10
+  to 100 installs is worth as much as going from 100 to 1,000. The first bracket is the hardest
+  and the most valuable one to cross.
+
+So the inputs we can actually move at 10 installs are: text relevance (name, short description,
+tags, readme body), freshness, current-version compatibility, and support resolution rate.
 
 ### 1a. Listing hygiene (this week, near-zero effort)
 
 - **Tags.** Current tags are `sticky, sticky block, gutenberg, block editor, fixed, patterns`.
   Only 5 tags count on wordpress.org and "gutenberg" / "block editor" are not what users search.
   Proposed: `sticky, sticky header, sticky block, floating, cookie bar`. This targets the terms
-  the 90,000-install rivals rank for plus the two presets nobody else ships free.
+  the 90,000-install rivals rank for plus the two presets nobody else ships free. Multi-word
+  queries are split into their component terms, so what matters is which individual words the
+  listing ranks for - "sticky", "header", "floating", "cookie" - not exact phrase matches.
 - **Plugin name.** "Sticky Block for Gutenberg" collides head-on with `sticky-block`'s "Sticky
   Block for Gutenberg Editor", which outranks us on every install-weighted signal. A name that
   carries a second search term - the pattern every leader in the table uses - is the single
@@ -73,14 +93,21 @@ the existing strings into translate.wordpress.org so the locale count becomes a 
 signal and the plugin appears in localized directory searches. No rival in the table has any
 language packs - this is a cheap, uncontested ranking input.
 
-### 1d. Reviews (continuous, gated at every release)
+### 1d. Support resolution rate (continuous, from R4)
 
-Zero reviews is the hardest single number to move and the one that gates everything else.
+Resolution rate *is* a ranking multiplier, it is cheap, and ours is currently undefined because we
+have had zero threads. Ship a support entry point in R4, answer within 48 hours, and mark threads
+resolved. A handful of resolved threads is worth more to rank than a handful of reviews.
+
+### 1e. Reviews (continuous - conversion, not rank)
+
+Zero reviews is the hardest single number to move. It gates conversion, not ranking.
 
 - Ask every support-thread participant, once, after their problem is resolved.
 - Add a one-time, dismissible review prompt in the editor sidebar after 30 days of use. Keep it
   to one ask, permanently dismissible, never on the frontend. Ship it in R4; it is the mechanism
-  Premio used to reach 1,196 reviews.
+  Premio used to reach 1,196 reviews. Its value to us is the listing page's social proof, not the
+  ranking formula.
 - Never ask in the block canvas or an admin notice on unrelated screens.
 
 ---
