@@ -5,7 +5,7 @@
 	"version": "2.11.0",
 	"title": "Sticky Block for Gutenberg",
 	"category": "design",
-	"keywords": ["Sticky", "Sticky Block", "WPWing"],
+	"keywords": [ "Sticky", "Sticky Block", "WPWing" ],
 	"icon": "sticky",
 	"description": "A container block that sticks to the top of the viewport as visitors scroll — with entry/exit transitions, sticky-state styles, full-width mode, and more.",
 	"attributes": {

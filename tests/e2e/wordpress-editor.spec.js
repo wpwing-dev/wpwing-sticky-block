@@ -9,7 +9,9 @@ async function login( page ) {
 }
 
 async function findDemoPageId( page ) {
-	const response = await page.request.get( '/index.php?rest_route=/wp/v2/pages&slug=sticky-demo-reveal' );
+	const response = await page.request.get(
+		'/index.php?rest_route=/wp/v2/pages&slug=sticky-demo-reveal'
+	);
 	await expect( response ).toBeOK();
 	const pages = await response.json();
 	expect( pages ).toHaveLength( 1 );
@@ -17,22 +19,36 @@ async function findDemoPageId( page ) {
 }
 
 test.describe( 'WordPress editor integration', () => {
-	test( 'opens a seeded page and exposes Sticky Block controls', async ( { page } ) => {
+	test( 'opens a seeded page and exposes Sticky Block controls', async ( {
+		page,
+	} ) => {
 		await login( page );
 		const pageId = await findDemoPageId( page );
 		await page.goto( `/wp-admin/post.php?post=${ pageId }&action=edit` );
 		await expect( page ).toHaveURL( /post\.php\?post=\d+&action=edit/ );
 		const closeGuide = page.getByRole( 'button', { name: 'Close' } );
-		if ( await closeGuide.count() ) await closeGuide.first().click();
+		if ( await closeGuide.count() ) {
+			await closeGuide.first().click();
+		}
 
 		const documentBlock = page.locator( '.wp-block-wpwing-sticky-block' );
-		const frameBlock = page.frameLocator( 'iframe[name="editor-canvas"]' ).locator( '.wp-block-wpwing-sticky-block' );
-		const block = ( await documentBlock.count() ) > 0 ? documentBlock.first() : frameBlock.first();
+		const frameBlock = page
+			.frameLocator( 'iframe[name="editor-canvas"]' )
+			.locator( '.wp-block-wpwing-sticky-block' );
+		const block =
+			( await documentBlock.count() ) > 0
+				? documentBlock.first()
+				: frameBlock.first();
 		await expect( block ).toBeVisible();
-		await expect( block ).toHaveAttribute( 'data-type', 'wpwing/sticky-block' );
+		await expect( block ).toHaveAttribute(
+			'data-type',
+			'wpwing/sticky-block'
+		);
 	} );
 
-	test( 'serves the seeded reveal page on the frontend', async ( { page } ) => {
+	test( 'serves the seeded reveal page on the frontend', async ( {
+		page,
+	} ) => {
 		const pageId = await findDemoPageId( page );
 		await page.goto( `/?page_id=${ pageId }` );
 		const block = page.locator( '.wp-block-wpwing-sticky-block' );

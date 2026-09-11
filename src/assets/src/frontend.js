@@ -11,7 +11,9 @@ const SHADOWS = {
 
 document.addEventListener( 'DOMContentLoaded', () => {
 	const blocks = document.querySelectorAll( '.wp-block-wpwing-sticky-block' );
-	if ( ! blocks.length ) return;
+	if ( ! blocks.length ) {
+		return;
+	}
 
 	// Admin bar offset is the same for every block on the page.
 	// Below 783px the admin bar is position:absolute and scrolls away with the
@@ -32,7 +34,9 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			? block
 			: block.querySelector( '[data-top-space]' );
 
-		if ( ! dataEl ) return;
+		if ( ! dataEl ) {
+			return;
+		}
 
 		// --- Read attributes ---
 		const topSpace = parseInt( dataEl.dataset.topSpace ?? 0, 10 );
@@ -41,40 +45,88 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		const scrollDirection = dataEl.dataset.scrollDirection ?? 'always';
 		const stopBefore = dataEl.dataset.stopBefore ?? '';
 		const disableOnMobile = dataEl.dataset.disableOnMobile === 'true';
-		const mobileBreakpoint = parseInt( dataEl.dataset.mobileBreakpoint ?? 768, 10 );
+		const mobileBreakpoint = parseInt(
+			dataEl.dataset.mobileBreakpoint ?? 768,
+			10
+		);
 		const disableOnDesktop = dataEl.dataset.disableOnDesktop === 'true';
-		const desktopBreakpoint = parseInt( dataEl.dataset.desktopBreakpoint ?? 1024, 10 );
-		const revealMode = dataEl.dataset.revealMode ??
-			( dataEl.dataset.hideBeforeSticky === 'true' ? 'scroll' : 'immediate' );
-		const revealDelay = Math.max( 0, parseInt( dataEl.dataset.revealDelay ?? 0, 10 ) );
+		const desktopBreakpoint = parseInt(
+			dataEl.dataset.desktopBreakpoint ?? 1024,
+			10
+		);
+		const revealMode =
+			dataEl.dataset.revealMode ??
+			( dataEl.dataset.hideBeforeSticky === 'true'
+				? 'scroll'
+				: 'immediate' );
+		const revealDelay = Math.max(
+			0,
+			parseInt( dataEl.dataset.revealDelay ?? 0, 10 )
+		);
 		const scrollTriggerType = dataEl.dataset.scrollTriggerType ?? 'pixels';
-		const scrollTriggerPercent = Math.min( 100, Math.max( 0,
-			parseInt( dataEl.dataset.scrollTriggerPercent ?? 0, 10 )
-		) );
+		const scrollTriggerPercent = Math.min(
+			100,
+			Math.max(
+				0,
+				parseInt( dataEl.dataset.scrollTriggerPercent ?? 0, 10 )
+			)
+		);
 		// Minimum scroll distance before sticking; 0 = natural trigger only.
-		const scrollTriggerOffset = parseInt( dataEl.dataset.scrollTriggerOffset ?? 0, 10 );
+		const scrollTriggerOffset = parseInt(
+			dataEl.dataset.scrollTriggerOffset ?? 0,
+			10
+		);
 		// 'viewport' (position:fixed, default) or 'container' (position:sticky within parent).
 		const stickyMode = dataEl.dataset.stickyMode ?? 'viewport';
 
 		// Sticky-state styles (only present when non-default).
 		const stickyBg = dataEl.dataset.stickyBg ?? '';
 		const stickyShadow = SHADOWS[ dataEl.dataset.stickyShadow ] ?? '';
-		const stickyPaddingTop = parseInt( dataEl.dataset.stickyPaddingTop ?? 0, 10 );
-		const stickyPaddingBottom = parseInt( dataEl.dataset.stickyPaddingBottom ?? 0, 10 );
-		const stickyPaddingLeft = parseInt( dataEl.dataset.stickyPaddingLeft ?? 0, 10 );
-		const stickyPaddingRight = parseInt( dataEl.dataset.stickyPaddingRight ?? 0, 10 );
+		const stickyPaddingTop = parseInt(
+			dataEl.dataset.stickyPaddingTop ?? 0,
+			10
+		);
+		const stickyPaddingBottom = parseInt(
+			dataEl.dataset.stickyPaddingBottom ?? 0,
+			10
+		);
+		const stickyPaddingLeft = parseInt(
+			dataEl.dataset.stickyPaddingLeft ?? 0,
+			10
+		);
+		const stickyPaddingRight = parseInt(
+			dataEl.dataset.stickyPaddingRight ?? 0,
+			10
+		);
 		const stickyTextColor = dataEl.dataset.stickyTextColor ?? '';
-		const fullWidthWhenSticky = dataEl.dataset.fullWidthWhenSticky === 'true';
-		const stickyOpacity = parseInt( dataEl.dataset.stickyOpacity ?? 100, 10 );
+		const fullWidthWhenSticky =
+			dataEl.dataset.fullWidthWhenSticky === 'true';
+		const stickyOpacity = parseInt(
+			dataEl.dataset.stickyOpacity ?? 100,
+			10
+		);
 		// '' means "no inline opacity" — used as the fade-in target too.
-		const opacityTarget = stickyOpacity !== 100 ? String( stickyOpacity / 100 ) : '';
-		const stickyBorderRadius = parseInt( dataEl.dataset.stickyBorderRadius ?? 0, 10 );
-		const stickyMinWidth = parseInt( dataEl.dataset.stickyMinWidth ?? 0, 10 );
-		const stickyMaxWidth = parseInt( dataEl.dataset.stickyMaxWidth ?? 0, 10 );
+		const opacityTarget =
+			stickyOpacity !== 100 ? String( stickyOpacity / 100 ) : '';
+		const stickyBorderRadius = parseInt(
+			dataEl.dataset.stickyBorderRadius ?? 0,
+			10
+		);
+		const stickyMinWidth = parseInt(
+			dataEl.dataset.stickyMinWidth ?? 0,
+			10
+		);
+		const stickyMaxWidth = parseInt(
+			dataEl.dataset.stickyMaxWidth ?? 0,
+			10
+		);
 
 		// Border when sticky.
 		const stickyBorderStyle = dataEl.dataset.stickyBorderStyle ?? 'none';
-		const stickyBorderWidth = parseInt( dataEl.dataset.stickyBorderWidth ?? 1, 10 );
+		const stickyBorderWidth = parseInt(
+			dataEl.dataset.stickyBorderWidth ?? 1,
+			10
+		);
 		const stickyBorderColor = dataEl.dataset.stickyBorderColor ?? '';
 		const hasBorder = stickyBorderStyle !== 'none';
 
@@ -86,39 +138,53 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		// Transition (entry + exit).
 		const stickyTransition = dataEl.dataset.stickyTransition ?? 'none';
-		const stickyTransitionDuration = parseInt( dataEl.dataset.stickyTransitionDuration ?? 300, 10 );
-		const stickyTransitionEasing = dataEl.dataset.stickyTransitionEasing ?? 'ease';
-		const useSlide = stickyTransition === 'slide' || stickyTransition === 'fade-slide';
-		const useFade = stickyTransition === 'fade' || stickyTransition === 'fade-slide';
+		const stickyTransitionDuration = parseInt(
+			dataEl.dataset.stickyTransitionDuration ?? 300,
+			10
+		);
+		const stickyTransitionEasing =
+			dataEl.dataset.stickyTransitionEasing ?? 'ease';
+		const useSlide =
+			stickyTransition === 'slide' || stickyTransition === 'fade-slide';
+		const useFade =
+			stickyTransition === 'fade' || stickyTransition === 'fade-slide';
 		// Reduced-motion visitors get the final state with no animation.
-		const hasTransition = stickyTransition !== 'none' && ! prefersReducedMotion;
+		const hasTransition =
+			stickyTransition !== 'none' && ! prefersReducedMotion;
 
 		const stickyScale = parseInt( dataEl.dataset.stickyScale ?? 100, 10 );
 		const scaleVal = stickyScale / 100;
 		const hasScale = stickyScale !== 100;
 
 		// --- Feature 6: show only after scrolling ---
-		const hideBeforeSticky = revealMode === 'scroll' || revealMode === 'delay';
+		const hideBeforeSticky =
+			revealMode === 'scroll' || revealMode === 'delay';
 
 		// --- Feature 8: sticky position (top / bottom) ---
 		const stickyPosition = dataEl.dataset.stickyPosition ?? 'top';
 		const isBottomSticky = stickyPosition === 'bottom';
 		const bottomSpace = parseInt( dataEl.dataset.bottomSpace ?? 0, 10 );
 		// Slide direction is reversed for bottom-sticky.
-		const slideInitial = isBottomSticky ? 'translateY(100%)' : 'translateY(-100%)';
+		const slideInitial = isBottomSticky
+			? 'translateY(100%)'
+			: 'translateY(-100%)';
 
 		// --- Dismissible (close button + optional remembered dismissal) ---
 		const dismissible = dataEl.dataset.dismissible === 'true';
 		const dismissExpiry = parseInt( dataEl.dataset.dismissExpiry ?? 0, 10 );
 		// Session-only when expiry is 0, otherwise persist across visits.
-		const dismissStore = dismissExpiry === 0 ? window.sessionStorage : window.localStorage;
-		const dismissKey = `wpwing-sticky-dismissed:${ block.id || `${ location.pathname }#${ index }` }`;
+		const dismissStore =
+			dismissExpiry === 0 ? window.sessionStorage : window.localStorage;
+		const dismissKey = `wpwing-sticky-dismissed:${
+			block.id || `${ location.pathname }#${ index }`
+		}`;
 
 		if ( dismissible ) {
 			try {
 				const raw = dismissStore.getItem( dismissKey );
 				if ( raw ) {
-					const stillHidden = dismissExpiry === 0 || Date.now() < parseInt( raw, 10 );
+					const stillHidden =
+						dismissExpiry === 0 || Date.now() < parseInt( raw, 10 );
 					if ( stillHidden ) {
 						block.style.display = 'none';
 						return;
@@ -138,8 +204,12 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		// Feature 9: active when viewport is within the enabled range.
 		function isActive() {
 			const w = window.innerWidth;
-			if ( disableOnMobile && w < mobileBreakpoint ) return false;
-			if ( disableOnDesktop && w > desktopBreakpoint ) return false;
+			if ( disableOnMobile && w < mobileBreakpoint ) {
+				return false;
+			}
+			if ( disableOnDesktop && w > desktopBreakpoint ) {
+				return false;
+			}
 			return true;
 		}
 
@@ -174,36 +244,65 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		// do not apply here.
 		if ( stickyMode === 'container' ) {
 			if ( isBottomSticky ) {
-				block.style.setProperty( '--sticky-bottom', `${ bottomSpace }px` );
+				block.style.setProperty(
+					'--sticky-bottom',
+					`${ bottomSpace }px`
+				);
 			} else {
 				block.style.setProperty( '--sticky-top', `${ offset }px` );
 			}
 			block.style.setProperty( '--sticky-z-index', String( zIndex ) );
 			block.classList.add( 'is-not-sticky' );
-			if ( isActive() ) block.classList.add( 'is-mode-container' );
+			if ( isActive() ) {
+				block.classList.add( 'is-mode-container' );
+			}
 
 			let stuck = false;
 			let containerTicking = false;
 			let containerDismissed = false;
 
 			function applyStuckStyles() {
-				if ( stickyBg ) block.style.backgroundColor = stickyBg;
-				if ( stickyShadow ) block.style.boxShadow = stickyShadow;
-				if ( stickyPaddingTop ) block.style.paddingTop = `${ stickyPaddingTop }px`;
-				if ( stickyPaddingBottom ) block.style.paddingBottom = `${ stickyPaddingBottom }px`;
-				if ( stickyPaddingLeft ) block.style.paddingLeft = `${ stickyPaddingLeft }px`;
-				if ( stickyPaddingRight ) block.style.paddingRight = `${ stickyPaddingRight }px`;
+				if ( stickyBg ) {
+					block.style.backgroundColor = stickyBg;
+				}
+				if ( stickyShadow ) {
+					block.style.boxShadow = stickyShadow;
+				}
+				if ( stickyPaddingTop ) {
+					block.style.paddingTop = `${ stickyPaddingTop }px`;
+				}
+				if ( stickyPaddingBottom ) {
+					block.style.paddingBottom = `${ stickyPaddingBottom }px`;
+				}
+				if ( stickyPaddingLeft ) {
+					block.style.paddingLeft = `${ stickyPaddingLeft }px`;
+				}
+				if ( stickyPaddingRight ) {
+					block.style.paddingRight = `${ stickyPaddingRight }px`;
+				}
 				if ( hasBorder ) {
 					block.style.borderStyle = stickyBorderStyle;
 					block.style.borderWidth = `${ stickyBorderWidth }px`;
-					if ( stickyBorderColor ) block.style.borderColor = stickyBorderColor;
+					if ( stickyBorderColor ) {
+						block.style.borderColor = stickyBorderColor;
+					}
 				}
-				if ( stickyBorderRadius ) block.style.borderRadius = `${ stickyBorderRadius }px`;
-				if ( stickyMinWidth ) block.style.minWidth = `${ stickyMinWidth }px`;
-				if ( stickyMaxWidth ) block.style.maxWidth = `${ stickyMaxWidth }px`;
-				if ( stickyTextColor ) block.style.color = stickyTextColor;
+				if ( stickyBorderRadius ) {
+					block.style.borderRadius = `${ stickyBorderRadius }px`;
+				}
+				if ( stickyMinWidth ) {
+					block.style.minWidth = `${ stickyMinWidth }px`;
+				}
+				if ( stickyMaxWidth ) {
+					block.style.maxWidth = `${ stickyMaxWidth }px`;
+				}
+				if ( stickyTextColor ) {
+					block.style.color = stickyTextColor;
+				}
 				if ( hasScale ) {
-					block.style.transformOrigin = isBottomSticky ? 'bottom center' : 'top center';
+					block.style.transformOrigin = isBottomSticky
+						? 'bottom center'
+						: 'top center';
 					block.style.transform = `scale(${ scaleVal })`;
 				}
 				block.style.opacity = opacityTarget;
@@ -224,7 +323,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					// Pinned at the sticky edge (or being carried away by the parent's
 					// far edge) and at least partially on screen.
 					shouldStick = isBottomSticky
-						? rect.bottom >= window.innerHeight - bottomSpace - 0.5 &&
+						? rect.bottom >=
+								window.innerHeight - bottomSpace - 0.5 &&
 						  rect.top < window.innerHeight
 						: rect.top <= offset + 0.5 && rect.bottom > 0;
 				}
@@ -234,16 +334,30 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					applyStuckStyles();
 					block.classList.remove( 'is-not-sticky' );
 					block.classList.add( 'is-sticky' );
-					if ( isBottomSticky ) block.classList.add( 'is-sticky--bottom' );
-					if ( extraClasses.length ) extraClasses.forEach( ( cls ) => block.classList.add( cls ) );
-					block.dispatchEvent( new CustomEvent( 'wpwing:sticky', { bubbles: true } ) );
+					if ( isBottomSticky ) {
+						block.classList.add( 'is-sticky--bottom' );
+					}
+					if ( extraClasses.length ) {
+						extraClasses.forEach( ( cls ) =>
+							block.classList.add( cls )
+						);
+					}
+					block.dispatchEvent(
+						new CustomEvent( 'wpwing:sticky', { bubbles: true } )
+					);
 				} else if ( ! shouldStick && stuck ) {
 					stuck = false;
 					clearStickyStyles();
 					block.classList.remove( 'is-sticky', 'is-sticky--bottom' );
 					block.classList.add( 'is-not-sticky' );
-					if ( extraClasses.length ) extraClasses.forEach( ( cls ) => block.classList.remove( cls ) );
-					block.dispatchEvent( new CustomEvent( 'wpwing:unsticky', { bubbles: true } ) );
+					if ( extraClasses.length ) {
+						extraClasses.forEach( ( cls ) =>
+							block.classList.remove( cls )
+						);
+					}
+					block.dispatchEvent(
+						new CustomEvent( 'wpwing:unsticky', { bubbles: true } )
+					);
 				}
 
 				containerTicking = false;
@@ -257,26 +371,41 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			}
 
 			if ( dismissible ) {
-				const dismissBtn = block.querySelector( '.wpwing-sticky-dismiss' );
+				const dismissBtn = block.querySelector(
+					'.wpwing-sticky-dismiss'
+				);
 				if ( dismissBtn ) {
 					dismissBtn.addEventListener( 'click', () => {
 						containerDismissed = true;
 						try {
 							dismissStore.setItem(
 								dismissKey,
-								dismissExpiry === 0 ? '1' : String( Date.now() + dismissExpiry * 86400000 )
+								dismissExpiry === 0
+									? '1'
+									: String(
+											Date.now() +
+												dismissExpiry * 86400000
+									  )
 							);
 						} catch {
 							// storage unavailable — dismissal just won't persist
 						}
 						block.style.display = 'none';
-						block.dispatchEvent( new CustomEvent( 'wpwing:dismiss', { bubbles: true } ) );
+						block.dispatchEvent(
+							new CustomEvent( 'wpwing:dismiss', {
+								bubbles: true,
+							} )
+						);
 					} );
 				}
 			}
 
-			window.addEventListener( 'scroll', onContainerScroll, { passive: true } );
-			window.addEventListener( 'resize', onContainerScroll, { passive: true } );
+			window.addEventListener( 'scroll', onContainerScroll, {
+				passive: true,
+			} );
+			window.addEventListener( 'resize', onContainerScroll, {
+				passive: true,
+			} );
 			containerUpdate();
 			return;
 		}
@@ -292,7 +421,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 		// divTop is the scroll position at which the block leaves its natural position.
 		// It's a `let` so the resize handler can recalculate it after layout reflows.
-		let divTop = block.getBoundingClientRect().top + window.scrollY - offset;
+		let divTop =
+			block.getBoundingClientRect().top + window.scrollY - offset;
 
 		// Write CSS custom properties once — scroll handler only toggles a class.
 		if ( isBottomSticky ) {
@@ -370,34 +500,64 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			// Anchor scaling to the stuck edge so a shrunk block stays flush with the
 			// viewport instead of pulling away and leaving a gap.
 			if ( hasScale ) {
-				block.style.transformOrigin = isBottomSticky ? 'bottom center' : 'top center';
+				block.style.transformOrigin = isBottomSticky
+					? 'bottom center'
+					: 'top center';
 			}
 
 			// Sticky-state styles.
-			if ( stickyBg ) block.style.backgroundColor = stickyBg;
-			if ( stickyShadow ) block.style.boxShadow = stickyShadow;
-			if ( stickyPaddingTop ) block.style.paddingTop = `${ stickyPaddingTop }px`;
-			if ( stickyPaddingBottom ) block.style.paddingBottom = `${ stickyPaddingBottom }px`;
-			if ( stickyPaddingLeft ) block.style.paddingLeft = `${ stickyPaddingLeft }px`;
-			if ( stickyPaddingRight ) block.style.paddingRight = `${ stickyPaddingRight }px`;
+			if ( stickyBg ) {
+				block.style.backgroundColor = stickyBg;
+			}
+			if ( stickyShadow ) {
+				block.style.boxShadow = stickyShadow;
+			}
+			if ( stickyPaddingTop ) {
+				block.style.paddingTop = `${ stickyPaddingTop }px`;
+			}
+			if ( stickyPaddingBottom ) {
+				block.style.paddingBottom = `${ stickyPaddingBottom }px`;
+			}
+			if ( stickyPaddingLeft ) {
+				block.style.paddingLeft = `${ stickyPaddingLeft }px`;
+			}
+			if ( stickyPaddingRight ) {
+				block.style.paddingRight = `${ stickyPaddingRight }px`;
+			}
 			if ( hasBorder ) {
 				block.style.borderStyle = stickyBorderStyle;
 				block.style.borderWidth = `${ stickyBorderWidth }px`;
-				if ( stickyBorderColor ) block.style.borderColor = stickyBorderColor;
+				if ( stickyBorderColor ) {
+					block.style.borderColor = stickyBorderColor;
+				}
 			}
-			if ( stickyBorderRadius ) block.style.borderRadius = `${ stickyBorderRadius }px`;
-			if ( stickyMinWidth ) block.style.minWidth = `${ stickyMinWidth }px`;
-			if ( stickyMaxWidth ) block.style.maxWidth = `${ stickyMaxWidth }px`;
-			if ( stickyTextColor ) block.style.color = stickyTextColor;
+			if ( stickyBorderRadius ) {
+				block.style.borderRadius = `${ stickyBorderRadius }px`;
+			}
+			if ( stickyMinWidth ) {
+				block.style.minWidth = `${ stickyMinWidth }px`;
+			}
+			if ( stickyMaxWidth ) {
+				block.style.maxWidth = `${ stickyMaxWidth }px`;
+			}
+			if ( stickyTextColor ) {
+				block.style.color = stickyTextColor;
+			}
 
 			// Add sticky class (applies position: fixed via CSS) and any extra classes.
 			block.classList.remove( 'is-not-sticky' );
 			block.classList.add( 'is-sticky' );
-			if ( isBottomSticky ) block.classList.add( 'is-sticky--bottom' );
-			if ( extraClasses.length ) extraClasses.forEach( ( cls ) => block.classList.add( cls ) );
+			if ( isBottomSticky ) {
+				block.classList.add( 'is-sticky--bottom' );
+			}
+			if ( extraClasses.length ) {
+				extraClasses.forEach( ( cls ) => block.classList.add( cls ) );
+			}
 			isSticky = true;
 
-			block.dispatchEvent( new CustomEvent( 'wpwing:sticky', { bubbles: true } ) );
+			block.dispatchEvent(
+				new CustomEvent( 'wpwing:sticky', { bubbles: true } )
+			);
 
 			// Animate entry: set initial state → force reflow → set transition → animate to rest.
 			// Scale is composed into the same transform property as slide to avoid overriding it.
@@ -406,7 +566,9 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					hasScale ? `scale(${ scaleVal })` : '',
 					useSlide ? slideInitial : '',
 				].filter( Boolean );
-				if ( initParts.length ) block.style.transform = initParts.join( ' ' );
+				if ( initParts.length ) {
+					block.style.transform = initParts.join( ' ' );
+				}
 				if ( useFade ) {
 					block.style.opacity = '0';
 				} else {
@@ -417,17 +579,31 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				block.getBoundingClientRect();
 
 				const transProps = [];
-				if ( useSlide ) transProps.push( `transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }` );
-				if ( useFade ) transProps.push( `opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }` );
+				if ( useSlide ) {
+					transProps.push(
+						`transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
+					);
+				}
+				if ( useFade ) {
+					transProps.push(
+						`opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
+					);
+				}
 				block.style.transition = transProps.join( ', ' );
 
 				requestAnimationFrame( () => {
-					block.style.transform = hasScale ? `scale(${ scaleVal })` : '';
+					block.style.transform = hasScale
+						? `scale(${ scaleVal })`
+						: '';
 					// Fade-in lands on the configured sticky opacity, not always full.
-					if ( useFade ) block.style.opacity = opacityTarget;
+					if ( useFade ) {
+						block.style.opacity = opacityTarget;
+					}
 				} );
 			} else {
-				if ( hasScale ) block.style.transform = `scale(${ scaleVal })`;
+				if ( hasScale ) {
+					block.style.transform = `scale(${ scaleVal })`;
+				}
 				block.style.opacity = opacityTarget;
 			}
 		}
@@ -435,37 +611,64 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		function removeSticky() {
 			isSticky = false;
 
-			block.dispatchEvent( new CustomEvent( 'wpwing:unsticky', { bubbles: true } ) );
+			block.dispatchEvent(
+				new CustomEvent( 'wpwing:unsticky', { bubbles: true } )
+			);
 
 			if ( hasTransition ) {
 				// Animate exit: transition to the hidden state, then clean up after.
 				const transProps = [];
-				if ( useSlide ) transProps.push( `transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }` );
+				if ( useSlide ) {
+					transProps.push(
+						`transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
+					);
+				}
 				// Animate scale back to identity on fade-only exit so it doesn't persist until cleanup.
-				if ( hasScale && ! useSlide ) transProps.push( `transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }` );
-				if ( useFade ) transProps.push( `opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }` );
+				if ( hasScale && ! useSlide ) {
+					transProps.push(
+						`transform ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
+					);
+				}
+				if ( useFade ) {
+					transProps.push(
+						`opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
+					);
+				}
 				block.style.transition = transProps.join( ', ' );
 
 				requestAnimationFrame( () => {
 					if ( useSlide ) {
 						// Keep scale during the slide-out so the transform doesn't snap.
-						block.style.transform = hasScale ? `scale(${ scaleVal }) ${ slideInitial }` : slideInitial;
+						block.style.transform = hasScale
+							? `scale(${ scaleVal }) ${ slideInitial }`
+							: slideInitial;
 					} else if ( hasScale ) {
 						block.style.transform = '';
 					}
-					if ( useFade ) block.style.opacity = '0';
+					if ( useFade ) {
+						block.style.opacity = '0';
+					}
 				} );
 
 				// After the animation ends, remove the class and clear all inline styles.
 				// +50 ms buffer so cleanup is never visible before the animation finishes.
 				exitTimer = setTimeout( () => {
 					exitTimer = null;
-					if ( spacer ) { spacer.remove(); spacer = null; }
+					if ( spacer ) {
+						spacer.remove();
+						spacer = null;
+					}
 					clearStickyStyles();
 					block.classList.remove( 'is-sticky' );
 					block.classList.add( 'is-not-sticky' );
-					if ( isBottomSticky ) block.classList.remove( 'is-sticky--bottom' );
-					if ( extraClasses.length ) extraClasses.forEach( ( cls ) => block.classList.remove( cls ) );
+					if ( isBottomSticky ) {
+						block.classList.remove( 'is-sticky--bottom' );
+					}
+					if ( extraClasses.length ) {
+						extraClasses.forEach( ( cls ) =>
+							block.classList.remove( cls )
+						);
+					}
 					// Feature 6: re-hide once back in natural position.
 					if ( hideBeforeSticky ) {
 						block.style.visibility = 'hidden';
@@ -473,12 +676,21 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					}
 				}, stickyTransitionDuration + 50 );
 			} else {
-				if ( spacer ) { spacer.remove(); spacer = null; }
+				if ( spacer ) {
+					spacer.remove();
+					spacer = null;
+				}
 				clearStickyStyles();
 				block.classList.remove( 'is-sticky' );
 				block.classList.add( 'is-not-sticky' );
-				if ( isBottomSticky ) block.classList.remove( 'is-sticky--bottom' );
-				if ( extraClasses.length ) extraClasses.forEach( ( cls ) => block.classList.remove( cls ) );
+				if ( isBottomSticky ) {
+					block.classList.remove( 'is-sticky--bottom' );
+				}
+				if ( extraClasses.length ) {
+					extraClasses.forEach( ( cls ) =>
+						block.classList.remove( cls )
+					);
+				}
 				// Feature 6: re-hide once back in natural position.
 				if ( hideBeforeSticky ) {
 					block.style.visibility = 'hidden';
@@ -498,10 +710,12 @@ document.addEventListener( 'DOMContentLoaded', () => {
 
 			// max() so the offset can only delay sticking, never fire while the
 			// block is still in view above its natural position.
-			const pageScrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-			const scrollTrigger = scrollTriggerType === 'percent'
-				? pageScrollHeight * scrollTriggerPercent / 100
-				: scrollTriggerOffset;
+			const pageScrollHeight =
+				document.documentElement.scrollHeight - window.innerHeight;
+			const scrollTrigger =
+				scrollTriggerType === 'percent'
+					? ( pageScrollHeight * scrollTriggerPercent ) / 100
+					: scrollTriggerOffset;
 			const belowTrigger = scrollY >= Math.max( divTop, scrollTrigger );
 			const directionOk = scrollDirection === 'always' || scrollingUp;
 
@@ -512,7 +726,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				if ( isBottomSticky ) {
 					// Bottom sticky: stop when stopEl approaches the sticky block from below.
 					const stopTop = stopEl.getBoundingClientRect().top;
-					if ( stopTop <= window.innerHeight - bottomSpace - block.offsetHeight ) {
+					if (
+						stopTop <=
+						window.innerHeight - bottomSpace - block.offsetHeight
+					) {
 						stopReached = true;
 					}
 				} else {
@@ -524,7 +741,11 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			}
 
 			const shouldStick =
-				revealReady && belowTrigger && isActive() && directionOk && ! stopReached;
+				revealReady &&
+				belowTrigger &&
+				isActive() &&
+				directionOk &&
+				! stopReached;
 
 			if ( shouldStick && ! isSticky ) {
 				applySticky();
@@ -548,7 +769,8 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			// exitTimer being set means the block is still position:fixed mid-animation,
 			// so getBoundingClientRect() would return the fixed position, not the natural one.
 			if ( ! isSticky && exitTimer === null ) {
-				divTop = block.getBoundingClientRect().top + window.scrollY - offset;
+				divTop =
+					block.getBoundingClientRect().top + window.scrollY - offset;
 			}
 			onScroll();
 		}
@@ -562,14 +784,23 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					try {
 						dismissStore.setItem(
 							dismissKey,
-							dismissExpiry === 0 ? '1' : String( Date.now() + dismissExpiry * 86400000 )
+							dismissExpiry === 0
+								? '1'
+								: String(
+										Date.now() + dismissExpiry * 86400000
+								  )
 						);
 					} catch {
 						// storage unavailable — dismissal just won't persist
 					}
-					if ( spacer ) { spacer.remove(); spacer = null; }
+					if ( spacer ) {
+						spacer.remove();
+						spacer = null;
+					}
 					block.style.display = 'none';
-					block.dispatchEvent( new CustomEvent( 'wpwing:dismiss', { bubbles: true } ) );
+					block.dispatchEvent(
+						new CustomEvent( 'wpwing:dismiss', { bubbles: true } )
+					);
 				} );
 			}
 		}
@@ -578,7 +809,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		window.addEventListener( 'resize', onResize, { passive: true } );
 		// Recalculate divTop once all images and embeds have loaded — DOMContentLoaded
 		// fires before late-loading assets shift the page layout.
-		window.addEventListener( 'load', onResize, { once: true, passive: true } );
+		window.addEventListener( 'load', onResize, {
+			once: true,
+			passive: true,
+		} );
 		// Lazy-loaded images, embeds, and expanding accordions shift the trigger
 		// point after `load` — watch the page height and recalculate.
 		if ( 'ResizeObserver' in window ) {

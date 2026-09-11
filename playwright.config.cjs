@@ -12,7 +12,8 @@ module.exports = defineConfig( {
 				browserName: 'chromium',
 				headless: true,
 				launchOptions: {
-					executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+					executablePath:
+						process.env.CHROME_PATH || '/usr/bin/google-chrome',
 					args: [ '--no-sandbox', '--disable-dev-shm-usage' ],
 				},
 			},
@@ -21,12 +22,14 @@ module.exports = defineConfig( {
 			name: 'backend',
 			testMatch: '**/wordpress-editor.spec.js',
 			use: {
-				baseURL: process.env.WP_BASE_URL || 'https://sticky-block.local',
+				baseURL:
+					process.env.WP_BASE_URL || 'https://sticky-block.local',
 				browserName: 'chromium',
 				headless: true,
 				ignoreHTTPSErrors: true,
 				launchOptions: {
-					executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+					executablePath:
+						process.env.CHROME_PATH || '/usr/bin/google-chrome',
 					args: [ '--no-sandbox', '--disable-dev-shm-usage' ],
 				},
 			},

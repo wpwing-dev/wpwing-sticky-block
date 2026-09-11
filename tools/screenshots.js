@@ -26,10 +26,14 @@ async function login( page ) {
 }
 
 async function getItem( page, type, slug ) {
-	const res = await page.request.get( `${ BASE_URL }/index.php?rest_route=/wp/v2/${ type }&slug=${ slug }` );
+	const res = await page.request.get(
+		`${ BASE_URL }/index.php?rest_route=/wp/v2/${ type }&slug=${ slug }`
+	);
 	const [ item ] = await res.json();
 	if ( ! item ) {
-		throw new Error( `No published ${ type } found with slug "${ slug }". Run "make demo-content" first.` );
+		throw new Error(
+			`No published ${ type } found with slug "${ slug }". Run "make demo-content" first.`
+		);
 	}
 	return item;
 }
@@ -54,7 +58,9 @@ async function selectStickyBlockAndOpenSidebar( page, frame ) {
 	const block = frame.locator( '.wp-block-wpwing-sticky-block' ).first();
 	await block.waitFor();
 	await block.click();
-	const selectParent = page.locator( 'button[aria-label^="Select parent block"]' );
+	const selectParent = page.locator(
+		'button[aria-label^="Select parent block"]'
+	);
 	if ( await selectParent.isVisible() ) {
 		await selectParent.click();
 	}
@@ -62,7 +68,11 @@ async function selectStickyBlockAndOpenSidebar( page, frame ) {
 	if ( ! ( await sidebar.isVisible() ) ) {
 		await page.locator( 'button[aria-label="Settings"]' ).click();
 	}
-	await page.locator( '.interface-interface-skeleton__sidebar button[data-tab-id$="edit-post/block"]' ).click();
+	await page
+		.locator(
+			'.interface-interface-skeleton__sidebar button[data-tab-id$="edit-post/block"]'
+		)
+		.click();
 	return block;
 }
 
@@ -84,12 +94,18 @@ async function screenshotAround( page, selector, filePath, padding = 40 ) {
 
 // Scrolls in steps until `selector` carries the is-sticky class (or maxScroll is reached),
 // rather than pre-computing a scroll offset for each demo page's own layout and reveal mode.
-async function scrollUntilStuck( page, selector, { maxScroll = 20000, step = 250, nth = 0 } = {} ) {
+async function scrollUntilStuck(
+	page,
+	selector,
+	{ maxScroll = 20000, step = 250, nth = 0 } = {}
+) {
 	const locator = page.locator( selector ).nth( nth );
 	for ( let y = 0; y <= maxScroll; y += step ) {
 		await page.evaluate( ( scrollY ) => window.scrollTo( 0, scrollY ), y );
 		await page.waitForTimeout( 120 );
-		const stuck = await locator.evaluate( ( el ) => el.classList.contains( 'is-sticky' ) ).catch( () => false );
+		const stuck = await locator
+			.evaluate( ( el ) => el.classList.contains( 'is-sticky' ) )
+			.catch( () => false );
 		if ( stuck ) {
 			return true;
 		}
@@ -100,19 +116,26 @@ async function scrollUntilStuck( page, selector, { maxScroll = 20000, step = 250
 const SHOTS = [
 	{
 		file: 'screenshot-1.png',
-		caption: 'Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.',
+		caption:
+			'Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.',
 		context: 'admin',
 		capture: async ( page ) => {
-			await page.goto( `${ BASE_URL }/wp-admin/post-new.php?post_type=page` );
+			await page.goto(
+				`${ BASE_URL }/wp-admin/post-new.php?post_type=page`
+			);
 			await dismissWelcomeGuide( page );
 			await page.locator( 'button[aria-label="Block Inserter"]' ).click();
-			const search = page.locator( '.block-editor-inserter__search input[type="search"]' );
+			const search = page.locator(
+				'.block-editor-inserter__search input[type="search"]'
+			);
 			await search.waitFor();
 			await search.fill( 'sticky' );
 			// The results list re-renders a couple of times after fill (debounce + async
 			// search) - wait for it to settle on just the 5 sticky-related items rather
 			// than screenshotting an intermediate state (e.g. the full default block list).
-			const items = page.locator( '.block-editor-block-types-list__item' );
+			const items = page.locator(
+				'.block-editor-block-types-list__item'
+			);
 			await expect( items ).toHaveCount( 5 );
 			await items.filter( { hasText: 'Back to Top' } ).waitFor();
 			const panel = page.locator( '.block-editor-inserter__menu' );
@@ -121,18 +144,23 @@ const SHOTS = [
 	},
 	{
 		file: 'screenshot-2.png',
-		caption: 'A sticky block with inner content, previewing its sticky-state styles in the editor.',
+		caption:
+			'A sticky block with inner content, previewing its sticky-state styles in the editor.',
 		context: 'admin',
 		capture: async ( page ) => {
 			const item = await getItem( page, 'pages', 'sticky-demo-article' );
-			await page.goto( `${ BASE_URL }/wp-admin/post.php?post=${ item.id }&action=edit` );
+			await page.goto(
+				`${ BASE_URL }/wp-admin/post.php?post=${ item.id }&action=edit`
+			);
 			await dismissWelcomeGuide( page );
 			const frame = page.frameLocator( 'iframe[name="editor-canvas"]' );
 			// The block renders its plain (unstuck) look by default - flip the "Preview
 			// sticky styles in editor" toggle so the screenshot shows the actual sticky
 			// background/padding/shadow/dismiss-button design, not a bare white box.
 			const block = await selectStickyBlockAndOpenSidebar( page, frame );
-			await page.locator( 'text=Preview sticky styles in editor' ).click();
+			await page
+				.locator( 'text=Preview sticky styles in editor' )
+				.click();
 			await page.waitForTimeout( 300 );
 			await block.screenshot( { path: shotPath( 'screenshot-2.png' ) } );
 		},
@@ -144,12 +172,18 @@ const SHOTS = [
 		context: 'admin',
 		capture: async ( page ) => {
 			const item = await getItem( page, 'pages', 'sticky-demo-article' );
-			await page.goto( `${ BASE_URL }/wp-admin/post.php?post=${ item.id }&action=edit` );
+			await page.goto(
+				`${ BASE_URL }/wp-admin/post.php?post=${ item.id }&action=edit`
+			);
 			await dismissWelcomeGuide( page );
 			const frame = page.frameLocator( 'iframe[name="editor-canvas"]' );
 			await selectStickyBlockAndOpenSidebar( page, frame );
-			const sidebar = page.locator( '.interface-interface-skeleton__sidebar' );
-			await sidebar.screenshot( { path: shotPath( 'screenshot-3.png' ) } );
+			const sidebar = page.locator(
+				'.interface-interface-skeleton__sidebar'
+			);
+			await sidebar.screenshot( {
+				path: shotPath( 'screenshot-3.png' ),
+			} );
 		},
 	},
 	{
@@ -180,33 +214,55 @@ const SHOTS = [
 			// The columns block is short, so a full-viewport shot is mostly empty space
 			// and footer once scrolled far enough to trigger - crop to the columns area,
 			// which still shows the sticky sidebar alongside its article context.
-			await page.locator( '.wp-block-columns' ).first().screenshot( { path: shotPath( 'screenshot-5.png' ) } );
+			await page
+				.locator( '.wp-block-columns' )
+				.first()
+				.screenshot( { path: shotPath( 'screenshot-5.png' ) } );
 		},
 	},
 	{
 		file: 'screenshot-6.png',
-		caption: 'The Floating CTA preset stuck in the corner of the viewport, widened to a minimum sticky width.',
+		caption:
+			'The Floating CTA preset stuck in the corner of the viewport, widened to a minimum sticky width.',
 		context: 'front',
 		capture: async ( page ) => {
-			const item = await getItem( page, 'pages', 'sticky-demo-floating-cta' );
+			const item = await getItem(
+				page,
+				'pages',
+				'sticky-demo-floating-cta'
+			);
 			await page.goto( item.link );
 			const selector = '.wp-block-wpwing-sticky-block';
 			await page.locator( selector ).waitFor( { state: 'attached' } );
 			await scrollUntilStuck( page, selector );
-			await screenshotAround( page, selector, shotPath( 'screenshot-6.png' ) );
+			await screenshotAround(
+				page,
+				selector,
+				shotPath( 'screenshot-6.png' )
+			);
 		},
 	},
 	{
 		file: 'screenshot-7.png',
-		caption: 'The Cookie Notice Bar preset stuck at the bottom of the viewport with a dismiss button.',
+		caption:
+			'The Cookie Notice Bar preset stuck at the bottom of the viewport with a dismiss button.',
 		context: 'front',
 		capture: async ( page ) => {
-			const item = await getItem( page, 'pages', 'sticky-demo-cookie-notice' );
+			const item = await getItem(
+				page,
+				'pages',
+				'sticky-demo-cookie-notice'
+			);
 			await page.goto( item.link );
 			const selector = '.wp-block-wpwing-sticky-block';
 			await page.locator( selector ).waitFor( { state: 'attached' } );
 			await scrollUntilStuck( page, selector );
-			await screenshotAround( page, selector, shotPath( 'screenshot-7.png' ), 80 );
+			await screenshotAround(
+				page,
+				selector,
+				shotPath( 'screenshot-7.png' ),
+				80
+			);
 		},
 	},
 	{
@@ -218,7 +274,10 @@ const SHOTS = [
 			const item = await getItem( page, 'pages', 'sticky-demo-multiple' );
 			await page.goto( item.link );
 			const selector = '.wp-block-wpwing-sticky-block';
-			await page.locator( selector ).first().waitFor( { state: 'attached' } );
+			await page
+				.locator( selector )
+				.first()
+				.waitFor( { state: 'attached' } );
 			// Scrolling past the second (bottom) block's trigger also keeps the first stuck.
 			await scrollUntilStuck( page, selector, { nth: 1 } );
 			await page.screenshot( { path: shotPath( 'screenshot-8.png' ) } );
@@ -228,12 +287,19 @@ const SHOTS = [
 
 function updateReadme() {
 	const readme = fs.readFileSync( README_PATH, 'utf8' );
-	const list = SHOTS.map( ( shot, i ) => `${ i + 1 }. ${ shot.caption }` ).join( '\n' );
+	const list = SHOTS.map(
+		( shot, i ) => `${ i + 1 }. ${ shot.caption }`
+	).join( '\n' );
 	const pattern = /== Screenshots ==\n\n(?:\d+\..*\n)*\n/;
 	if ( ! pattern.test( readme ) ) {
-		throw new Error( 'Could not find a "== Screenshots ==" section in readme.txt to update.' );
+		throw new Error(
+			'Could not find a "== Screenshots ==" section in readme.txt to update.'
+		);
 	}
-	const updated = readme.replace( pattern, () => `== Screenshots ==\n\n${ list }\n\n` );
+	const updated = readme.replace(
+		pattern,
+		() => `== Screenshots ==\n\n${ list }\n\n`
+	);
 	fs.writeFileSync( README_PATH, updated );
 }
 
@@ -244,20 +310,34 @@ async function main() {
 		executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
 		args: [ '--no-sandbox', '--disable-dev-shm-usage' ],
 	} );
-	const adminPage = await ( await browser.newContext( { viewport: VIEWPORT, ignoreHTTPSErrors: true } ) ).newPage();
-	const frontPage = await ( await browser.newContext( { viewport: VIEWPORT, ignoreHTTPSErrors: true } ) ).newPage();
+	const adminPage = await (
+		await browser.newContext( {
+			viewport: VIEWPORT,
+			ignoreHTTPSErrors: true,
+		} )
+	).newPage();
+	const frontPage = await (
+		await browser.newContext( {
+			viewport: VIEWPORT,
+			ignoreHTTPSErrors: true,
+		} )
+	).newPage();
 	await login( adminPage );
 
 	for ( const shot of SHOTS ) {
 		const page = shot.context === 'front' ? frontPage : adminPage;
-		process.stdout.write( `Capturing ${ shot.file } (${ shot.caption })... ` );
+		process.stdout.write(
+			`Capturing ${ shot.file } (${ shot.caption })... `
+		);
 		await shot.capture( page );
 		console.log( 'done' );
 	}
 
 	await browser.close();
 	updateReadme();
-	console.log( `\nWrote ${ SHOTS.length } screenshots to wporg-assets/ and updated readme.txt.` );
+	console.log(
+		`\nWrote ${ SHOTS.length } screenshots to wporg-assets/ and updated readme.txt.`
+	);
 }
 
 main().catch( ( err ) => {

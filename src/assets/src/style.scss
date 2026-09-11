@@ -12,17 +12,18 @@
 
 .wp-block-wpwing-sticky-block.is-sticky {
 	position: fixed;
-	top: var(--sticky-top, 0px);
+	top: var(--sticky-top, 0);
 	z-index: var(--sticky-z-index, 1);
 }
 
 .wp-block-wpwing-sticky-block.is-sticky.is-sticky--bottom {
 	top: auto;
-	bottom: var(--sticky-bottom, 0px);
+	bottom: var(--sticky-bottom, 0);
 }
 
 // Container mode: CSS sticky confines the block to its parent. The .is-sticky
-// variant outranks the position:fixed rule above, so the fixed styles never apply.
+// variant outranks the position:fixed rule above, so the fixed styles never
+// apply.
 .wp-block-wpwing-sticky-block.is-mode-container,
 .wp-block-wpwing-sticky-block.is-mode-container.is-sticky {
 	position: sticky;
