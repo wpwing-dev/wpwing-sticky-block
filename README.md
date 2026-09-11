@@ -52,7 +52,7 @@ npm run build
 make dev
 ```
 
-Docker starts MySQL, WordPress, WP-CLI, and Caddy. The plugin source, compiled build, documentation, and entry file are bind-mounted into WordPress, so changes are available without rebuilding the containers.
+Docker starts MySQL, WordPress, WP-CLI, and Caddy. The `src/` directory is bind-mounted as the plugin directory into WordPress, so changes are available without rebuilding the containers.
 
 Open:
 
@@ -68,7 +68,7 @@ On the first visit, the browser may warn about Caddy's local certificate. Run `m
 npm run start
 ```
 
-The block is compiled to `build/` and recompiled on every file change. Activate the plugin in WordPress and the changes are live immediately.
+The block is compiled to `src/assets/public/` and recompiled on every file change. Activate the plugin in WordPress and the changes are live immediately.
 
 Stop the stack with `make dev-stop`. To remove the containers and database volume, run `make env-reset`.
 
@@ -83,7 +83,8 @@ Stop the stack with `make dev-stop`. To remove the containers and database volum
 | `make test-e2e-backend` | Run WordPress backend Playwright tests |
 | `make lint-js` | Lint JavaScript |
 | `make lint-css` | Lint CSS |
-| `make version-bump VERSION=x.y.z` | Update plugin metadata and rebuild assets |
+| `make version V=x.y.z` | Bump version strings across the plugin |
+| `make check` | Verify version strings are consistent |
 | `make caddy-trust` | Trust Caddy's local HTTPS certificate |
 | `make dev-stop` | Stop the Docker services |
 | `make env-reset` | Stop services and remove Docker volumes |
@@ -104,7 +105,6 @@ On startup, WP-CLI creates four ready-to-test pages if they do not already exist
 |---|---|
 | `npm run start` | Start the dev build watcher |
 | `npm run build` | Production build |
-| `npm run dist` | Production build + plugin zip into `dist/` |
 | `npm run lint:js` | Lint JavaScript with ESLint |
 | `npm run lint:css` | Lint SCSS with Stylelint |
 | `npm run format` | Auto-format files |
@@ -115,21 +115,31 @@ On startup, WP-CLI creates four ready-to-test pages if they do not already exist
 ## Project structure
 
 ```
-├── src/                    - block source
-│   ├── block.json          - block metadata and attributes
-│   ├── index.js            - block registration
-│   ├── edit.js             - block editor UI and sidebar controls
-│   ├── save.js             - saved markup
-│   ├── frontend.js         - sticky logic (plain JS, no jQuery)
-│   ├── editor.scss         - editor-only styles
-│   └── style.scss          - frontend styles
-├── build/                  - compiled output (committed)
-├── docs/                   - in-plugin documentation page
-├── dist/                   - release zip (git-ignored)
-├── docker/                 - Caddy and WordPress bootstrap configuration
-├── docker-compose.yml      - local WordPress development stack
-├── Makefile                - Docker convenience commands
-└── wpwing-sticky-block.php - plugin entry point
+├── src/                        - everything the plugin ships
+│   ├── wpwing-sticky-block.php - plugin entry point
+│   ├── readme.txt              - wordpress.org listing
+│   ├── docs/                   - in-plugin documentation page
+│   ├── languages/              - translation files
+│   └── assets/
+│       ├── src/                - block source
+│       │   ├── block.json      - block metadata and attributes
+│       │   ├── index.js        - block registration
+│       │   ├── edit.js         - block editor UI and sidebar controls
+│       │   ├── save.js         - saved markup
+│       │   ├── frontend.js     - sticky logic (plain JS, no jQuery)
+│       │   ├── variations.js   - preset block variations
+│       │   ├── editor.scss     - editor-only styles
+│       │   └── style.scss      - frontend styles
+│       ├── public/             - compiled output (git-ignored)
+│       └── blueprints/         - WordPress Playground blueprint
+├── docs/                       - competitor, update, and marketing plans
+├── dist/                       - release zip (git-ignored)
+├── docker/                     - Caddy and WordPress bootstrap configuration
+├── tests/                      - Playwright specs and static fixtures
+├── tools/                      - screenshot capture for the wordpress.org listing
+├── .distignore                 - paths excluded from the release zip
+├── docker-compose.yml          - local WordPress development stack
+└── Makefile                    - build, release, and Docker commands
 ```
 
 ---
@@ -137,7 +147,7 @@ On startup, WP-CLI creates four ready-to-test pages if they do not already exist
 ## Building a release zip
 
 ```bash
-npm run dist
+make dist
 ```
 
-The zip is written to `dist/wpwing-sticky-block.zip`. It contains only distributable files - no `src/`, `node_modules/`, or dev config.
+The zip is written to `dist/wpwing-sticky-block.zip`. It stages `src/` through `.distignore`, so the block sources and the Playground blueprint are left out - only `assets/public/` ships.

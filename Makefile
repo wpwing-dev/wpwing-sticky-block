@@ -1,3 +1,8 @@
+PLUGIN_SLUG = wpwing-sticky-block
+SRC_DIR     = src
+DIST_DIR    = dist
+BUILD_DIR   = $(DIST_DIR)/$(PLUGIN_SLUG)
+
 .DEFAULT_GOAL := help
 
 help: ## Show available commands
@@ -12,9 +17,22 @@ build: ## Build the block assets
 assets: build ## Build the block assets (alias for build)
 .PHONY: assets
 
-dist: ## Build the plugin distribution zip
-	npm run dist
+dist: clean-build build ## Build the distributable plugin zip into dist/
+	mkdir -p $(BUILD_DIR)
+	rsync -r --exclude-from=.distignore $(SRC_DIR)/ $(BUILD_DIR)/
+	cd $(DIST_DIR) && zip -qr $(PLUGIN_SLUG).zip $(PLUGIN_SLUG)/
+	rm -rf $(BUILD_DIR)
+	unzip -t $(DIST_DIR)/$(PLUGIN_SLUG).zip > /dev/null
+	@echo "Built: $(DIST_DIR)/$(PLUGIN_SLUG).zip"
 .PHONY: dist
+
+clean-build: ## Remove the staging build dir
+	rm -rf $(BUILD_DIR)
+.PHONY: clean-build
+
+clean: ## Remove the entire dist directory
+	rm -rf $(DIST_DIR)
+.PHONY: clean
 
 test-e2e: ## Run all Playwright tests
 	npm run test:e2e
@@ -32,11 +50,25 @@ lint-css: ## Lint CSS
 	npm run lint:css
 .PHONY: lint-css
 
-version-bump: ## Update plugin metadata and rebuild assets (VERSION=x.y.z)
-	@if [ -z "$(VERSION)" ]; then echo "Usage: make version-bump VERSION=x.y.z"; exit 1; fi
-	node scripts/version-bump.js "$(VERSION)"
-	npm run build
-.PHONY: version-bump
+version: ## Bump version strings - usage: make version V=2.12.0
+	@[ -n "$(V)" ] || (echo "Usage: make version V=2.12.0" && exit 1)
+	sed -i "s/\\(Version:[[:space:]]*\\)[0-9][0-9.]*/\\1$(V)/" $(SRC_DIR)/$(PLUGIN_SLUG).php
+	sed -i "s/\\(Stable tag:[[:space:]]*\\)[0-9][0-9.]*/\\1$(V)/" $(SRC_DIR)/readme.txt
+	sed -i "s/\"version\": \".*\"/\"version\": \"$(V)\"/" package.json
+	sed -i "s/\"version\": \".*\"/\"version\": \"$(V)\"/" $(SRC_DIR)/assets/src/block.json
+	npm install --package-lock-only --silent
+	@echo "Version bumped to $(V)"
+.PHONY: version
+
+check: ## Verify version strings are consistent across all files
+	@V=$$(grep 'Version:' $(SRC_DIR)/$(PLUGIN_SLUG).php | grep -o '[0-9]\+\.[0-9]\+\.[0-9]\+' | head -1); \
+	echo "Checking version $$V ..."; \
+	errors=0; \
+	grep -q "\"version\": \"$$V\"" package.json                        || { echo "  FAIL: version in package.json"; errors=1; }; \
+	grep -q "\"version\": \"$$V\"" $(SRC_DIR)/assets/src/block.json     || { echo "  FAIL: version in block.json"; errors=1; }; \
+	grep -qP "Stable tag:\\s+$$V" $(SRC_DIR)/readme.txt                   || { echo "  FAIL: Stable tag in readme.txt"; errors=1; }; \
+	[ $$errors -eq 0 ] && echo "  All version strings match $$V" || exit 1
+.PHONY: check
 
 dev: ## Start local WordPress development environment
 	docker compose up -d --wait db wordpress

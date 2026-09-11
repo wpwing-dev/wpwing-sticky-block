@@ -1,0 +1,11 @@
+# Paths are relative to src/ - `make dist` stages src/ into the zip through this list.
+# Everything outside src/ (tooling, docker, tests, docs) is already excluded by being outside it.
+
+# Block sources; only the compiled assets/public/ output ships
+assets/src/
+
+# WordPress Playground blueprint, used by the wordpress.org listing rather than the plugin
+assets/blueprints/
+
+*.map
+.DS_Store

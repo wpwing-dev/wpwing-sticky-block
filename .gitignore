@@ -10,8 +10,8 @@ coverage
 test-results
 playwright-report
 
-# Compiled binary addons (https://nodejs.org/api/addons.html)
-build/
+# Compiled block assets
+/src/assets/public/
 
 # Dependency directories
 node_modules/

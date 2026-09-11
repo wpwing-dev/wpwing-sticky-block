@@ -19,7 +19,7 @@
 
 if ( ! function_exists( 'wpwing_sticky_block_init' ) ) {
 	function wpwing_sticky_block_init(): void {
-		register_block_type( __DIR__ . '/build' );
+		register_block_type( __DIR__ . '/assets/public' );
 	}
 	add_action( 'init', 'wpwing_sticky_block_init' );
 }

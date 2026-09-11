@@ -36,11 +36,7 @@ services:
             $$_SERVER['HTTPS'] = 'on';
         }
     volumes:
-      - ./src:/var/www/html/wp-content/plugins/wpwing-sticky-block/src
-      - ./build:/var/www/html/wp-content/plugins/wpwing-sticky-block/build
-      - ./docs:/var/www/html/wp-content/plugins/wpwing-sticky-block/docs
-      - ./languages:/var/www/html/wp-content/plugins/wpwing-sticky-block/languages
-      - ./wpwing-sticky-block.php:/var/www/html/wp-content/plugins/wpwing-sticky-block/wpwing-sticky-block.php
+      - ./src:/var/www/html/wp-content/plugins/wpwing-sticky-block
       - wp_data:/var/www/html
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost/wp-login.php"]
@@ -58,11 +54,7 @@ services:
       wordpress:
         condition: service_healthy
     volumes:
-      - ./src:/var/www/html/wp-content/plugins/wpwing-sticky-block/src
-      - ./build:/var/www/html/wp-content/plugins/wpwing-sticky-block/build
-      - ./docs:/var/www/html/wp-content/plugins/wpwing-sticky-block/docs
-      - ./languages:/var/www/html/wp-content/plugins/wpwing-sticky-block/languages
-      - ./wpwing-sticky-block.php:/var/www/html/wp-content/plugins/wpwing-sticky-block/wpwing-sticky-block.php
+      - ./src:/var/www/html/wp-content/plugins/wpwing-sticky-block
       - ./docker/wordpress:/docker/wordpress:ro
       - wp_data:/var/www/html
     environment:
