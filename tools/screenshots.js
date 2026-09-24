@@ -306,15 +306,19 @@ function updateReadme() {
 async function main() {
 	fs.mkdirSync( OUT_DIR, { recursive: true } );
 
-	const chromeExecutable =
-		process.env.CHROME_PATH ||
-		( fs.existsSync( '/usr/bin/google-chrome' )
-			? '/usr/bin/google-chrome'
-			: fs.existsSync(
-					'/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome'
-			  )
-			? '/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome'
-			: undefined );
+	let chromeExecutable = process.env.CHROME_PATH;
+	if ( ! chromeExecutable ) {
+		if ( fs.existsSync( '/usr/bin/google-chrome' ) ) {
+			chromeExecutable = '/usr/bin/google-chrome';
+		} else if (
+			fs.existsSync(
+				'/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome'
+			)
+		) {
+			chromeExecutable =
+				'/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome';
+		}
+	}
 
 	const browser = await chromium.launch( {
 		executablePath: chromeExecutable,
