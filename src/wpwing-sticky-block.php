@@ -24,6 +24,17 @@ if ( ! function_exists( 'wpwing_sticky_block_init' ) ) {
 	add_action( 'init', 'wpwing_sticky_block_init' );
 }
 
+if ( ! function_exists( 'wpwing_sticky_block_action_links' ) ) {
+	function wpwing_sticky_block_action_links( array $links ): array {
+		$demo_link = '<a href="https://playground.wordpress.net/?plugin=wpwing-sticky-block" target="_blank" rel="noopener noreferrer">'
+			. esc_html__( 'Live Demo', 'wpwing-sticky-block' )
+			. '</a>';
+		array_unshift( $links, $demo_link );
+		return $links;
+	}
+	add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'wpwing_sticky_block_action_links' );
+}
+
 if ( ! function_exists( 'wpwing_sticky_block_row_meta' ) ) {
 	function wpwing_sticky_block_row_meta( array $links, string $file ): array {
 		if ( plugin_basename( __FILE__ ) === $file ) {
