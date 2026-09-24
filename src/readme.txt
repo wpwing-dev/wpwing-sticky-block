@@ -116,28 +116,28 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 
 == Changelog ==
 
-= 2.11.0 - 10-09-2026 =
+= 2.11.0 - 2026-09-10 =
 * New: Set a minimum and/or maximum width for the block while it is sticky, in the Sticky State Styles panel - keeps a nav bar or floating button from stretching or shrinking to an awkward size once it locks into place.
 
-= 2.10.0 - 01-09-2026 =
+= 2.10.0 - 2026-09-01 =
 * New: Four ready-made patterns - Sticky Nav Bar, Cookie Notice Bar, Floating CTA, and Back to Top - insertable from the block inserter, pre-configured with sensible defaults.
 * New: Spanish, French, and German translations for the editor UI.
 
-= 2.9.0 - 25-08-2026 =
+= 2.9.0 - 2026-08-25 =
 * New: Choose when the block is revealed - immediately, after scrolling, or after a time delay.
 * New: Set the scroll trigger in pixels or as a percentage of the page, useful for back-to-top buttons and floating CTAs.
 
-= 2.8.0 - 19-07-2026 =
+= 2.8.0 - 2026-07-19 =
 * New: "Within parent container" sticky mode - the block stays sticky only while its parent container is in view, then scrolls away with it. Build a sidebar that follows the reader alongside a long article and stops at the end of the section - no code, no overlap with the content below.
 * New: Pick the mode per block in the Sticky Options panel. The default "Whole page" mode behaves exactly as before, so existing blocks are unaffected.
 * Improvement: Settings that only make sense in whole-page mode (reveal triggers, scroll direction, stop-before element, full width, and transitions) now step aside while container mode is selected, with a short note explaining why - the parent's edges already decide when the block sticks and releases.
 * Fix: Blocks with a dismiss button enabled never actually stuck - a stylesheet rule that positions the close button was silently overriding the sticky positioning, so the block scrolled away with the page. Dismissible blocks now stick correctly in both modes.
 
-= 2.7.0 - 12-07-2026 =
+= 2.7.0 - 2026-07-12 =
 * New: Style the dismiss button - pick the icon color, background color, and size of the close button so it fits your design instead of the default grey ×.
 * New: Preview sticky styles without leaving the editor - a new eye toggle in the block toolbar (also available in the Sticky State Styles panel) applies your sticky-state background, text color, shadow, border, padding, opacity, and scale to the block in the canvas.
 
-= 2.6.0 - 05-07-2026 =
+= 2.6.0 - 2026-07-05 =
 * New: Choose how far the visitor must scroll before the block sticks. Set a pixel distance in the Behavior panel and the block waits until then - ideal for bars that should appear only after the intro has scrolled by.
 * New: Set the block's opacity while it is sticky - a subtle see-through effect for floating bars that lets the page show through.
 * New: Round the block's corners while it is sticky with a new border radius control - perfect companion to the sticky background and shadow.
@@ -145,19 +145,19 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 * Fix: For logged-in users on screens between 600 and 782 pixels wide, the block sat too far from the top because it reserved space for the admin toolbar - but at those sizes the toolbar scrolls away with the page. The offset now applies only where the toolbar is actually fixed.
 * Fix: Lazy-loaded images, embeds, and expanding sections could silently shift the page after load and make the block stick at the wrong scroll position. The trigger point is now recalculated automatically whenever the page layout changes.
 
-= 2.5.0 - 28-06-2026 =
+= 2.5.0 - 2026-06-28 =
 * New: Add a close button so visitors can dismiss the block, and optionally remember that choice for a set number of days. The missing piece for cookie bars and floating CTAs - now built with no code.
 * Fix: Turning on "Full width when sticky" could push a thin horizontal scrollbar onto the page and nudge the layout sideways the moment the block stuck. The bar now spans the visible width exactly, with no overflow or shift.
 * Fix: The plugin now honours the visitor's "reduce motion" system setting. When that setting is on, the block snaps cleanly into and out of its sticky position instead of fading or sliding - more comfortable for people sensitive to movement.
 * Fix: When using the scale effect, the block now stays anchored to the edge it sticks to as it shrinks, instead of drifting away and leaving a small gap.
 
-= 2.4.0 - 21-06-2026 =
+= 2.4.0 - 2026-06-21 =
 * New: A popular design pattern is a logo or nav bar that shrinks slightly once the visitor starts scrolling - it signals that the header has switched modes without any jarring jump. You can now build this without writing a line of CSS: set a scale percentage in the block settings and the block smoothly reduces in size the moment it becomes sticky.
 * New: You can now choose how your transition animation feels, not just how long it takes. Pick from five motion curves - a gentle ease in, a soft ease out, or a steady linear pace - to match the animation to the mood of your site.
 * New: If you are a developer building on top of this plugin, the block now announces when it sticks and when it releases. You can listen for those moments in JavaScript and react to them - useful for triggering analytics, syncing other animations, or updating navigation state elsewhere on the page.
 * Fix: When using a scale combined with a fade transition, the block would briefly snap back to its original size at the very end of the exit animation. It now smoothly returns to full size as it fades out, so the transition looks clean from start to finish.
 
-= 2.3.0 - 14-06-2026 =
+= 2.3.0 - 2026-06-14 =
 * New: Your sticky block can now lock to the bottom of the viewport instead of the top. Cookie consent bars, floating chat widgets, and mobile call-to-action strips all belong at the bottom — now you can build them without any custom code.
 * New: A new "Show only after scrolling" toggle hides the block entirely at page load and reveals it only after the user has scrolled past it. Pair it with an entry transition for a smooth appear effect — ideal for back-to-top buttons and floating CTAs.
 * New: You can now disable sticky behaviour on desktop — the counterpart to the existing mobile disable. Handy for elements that only make sense as floating buttons on small screens.
@@ -165,7 +165,7 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 * Fix: Resizing the window during the exit animation could corrupt the scroll trigger point, causing the block to snap straight back into sticky position. The trigger is now only recalculated once the block has fully returned to its natural position.
 * Fix: The transition control in the editor was still labelled "Entry transition" even though it has driven both entry and exit animations since version 2.2.0.
 
-= 2.2.0 - 07-06-2026 =
+= 2.2.0 - 2026-06-07 =
 * New: Your sticky bar now animates out the same way it came in. If you chose a Fade or Slide entry, the exit now matches — no more jarring snap when the block leaves the sticky position.
 * New: You can now control the spacing on all four sides of your sticky block, not just the top. Handy when your sticky nav feels cramped once it locks to the screen.
 * New: Add a border that only appears when your block is stuck — a clean way to draw a visual line between a sticky header and the content scrolling beneath it. Choose Solid or Dashed, set a thickness and a color.

@@ -1,7 +1,7 @@
 # Competitor Research - Sticky Plugins
 
-Last researched: 12-09-2026 (wordpress.org plugin API), with a second pass the same day covering
-directory ranking mechanics, new entrants, and the WP release calendar. Previous pass: 11-07-2026.
+Last researched: 2026-09-12 (wordpress.org plugin API), with a second pass the same day covering
+directory ranking mechanics, new entrants, and the WP release calendar. Previous pass: 2026-07-11.
 Refresh alongside [MARKETING-PLAN.md](MARKETING-PLAN.md) at the start of every quarter, and
 re-check any row before it is used to justify release scope in [UPDATE-PLAN.md](UPDATE-PLAN.md).
 
@@ -11,12 +11,12 @@ re-check any row before it is used to justify release scope in [UPDATE-PLAN.md](
 
 - Active installs: fewer than 10 (the directory reports the bracket as 0)
 - Rating: none - 0 reviews
-- Version: 2.11.0, released 10-09-2026
-- Listed since: 30-06-2022
+- Version: 2.11.0, released 2026-09-10
+- Listed since: 2022-06-30
 - Tested up to: 7.1 (current). Requires WP 5.8, PHP 7.4
 - Positioning: Gutenberg-native container block, `position: fixed` with scroll detection, no jQuery, frontend script under 4 KB
 
-**The uncomfortable fact this pass corrects.** The 11-07-2026 notes described us as "recently
+**The uncomfortable fact this pass corrects.** The 2026-07-11 notes described us as "recently
 listed". We are not. The listing is four years old and has never converted a single install
 bracket. The problem is not feature depth - by feature count we lead the block niche outright -
 it is that nothing points at the listing. Treat every install-side conclusion below as a
@@ -26,26 +26,26 @@ distribution problem, not a product problem.
 
 | Plugin | Slug | Installs | Rating (reviews) | Version | Last updated | Block-based? |
 |---|---|---|---|---|---|---|
-| My Sticky Bar | `mystickymenu` | 100,000+ | 4.9 (1,196) | 2.9.1 | 02-09-2026, active | No (selector + bar builder) |
-| Sticky Menu & Sticky Header | `sticky-menu-or-anything-on-scroll` | 90,000+ | 4.7 (761) | 2.36 | 16-08-2026, maintenance only | No (CSS selector) |
-| WP Sticky Sidebar | `mystickysidebar` | 10,000+ | 4.9 (152) | 1.4.1 | 13-08-2026, maintenance only | No (selector) |
-| Sticky Buttons | `sticky-buttons` | 10,000+ | 3.7 (6) | 4.3.6 | 25-08-2026, active | No (button builder) |
-| Sticky Block for Gutenberg Editor | `sticky-block` | 8,000+ | 4.6 (11) | 1.11.1 | 25-08-2026, compat only | Yes, pure block |
-| Advanced Floating Content Lite | `advanced-floating-content-lite` | 7,000+ | 4.1 (30) | 1.2.9 | 14-07-2026, active | No (floating content boxes) |
-| All-in-One Sticky Anything | `all-in-one-wp-sticky-anything` | 1,000+ | 4.9 (15) | 1.1.8 | 11-09-2026, very active | No (selector) |
-| Sticky Content (bPlugins) | `sticky-menu-block` | 400+ | 3.0 (1) | 2.0.1 | 10-09-2026, active | Yes, block + shortcode |
-| **Sticky Block for Gutenberg (ours)** | `wpwing-sticky-block` | <10 | - (0) | 2.11.0 | 10-09-2026, weekly | Yes, pure block |
+| My Sticky Bar | `mystickymenu` | 100,000+ | 4.9 (1,196) | 2.9.1 | 2026-09-02, active | No (selector + bar builder) |
+| Sticky Menu & Sticky Header | `sticky-menu-or-anything-on-scroll` | 90,000+ | 4.7 (761) | 2.36 | 2026-08-16, maintenance only | No (CSS selector) |
+| WP Sticky Sidebar | `mystickysidebar` | 10,000+ | 4.9 (152) | 1.4.1 | 2026-08-13, maintenance only | No (selector) |
+| Sticky Buttons | `sticky-buttons` | 10,000+ | 3.7 (6) | 4.3.6 | 2026-08-25, active | No (button builder) |
+| Sticky Block for Gutenberg Editor | `sticky-block` | 8,000+ | 4.6 (11) | 1.11.1 | 2026-08-25, compat only | Yes, pure block |
+| Advanced Floating Content Lite | `advanced-floating-content-lite` | 7,000+ | 4.1 (30) | 1.2.9 | 2026-07-14, active | No (floating content boxes) |
+| All-in-One Sticky Anything | `all-in-one-wp-sticky-anything` | 1,000+ | 4.9 (15) | 1.1.8 | 2026-09-11, very active | No (selector) |
+| Sticky Content (bPlugins) | `sticky-menu-block` | 400+ | 3.0 (1) | 2.0.1 | 2026-09-10, active | Yes, block + shortcode |
+| **Sticky Block for Gutenberg (ours)** | `wpwing-sticky-block` | <10 | - (0) | 2.11.0 | 2026-09-10, weekly | Yes, pure block |
 
 Block suites that bundle a sticky option as one feature among dozens - Kadence Blocks (600,000+),
 Essential Blocks (200,000+), Nexter Blocks (10,000+) - are not in the table. They do not compete
 for the search term, but they do absorb the user who has already installed a suite.
 
-## What changed since 11-07-2026
+## What changed since 2026-07-11
 
 Three findings invalidate assumptions in the previous pass.
 
 1. **`sticky-block` is not stale - it is feature-frozen but compatibility-current.** The last
-   pass recorded "tested up to 6.9.4, coasting". It shipped 1.11.1 on 25-08-2026 and now tests
+   pass recorded "tested up to 6.9.4, coasting". It shipped 1.11.1 on 2026-08-25 and now tests
    against 7.1, same as us. Its changelog for that release reads "Adjusted some code to better
    adhere to plugin standards" - no features since 1.11 (WP 6.0 era). So the opening is real but
    narrower than assumed: we cannot win on "abandoned", only on "has not added a feature in four
@@ -56,8 +56,8 @@ Three findings invalidate assumptions in the previous pass.
    "disable on mobile/desktop" already covered), ours clamps the stuck element's own width.
    The gap was closed before 2.11.0 shipped. Verify a claimed gap against the rival's own readme
    before scoping a release for it.
-3. **bPlugins re-released `sticky-menu-block` on 10-09-2026** with a dashboard change only
-   (changelog still ends at 2.0.1, dated 08-07-2026). It sits at 400+ installs and 3.0 from one
+3. **bPlugins re-released `sticky-menu-block` on 2026-09-10** with a dashboard change only
+   (changelog still ends at 2.0.1, dated 2026-07-08). It sits at 400+ installs and 3.0 from one
    review after two and a half years. The freemium wedge is not working for them, which weakens
    "free where they charge" as a growth thesis: the audience for a paid block-level sticky
    plugin is small, so the free audience below it is small too.
@@ -113,8 +113,8 @@ scale - not a feature benchmark.
 
 ### All-in-One Sticky Anything (`all-in-one-wp-sticky-anything`)
 
-1,000+ installs, 4.9 (15), v1.1.8, shipping every one to two weeks (11-09-2026, 31-08-2026,
-14-08-2026). The closest thing in the category to our own cadence, from a similar standing start.
+1,000+ installs, 4.9 (15), v1.1.8, shipping every one to two weeks (2026-09-11, 2026-08-31,
+2026-08-14). The closest thing in the category to our own cadence, from a similar standing start.
 Worth watching as a pace comparison: they are converting cadence into installs faster than we
 are, with a selector-based product and a Pro tier.
 
@@ -125,7 +125,7 @@ sidebar (our container-confined mode), floating button (Floating CTA preset), fl
 announcement (Cookie Notice Bar preset). Their combined install base is the size of the audience
 that wants one of our presets and does not know a block can do it.
 
-## Directory mechanics (second pass, 12-09-2026)
+## Directory mechanics (second pass, 2026-09-12)
 
 How the directory ranks matters more to us than any rival's feature list, and two of its
 properties are counter-intuitive:
@@ -147,14 +147,14 @@ and support resolution rate. Everything else is downstream of install count, whi
 ## New entrants
 
 A sweep of the directory for sticky, floating and sticky-block search terms returns 67 distinct
-plugins, of which exactly one was listed after 01-01-2025: `sticky-elementor` (500+ installs,
-Elementor-only, 19-06-2025). The block-level niche has had no new competitor in over 18 months.
+plugins, of which exactly one was listed after 2025-01-01: `sticky-elementor` (500+ installs,
+Elementor-only, 2025-06-19). The block-level niche has had no new competitor in over 18 months.
 Nobody is racing us; the category is simply not being entered. That removes urgency from feature
 work and leaves distribution as the only clock that matters.
 
 ## WordPress release calendar
 
-WP 7.2 is planned for December 2026, landing between the 16-12-2026 and 30-12-2026 release slots.
+WP 7.2 is planned for December 2026, landing between the 2026-12-16 and 2026-12-30 release slots.
 "Tested up to the current version" is a direct ranking multiplier, so both slots are treated as
 compatibility slots in [UPDATE-PLAN.md](UPDATE-PLAN.md).
 

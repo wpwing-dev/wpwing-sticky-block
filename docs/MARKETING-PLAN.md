@@ -1,6 +1,6 @@
 # Growth / Marketing Plan
 
-Goal: move from **fewer than 10 active installs** (0 reviews, snapshot 12-09-2026) to a first
+Goal: move from **fewer than 10 active installs** (0 reviews, snapshot 2026-09-12) to a first
 install bracket that compounds - 100+ installs and 10 reviews - and to decide at the end of
 Q1 2027 whether a Pro tier is worth building.
 
@@ -9,7 +9,7 @@ Review monthly; refresh the competitor snapshot quarterly.
 
 ## The problem, stated honestly
 
-The listing has existed since 30-06-2022 and has never left the lowest install bracket. In the
+The listing has existed since 2022-06-30 and has never left the lowest install bracket. In the
 same period the plugin grew from a basic sticky wrapper to the most feature-complete block in its
 niche. Features are not the constraint. Discovery is: a directory listing with 0 reviews, 0
 active installs and no external links ranks below everything, and nothing outside the directory
@@ -47,7 +47,7 @@ text relevance match, then multiplies it by: how recently the plugin was updated
 claims compatibility with the current WP version, active install count (a logarithm with no
 ceiling - by far the heaviest factor), support resolution rate, and rating value.
 
-Two consequences, both counter-intuitive, both confirmed on the 12-09-2026 second research pass:
+Two consequences, both counter-intuitive, both confirmed on the 2026-09-12 second research pass:
 
 - **Review count is not a ranking factor.** Two reviews and two thousand score identically, and
   the entire 2.5-to-5.0 rating range is worth a fraction of what install count is worth. Reviews
@@ -150,7 +150,7 @@ and a release is the only recurring reason to touch the listing. Every release u
   guidelines and the 1-star that follows when it is noticed costs more than 10 five-stars gain.
 - No feature releases justified only by rival parity. See COMPETITORS.md, finding 2.
 
-## 6. The Pro decision gate (R13, 10-03-2027)
+## 6. The Pro decision gate (R13, 2027-03-10)
 
 Build a Pro tier only if, at that date, **all three** hold:
 
