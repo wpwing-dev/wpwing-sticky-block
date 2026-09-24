@@ -43,8 +43,12 @@ echo "Target release version: ${VERSION} (Tag: ${TAG_NAME})"
 
 # 4. Check if git tag already exists
 if git rev-parse "$TAG_NAME" >/dev/null 2>&1; then
-	echo "Error: Git tag ${TAG_NAME} already exists." >&2
-	exit 1
+	if [ "$DRY_RUN" = true ]; then
+		echo "Notice: Git tag ${TAG_NAME} already exists (dry-run will continue)."
+	else
+		echo "Error: Git tag ${TAG_NAME} already exists." >&2
+		exit 1
+	fi
 fi
 
 # 5. Run lint and quality checks
