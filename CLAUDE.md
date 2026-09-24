@@ -23,3 +23,7 @@
 - `master` is strictly reserved for final, tagged release versions.
 - Never push to remote (`origin`). Pushing to GitHub is handled manually by the user on weekends.
 - Releases are executed from `develop` via `make release` (or `make release-dry` to preview), which merges `develop` into `master`, tags `vX.Y.Z`, and deploys to WordPress.org SVN.
+
+## Editor & File Handling
+
+- Do not open modified files in the user's editor. Perform all file operations strictly on disk in the background to avoid dirty in-memory editor buffer conflicts.
