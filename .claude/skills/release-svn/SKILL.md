@@ -9,11 +9,13 @@ Automates staging, tagging, and committing new plugin versions to the WordPress.
 
 ## Pre-flight Checklist (Run before triggering release)
 
-1. **Working directory clean on master:**
-   All release changes must be finalized, tested, merged into `master`, and tagged in Git:
+## Pre-flight Checklist (Run before triggering release)
+
+1. **On develop branch with clean working directory:**
+   All changes must be finalized, tested, and committed to `develop`:
    ```bash
-   git checkout master
-   git status  # must be clean
+   git branch --show-current  # must be develop
+   git status                 # must be clean
    ```
 2. **Version synchronized:**
    All version locations (`wpwing-sticky-block.php`, `readme.txt`, `package.json`, `block.json`) must match:
@@ -26,37 +28,28 @@ Automates staging, tagging, and committing new plugin versions to the WordPress.
    npm run lint:css
    npm run build
    ```
-4. **Git release tag created:**
-   ```bash
-   git tag -a vX.Y.Z -m "Release vX.Y.Z"
-   ```
 
 ## Deployment Procedure
 
 ### 1. Dry Run (Preview changes)
-Always preview the pending SVN changes before committing to avoid accidental file deletions or missing assets:
+Always preview the pending release from `develop`:
 ```bash
-make release-svn-dry
+make release-dry
 ```
-Verify that:
-- `trunk/` includes only shippable files (`dist/` structure).
-- Source directories like `assets/src/` and `assets/blueprints/` are NOT in `trunk/`.
-- `assets/` includes listing screenshots from `wporg-assets/` and `blueprints/blueprint.json`.
-- Newly added files are marked with `A` and removed files with `D`.
+This verifies your working directory, linters, and previews the SVN deployment without modifying `master` or committing to SVN.
 
-### 2. Live Deployment
-When the dry-run output is verified, execute the live release:
+### 2. Live Automated Release
+From the `develop` branch, run:
 ```bash
-make release-svn
+make release
 ```
-Confirm the prompt when asked. The script will:
+Confirm the prompt when asked. The automated script will:
 1. Re-verify version strings via `make check`.
-2. Update the local SVN checkout in `svn/`.
-3. Build fresh distribution assets via `make dist`.
-4. Sync clean files to `svn/trunk/` and listing assets/blueprints to `svn/assets/`.
-5. Schedule missing files for deletion (`svn rm`) and new files for addition (`svn add`).
-6. Copy `svn/trunk` to `svn/tags/<version>` to guarantee a clean tag without server-side path conflicts.
-7. Commit changes to WordPress.org SVN with message `Release version v<version>`.
+2. Run linters (`npm run lint:js`, `npm run lint:css`).
+3. Switch to `master` and merge `develop` with `--no-ff`.
+4. Create an annotated Git tag `v<version>` on `master`.
+5. Run the WordPress.org SVN deployment (`tools/deploy-svn.sh`).
+6. Switch back to `develop` branch ready for continued development.
 
 ## Post-release Verification
 

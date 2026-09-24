@@ -16,3 +16,10 @@
 ## Punctuation
 
 - Use a plain hyphen (`-`) as a separator in prose and changelogs. Never use an en-dash (`–`) or em-dash (`—`).
+
+## Git
+
+- Default branch for all development work is `develop`. Commit all changes to `develop`.
+- `master` is strictly reserved for final, tagged release versions.
+- Never push to remote (`origin`). Pushing to GitHub is handled manually by the user on weekends.
+- Releases are executed from `develop` via `make release` (or `make release-dry` to preview), which merges `develop` into `master`, tags `vX.Y.Z`, and deploys to WordPress.org SVN.
