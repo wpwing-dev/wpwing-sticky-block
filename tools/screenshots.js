@@ -117,6 +117,20 @@ const SHOTS = [
 	{
 		file: 'screenshot-1.png',
 		caption:
+			'The block in action on the frontend in sticky (fixed) position, styled with a background color, shadow, and dismiss button.',
+		context: 'front',
+		capture: async ( page ) => {
+			const item = await getItem( page, 'pages', 'sticky-demo-article' );
+			await page.goto( item.link );
+			const selector = '.wp-block-wpwing-sticky-block';
+			await page.locator( selector ).waitFor( { state: 'attached' } );
+			await scrollUntilStuck( page, selector );
+			await page.screenshot( { path: shotPath( 'screenshot-1.png' ) } );
+		},
+	},
+	{
+		file: 'screenshot-2.png',
+		caption:
 			'Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.',
 		context: 'admin',
 		capture: async ( page ) => {
@@ -139,11 +153,11 @@ const SHOTS = [
 			await expect( items ).toHaveCount( 5 );
 			await items.filter( { hasText: 'Back to Top' } ).waitFor();
 			const panel = page.locator( '.block-editor-inserter__menu' );
-			await panel.screenshot( { path: shotPath( 'screenshot-1.png' ) } );
+			await panel.screenshot( { path: shotPath( 'screenshot-2.png' ) } );
 		},
 	},
 	{
-		file: 'screenshot-2.png',
+		file: 'screenshot-3.png',
 		caption:
 			'A sticky block with inner content, previewing its sticky-state styles in the editor.',
 		context: 'admin',
@@ -162,11 +176,11 @@ const SHOTS = [
 				.locator( 'text=Preview sticky styles in editor' )
 				.click();
 			await page.waitForTimeout( 300 );
-			await block.screenshot( { path: shotPath( 'screenshot-2.png' ) } );
+			await block.screenshot( { path: shotPath( 'screenshot-3.png' ) } );
 		},
 	},
 	{
-		file: 'screenshot-3.png',
+		file: 'screenshot-4.png',
 		caption:
 			'The block settings sidebar - Sticky Options, Behavior, Responsive, Accessibility, and Sticky State Styles panels.',
 		context: 'admin',
@@ -182,22 +196,8 @@ const SHOTS = [
 				'.interface-interface-skeleton__sidebar'
 			);
 			await sidebar.screenshot( {
-				path: shotPath( 'screenshot-3.png' ),
+				path: shotPath( 'screenshot-4.png' ),
 			} );
-		},
-	},
-	{
-		file: 'screenshot-4.png',
-		caption:
-			'The block in action on the frontend in sticky (fixed) position, styled with a background color, shadow, and dismiss button.',
-		context: 'front',
-		capture: async ( page ) => {
-			const item = await getItem( page, 'pages', 'sticky-demo-article' );
-			await page.goto( item.link );
-			const selector = '.wp-block-wpwing-sticky-block';
-			await page.locator( selector ).waitFor( { state: 'attached' } );
-			await scrollUntilStuck( page, selector );
-			await page.screenshot( { path: shotPath( 'screenshot-4.png' ) } );
 		},
 	},
 	{
@@ -306,8 +306,18 @@ function updateReadme() {
 async function main() {
 	fs.mkdirSync( OUT_DIR, { recursive: true } );
 
+	const chromeExecutable =
+		process.env.CHROME_PATH ||
+		( fs.existsSync( '/usr/bin/google-chrome' )
+			? '/usr/bin/google-chrome'
+			: fs.existsSync(
+					'/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome'
+			  )
+			? '/home/tapan/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome'
+			: undefined );
+
 	const browser = await chromium.launch( {
-		executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome',
+		executablePath: chromeExecutable,
 		args: [ '--no-sandbox', '--disable-dev-shm-usage' ],
 	} );
 	const adminPage = await (

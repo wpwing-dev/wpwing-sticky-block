@@ -105,10 +105,10 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 
 == Screenshots ==
 
-1. Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.
-2. A sticky block with inner content, previewing its sticky-state styles in the editor.
-3. The block settings sidebar - Sticky Options, Behavior, Responsive, Accessibility, and Sticky State Styles panels.
-4. The block in action on the frontend in sticky (fixed) position, styled with a background color, shadow, and dismiss button.
+1. The block in action on the frontend in sticky (fixed) position, styled with a background color, shadow, and dismiss button.
+2. Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.
+3. A sticky block with inner content, previewing its sticky-state styles in the editor.
+4. The block settings sidebar - Sticky Options, Behavior, Responsive, Accessibility, and Sticky State Styles panels.
 5. Within parent container mode - a sidebar block that stays confined to its column and scrolls away at the end of the section.
 6. The Floating CTA preset stuck in the corner of the viewport, widened to a minimum sticky width.
 7. The Cookie Notice Bar preset stuck at the bottom of the viewport with a dismiss button.
