@@ -121,3 +121,11 @@ dev-stop: ## Stop the local WordPress environment
 env-reset: ## Remove containers, volumes, and the local database
 	docker compose down -v
 .PHONY: env-reset
+
+release-svn: ## Deploy release to WordPress.org SVN
+	bash tools/deploy-svn.sh
+.PHONY: release-svn
+
+release-svn-dry: ## Dry-run deploy to WordPress.org SVN (preview changes without committing)
+	bash tools/deploy-svn.sh --dry-run
+.PHONY: release-svn-dry

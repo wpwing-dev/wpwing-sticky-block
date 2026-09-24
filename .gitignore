@@ -34,3 +34,6 @@ dist/
 
 # Custom
 DOC/
+
+# Local WordPress.org SVN checkout
+/svn/
