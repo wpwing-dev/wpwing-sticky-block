@@ -1,7 +1,7 @@
 === Sticky Block for Gutenberg ===
 
 Contributors:      wpwing, voboghure
-Tags:              sticky, sticky block, gutenberg, block editor, fixed, patterns
+Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
@@ -9,9 +9,11 @@ Stable tag:        2.11.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
-Make any block sticky. A lightweight Gutenberg container block that fixes its content to the top of the viewport as visitors scroll — no coding required.
+Sticky headers, floating CTAs, and cookie bars for Gutenberg. Fix any block to the viewport as visitors scroll — lightweight with zero dependencies.
 
 == Description ==
+
+[Try the Live Demo](https://playground.wordpress.net/?plugin=wpwing-sticky-block) — test all four presets in WordPress Playground directly in your browser with zero setup.
 
 **Sticky Block for Gutenberg** is a container block that sticks to the top or bottom of the page once the visitor scrolls past it. Drop any blocks inside — a navigation menu, a call-to-action, a contact button, a sidebar widget — and they will follow the reader down the page.
 
@@ -115,6 +117,11 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.12.0 - 2026-09-24 =
+* New: Live interactive demo on WordPress Playground covering all four presets - Sticky Nav Bar, Cookie Notice Bar, Floating CTA, and Back to Top - with no install required.
+* Improvement: Quick access to the interactive demo added to plugin action links and documentation.
+* Improvement: Directory listing refreshed with use-case tags, refined description, and frontend-first preview screenshots.
 
 = 2.11.0 - 2026-09-10 =
 * New: Set a minimum and/or maximum width for the block while it is sticky, in the Sticky State Styles panel - keeps a nav bar or floating button from stretching or shrinking to an awkward size once it locks into place.
