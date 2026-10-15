@@ -3,14 +3,14 @@
 **Target plugin:** Sticky Block for Gutenberg (`wpwing-sticky-block`)
 **Current baseline:** v2.11.0 shipped Thursday 2026-09-10 (sticky-state min/max width)
 **Cadence:** biweekly, every second Wednesday, first release 2026-09-23. 21 planned releases
-across a 9-month runway, 2026-09-23 to 2027-06-30, with one holiday release (2026-12-30) kept
+across a 9-month runway, 2026-09-23 to 2027-07-07, with one holiday release (2027-01-06) kept
 deliberately small.
 **Plan revision:** extended through Q2 2027 on 2026-09-12, after a second research pass changed
 what we believe about directory ranking (section 1) and added a fixed WP 7.2 compatibility date.
 **Core objective:** free tier only. Spend this cycle buying distribution - the listing has run
 four years in the lowest install bracket while the feature set became the deepest in its niche.
 
-**No Pro launch is committed in this cycle.** The Pro decision is taken at R13 (2027-03-10)
+**No Pro launch is committed in this cycle.** The Pro decision is taken at R13 (2027-03-17)
 against the install and review gate in [MARKETING-PLAN.md](MARKETING-PLAN.md) section 6, not
 against a calendar date. Research context for every claim below is in [COMPETITORS.md](COMPETITORS.md).
 
@@ -92,7 +92,7 @@ Before release: changelog entry, `make check`, bump "Tested up to" if WP shipped
 Gate: the Playground link boots a site with the block installed and all four variations
 insertable, from a cold browser profile.
 
-### R2 - 2026-10-07 - v2.13.0 - Name and positioning decision
+### R2 - 2026-10-14 - v2.13.0 - Name and positioning decision
 
 Theme: stop colliding with `sticky-block` in search.
 
@@ -107,7 +107,7 @@ Must ship:
 Gate: no wordpress.org guideline violation in the new name (no competitor trademarks, no keyword
 stuffing beyond the permitted descriptor).
 
-### R3 - 2026-10-21 - v2.14.0 - Translations on translate.wordpress.org
+### R3 - 2026-10-28 - v2.14.0 - Translations on translate.wordpress.org
 
 Theme: convert bundled translations into a directory-visible signal.
 
@@ -120,7 +120,7 @@ Must ship:
 
 Gate: a directory-generated language pack exists for at least one locale.
 
-### R4 - 2026-11-04 - v2.15.0 - Review prompt and support surface
+### R4 - 2026-11-11 - v2.15.0 - Review prompt and support surface
 
 Theme: the first review, and the support resolution rate that does affect rank.
 
@@ -140,7 +140,7 @@ Must ship:
 Gate: the prompt appears once, dismisses permanently, and leaves no trace on the frontend or in
 the saved block markup.
 
-### R5 - 2026-11-18 - v2.16.0 - Reach outside post content, part 1: template parts
+### R5 - 2026-11-25 - v2.16.0 - Reach outside post content, part 1: template parts
 
 Theme: the structural gap (COMPETITORS.md, conclusions).
 
@@ -153,7 +153,7 @@ Must ship:
 Gate: a sticky header built from a template part behaves identically to one built in post content,
 verified in the harness and in the Docker site.
 
-### R6 - 2026-12-02 - v2.17.0 - Reach outside post content, part 2: selector mode
+### R6 - 2026-12-09 - v2.17.0 - Reach outside post content, part 2: selector mode
 
 Theme: the only feature that moves us into the 90,000-install category.
 
@@ -166,7 +166,7 @@ Must ship:
 Gate: matched element sticks with the full style and trigger set; unmatched selector degrades to
 no behavior with a clear editor warning and no console error.
 
-### R7 - 2026-12-16 - v2.18.0 - WP 7.2 compatibility + locale expansion + accessibility pass
+### R7 - 2026-12-23 - v2.18.0 - WP 7.2 compatibility + locale expansion + accessibility pass
 
 WP 7.2 is planned for December 2026, so this slot and R8 straddle it. Compatibility work takes
 priority over everything else in both slots: "tested up to the current version" is a direct
@@ -181,7 +181,7 @@ Must ship:
 
 Gate: no axe violations on the four presets; dismiss reachable and operable by keyboard alone.
 
-### R8 - 2026-12-30 - v2.18.1 - Holiday slot
+### R8 - 2027-01-06 - v2.18.1 - Holiday slot
 
 Deliberately small: confirm WP 7.2 compatibility against the shipped release (not the beta),
 dependency updates, changelog, screenshots refresh if any UI shifted. No new behavior.
@@ -189,34 +189,34 @@ dependency updates, changelog, screenshots refresh if any UI shifted. No new beh
 Gate: "Tested up to" matches the current WP version on the day this ships. If 7.2 slipped past
 December, this becomes the slot where we verify against the release candidate and re-verify in R9.
 
-### R9 - 2027-01-13 - v2.19.0 - Scroll progress bar
+### R9 - 2027-01-20 - v2.19.0 - Scroll progress bar
 
 First backlog feature of the cycle, chosen because it is the most requested pattern we can build
 inside the zero-dependency budget and it gives the Sticky Nav Bar preset a visible differentiator.
 
 Gate: adds no measurable scroll-handler cost (rAF-throttled, same path as the existing update).
 
-### R10 - 2027-01-27 - v2.20.0 - Scheduling and per-device offsets
+### R10 - 2027-02-03 - v2.20.0 - Scheduling and per-device offsets
 
 Must ship: date-range visibility for a sticky block (campaign bars), and per-breakpoint offset
 values. Both are backlog items that competitors sell behind Pro.
 
-### R11 - 2027-02-10 - v2.21.0 - Content post for the cookie-bar use case
+### R11 - 2027-02-17 - v2.21.0 - Content post for the cookie-bar use case
 
 Half release, half content: the dismissible-with-expiry path is the only free block cookie bar in
 the directory. Ship the docs page and the blog post together, linked from the readme.
 
-### R12 - 2027-02-24 - v2.22.0 - Performance and size budget
+### R12 - 2027-03-03 - v2.22.0 - Performance and size budget
 
 Measure and publish the frontend script size and the scroll-handler cost against the two largest
 rivals. If we claim "under 4 KB, no jQuery" in marketing, the number has to be reproducible.
 
-### R13 - 2027-03-10 - v2.23.0 - Pro decision gate
+### R13 - 2027-03-17 - v2.23.0 - Pro decision gate
 
 Run the three-part gate in MARKETING-PLAN.md section 6 against real numbers and write the decision
 down here, with the numbers, whichever way it goes.
 
-### R14 - 2027-03-24 - v2.24.0 - Q1 close and research refresh
+### R14 - 2027-03-31 - v2.24.0 - Q1 close and research refresh
 
 Re-run the competitor research pass, refresh COMPETITORS.md and MARKETING-PLAN.md against real
 numbers, and confirm or rewrite the Q2 slots below. Q2 scope is deliberately thinner than Q1
@@ -234,41 +234,41 @@ paywalled that is free today, and the free plugin keeps shipping.
 **Track B - the gate failed** (the expected case on current numbers). Q2 doubles down on reach
 and relevance, because that means installs are still the binding constraint.
 
-### R15 - 2027-04-07 - v2.25.0 - Second research-driven feature
+### R15 - 2027-04-14 - v2.25.0 - Second research-driven feature
 
 Track A: licensing and update infrastructure, free side only - settings surface, no gating.
 Track B: the highest-demand item from the R14 research pass, chosen from support threads and
 competitor Pro lists rather than from our own backlog.
 
-### R16 - 2027-04-21 - v2.26.0 - Directory relevance pass 2
+### R16 - 2027-04-28 - v2.26.0 - Directory relevance pass 2
 
 Re-test the search terms from R1 and R2 against actual rank. The directory splits multi-word
 queries into their component terms, so a name and readme that rank for "sticky" and for "header"
 separately beat one tuned to an exact phrase. Rewrite whatever underperformed. No feature work.
 
-### R17 - 2027-05-05 - v2.27.0 - WP compatibility slot
+### R17 - 2027-05-12 - v2.27.0 - WP compatibility slot
 
 Whatever core ships in the first half of 2027, including any change to core's own sticky position
 support (nested sticky is still an open Gutenberg follow-up - if core ever ships sticky on inner
 blocks, our positioning copy needs rewriting the same week).
 
-### R18 - 2027-05-19 - v2.28.0 - Preset library expansion
+### R18 - 2027-05-26 - v2.28.0 - Preset library expansion
 
 Four more variations from real support requests and from what the single-purpose rivals sell:
 sticky sidebar CTA, floating contact button, scroll-to-top with progress, announcement bar with a
 schedule. Presets are cheap, they are keyword surface, and they are the thing screenshots sell.
 
-### R19 - 2027-06-02 - v2.29.0 - Performance and compatibility hardening
+### R19 - 2027-06-09 - v2.29.0 - Performance and compatibility hardening
 
 Re-measure the size budget, test against the three most-installed block themes and the two most
 common page builders, and fix whatever conflicts. Conflict reports are the most common one-star
 cause in this category.
 
-### R20 - 2027-06-16 - v2.30.0 - Accessibility and i18n audit round 2
+### R20 - 2027-06-23 - v2.30.0 - Accessibility and i18n audit round 2
 
 Full audit against the preset library as it stands, plus locale coverage review.
 
-### R21 - 2027-06-30 - v2.31.0 - Cycle close
+### R21 - 2027-07-07 - v2.31.0 - Cycle close
 
 Nine-month retrospective: installs, reviews, rank per tracked term, support resolution rate, and
 which of the two tracks we actually ran. Write the next plan against that, not against this one.

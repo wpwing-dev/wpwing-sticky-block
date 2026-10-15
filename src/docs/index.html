@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sticky Block for Gutenberg — Documentation</title>
+<title>Sticky Header &amp; Floating Bar Block — Documentation</title>
 <style>
 	*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -281,7 +281,7 @@
 
 	<!-- ── Sidebar nav ── -->
 	<nav>
-		<a class="nav-logo" href="#top">&#8942; Sticky Block for Gutenberg</a>
+		<a class="nav-logo" href="#top">&#8942; Sticky Header &amp; Floating Bar Block</a>
 
 		<p class="nav-section">Getting Started</p>
 		<ul>
@@ -311,6 +311,7 @@
 
 		<p class="nav-section">Help</p>
 		<ul>
+			<li><a href="#comparison">Comparison</a></li>
 			<li><a href="#faq">FAQ</a></li>
 		</ul>
 	</nav>
@@ -320,7 +321,7 @@
 
 		<!-- Hero -->
 		<div class="hero">
-			<h1>Sticky Block for Gutenberg</h1>
+			<h1>Sticky Header &amp; Floating Bar Block</h1>
 			<p>Make any block follow your visitors as they scroll — with controls for offset, transitions, sticky-state styles, and more.</p>
 			<div class="badges">
 				<span class="badge">WordPress 5.8+</span>
@@ -738,6 +739,23 @@
 		</section>
 
 		<!-- FAQ -->
+		<section id="comparison">
+			<h2>Comparison</h2>
+			<p>How this block differs from core's sticky position and from plugins that stick an existing element by CSS selector.</p>
+			<table>
+				<thead><tr><th>&nbsp;</th><th>Core sticky</th><th>This block</th><th>Selector plugins</th></tr></thead>
+				<tbody>
+					<tr><td>Works in any layout</td><td>Only while the parent is visible</td><td>Yes (fixed positioning)</td><td>Yes</td></tr>
+				<tr><td>Reveal trigger (scroll, delay)</td><td>No</td><td>Yes</td><td>Varies</td></tr>
+				<tr><td>Dismiss button with expiry</td><td>No</td><td>Yes</td><td>Rarely</td></tr>
+				<tr><td>Sticky-state styles</td><td>No</td><td>Yes</td><td>Varies</td></tr>
+				<tr><td>Configured in the block editor</td><td>Yes</td><td>Yes</td><td>No, CSS selectors in a settings page</td></tr>
+				<tr><td>Sticks theme headers outside post content</td><td>Yes, in templates</td><td>Inside template parts, not via selector</td><td>Yes</td></tr>
+				</tbody>
+			</table>
+			<p>Use core sticky for a simple element that should stay pinned within its own section. Use this block for headers, cookie bars, and call-to-action bars that need triggers, styling, or dismissal. Use a selector plugin when you must stick markup your theme prints outside the editor.</p>
+		</section>
+
 		<section id="faq">
 			<h2>FAQ</h2>
 

@@ -154,7 +154,7 @@ work and leaves distribution as the only clock that matters.
 
 ## WordPress release calendar
 
-WP 7.2 is planned for December 2026, landing between the 2026-12-16 and 2026-12-30 release slots.
+WP 7.2 is planned for December 2026, landing between the 2026-12-23 and 2027-01-06 release slots.
 "Tested up to the current version" is a direct ranking multiplier, so both slots are treated as
 compatibility slots in [UPDATE-PLAN.md](UPDATE-PLAN.md).
 

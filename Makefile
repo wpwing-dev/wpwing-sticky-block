@@ -122,7 +122,15 @@ env-reset: ## Remove containers, volumes, and the local database
 	docker compose down -v
 .PHONY: env-reset
 
-release-svn: ## Deploy release to WordPress.org SVN
+release: ## Merge develop to master, tag, and deploy release to WordPress.org SVN
+	bash tools/release.sh
+.PHONY: release
+
+release-dry: ## Preview release merge and dry-run SVN deployment from develop
+	bash tools/release.sh --dry-run
+.PHONY: release-dry
+
+release-svn: ## Deploy release to WordPress.org SVN directly
 	bash tools/deploy-svn.sh
 .PHONY: release-svn
 
