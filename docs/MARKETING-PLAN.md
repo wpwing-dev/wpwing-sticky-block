@@ -150,7 +150,7 @@ and a release is the only recurring reason to touch the listing. Every release u
   guidelines and the 1-star that follows when it is noticed costs more than 10 five-stars gain.
 - No feature releases justified only by rival parity. See COMPETITORS.md, finding 2.
 
-## 6. The Pro decision gate (R13, 2027-03-10)
+## 6. The Pro decision gate (R13, 2027-03-17)
 
 Build a Pro tier only if, at that date, **all three** hold:
 
