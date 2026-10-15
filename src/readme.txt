@@ -1,11 +1,11 @@
-=== Sticky Block for Gutenberg ===
+=== Sticky Header & Floating Bar Block by WPWing ===
 
 Contributors:      wpwing, voboghure
 Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.12.0
+Stable tag:        2.13.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,9 +15,11 @@ Sticky headers, floating CTAs, and cookie bars for Gutenberg. Fix any block to t
 
 [Try the Live Demo](https://playground.wordpress.net/?plugin=wpwing-sticky-block) — test all four presets in WordPress Playground directly in your browser with zero setup.
 
-**Sticky Block for Gutenberg** is a container block that sticks to the top or bottom of the page once the visitor scrolls past it. Drop any blocks inside — a navigation menu, a call-to-action, a contact button, a sidebar widget — and they will follow the reader down the page.
+**Why not core `position: sticky`?** Core's sticky position only keeps a block pinned while its parent container is on screen, and it cannot hide, reveal, dismiss, or restyle a block as the visitor scrolls. This block uses `position: fixed` with scroll detection, so a header, cookie bar, or call-to-action stays in view in any layout - with an offset, a reveal trigger, sticky-state styles, and a dismiss button.
 
-Unlike CSS `position: sticky` (which only works within its parent scroll container), Sticky Block for Gutenberg uses `position: fixed` with intelligent scroll detection, so it works reliably in any layout. And when confinement is exactly what you want - a sidebar that follows the reader but stops at the end of its section - switch the block to the "Within parent container" mode.
+**Sticky Header & Floating Bar Block** is a container block that sticks to the top or bottom of the page once the visitor scrolls past it. Drop any blocks inside — a navigation menu, a call-to-action, a contact button, a sidebar widget — and they will follow the reader down the page.
+
+Unlike CSS `position: sticky`, which only works within its parent scroll container, the block works reliably in any layout. And when confinement is exactly what you want - a sidebar that follows the reader but stops at the end of its section - switch the block to the "Within parent container" mode.
 
 = Key Features =
 
@@ -66,7 +68,7 @@ Unlike CSS `position: sticky` (which only works within its parent scroll contain
 = Automatic installation =
 
 1. Go to **Plugins → Add New** in your WordPress admin.
-2. Search for **Sticky Block for Gutenberg**.
+2. Search for **Sticky Header & Floating Bar Block**.
 3. Click **Install Now**, then **Activate**.
 
 = Manual installation =
@@ -108,7 +110,7 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 == Screenshots ==
 
 1. The block in action on the frontend in sticky (fixed) position, styled with a background color, shadow, and dismiss button.
-2. Sticky Block for Gutenberg and its four ready-made patterns in the block inserter.
+2. The Sticky Block and its four ready-made patterns in the block inserter.
 3. A sticky block with inner content, previewing its sticky-state styles in the editor.
 4. The block settings sidebar - Sticky Options, Behavior, Responsive, Accessibility, and Sticky State Styles panels.
 5. Within parent container mode - a sidebar block that stays confined to its column and scrolls away at the end of the section.
@@ -117,6 +119,11 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.13.0 - 2026-10-15 =
+* Improvement: Plugin renamed to "Sticky Header & Floating Bar Block by WPWing" so it is easier to find in search. The slug and all existing blocks are unchanged.
+* Improvement: Description now explains how the block differs from core `position: sticky`.
+* New: Comparison section in the documentation - core sticky vs this block vs selector plugins.
 
 = 2.12.0 - 2026-09-24 =
 * New: Live interactive demo on WordPress Playground covering all four presets - Sticky Nav Bar, Cookie Notice Bar, Floating CTA, and Back to Top - with no install required.

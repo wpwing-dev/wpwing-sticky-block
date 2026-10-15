@@ -1,4 +1,4 @@
-# Sticky Block for Gutenberg
+# Sticky Header & Floating Bar Block by WPWing
 
 [![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759B.svg)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4.svg)](https://www.php.net/)
