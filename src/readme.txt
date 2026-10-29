@@ -5,7 +5,7 @@ Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.13.0
+Stable tag:        2.14.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -119,6 +119,10 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.14.0 - 2026-10-29 =
+* Improvement: Updated Spanish (es_ES), German (de_DE), and French (fr_FR) translations to 100% completion covering all block controls, sticky-state settings, and admin links.
+* Improvement: Regenerated POT template and refreshed per-script JSON translation assets for WordPress editor internationalization.
 
 = 2.13.0 - 2026-10-15 =
 * Improvement: Plugin renamed to "Sticky Header & Floating Bar Block by WPWing" so it is easier to find in search. The slug and all existing blocks are unchanged.

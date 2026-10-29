@@ -2,26 +2,26 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sticky Block for Gutenberg 2.11.0\n"
+"Project-Id-Version: Sticky Header & Floating Bar Block by WPWing 2.14.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpwing-sticky-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-11T23:35:26+00:00\n"
+"POT-Creation-Date: 2026-10-29T07:06:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpwing-sticky-block\n"
 
 #. Plugin Name of the plugin
 #: wpwing-sticky-block.php
-msgid "Sticky Block for Gutenberg"
+msgid "Sticky Header & Floating Bar Block by WPWing"
 msgstr ""
 
 #. Description of the plugin
 #: wpwing-sticky-block.php
-msgid "Sticky Block for Gutenberg — make any content follow your visitors as they scroll."
+msgid "Sticky header, floating bar and cookie notice block for Gutenberg — make any content follow your visitors as they scroll."
 msgstr ""
 
 #. Author of the plugin
@@ -34,7 +34,11 @@ msgstr ""
 msgid "https://wpwing.com/"
 msgstr ""
 
-#: wpwing-sticky-block.php:31
+#: wpwing-sticky-block.php:30
+msgid "Live Demo"
+msgstr ""
+
+#: wpwing-sticky-block.php:42
 msgid "Documentation"
 msgstr ""
 

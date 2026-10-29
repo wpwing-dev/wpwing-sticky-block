@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Sticky Header & Floating Bar Block by WPWing
  * Description:       Sticky header, floating bar and cookie notice block for Gutenberg — make any content follow your visitors as they scroll.
- * Version:           2.13.0
+ * Version:           2.14.0
  * Requires at least: 5.8
  * Tested up to:      7.1
  * Requires PHP:      7.4
