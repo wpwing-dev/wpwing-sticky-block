@@ -3,28 +3,33 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Sticky Block for Gutenberg 2.9.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpwing-sticky-block\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpwing-sticky-"
+"block\n"
+"POT-Creation-Date: 2026-10-29T06:29:21+00:00\n"
+"PO-Revision-Date: 2026-09-01T00:00:00+00:00\n"
 "Last-Translator: WPWing <hello@wpwing.com>\n"
 "Language-Team: de_DE <de_DE@li.org>\n"
+"Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-01T05:19:48+00:00\n"
-"PO-Revision-Date: 2026-09-01T00:00:00+00:00\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpwing-sticky-block\n"
-"Language: de_DE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: wpwing-sticky-block.php
-msgid "Sticky Block for Gutenberg"
-msgstr "Sticky-Block für Gutenberg"
+msgid "Sticky Header & Floating Bar Block by WPWing"
+msgstr "Sticky-Header- & Floating-Bar-Block von WPWing"
 
 #. Description of the plugin
 #: wpwing-sticky-block.php
-msgid "Sticky Block for Gutenberg — make any content follow your visitors as they scroll."
-msgstr "Sticky-Block für Gutenberg — lässt beliebige Inhalte den Besuchern beim Scrollen folgen."
+msgid ""
+"Sticky header, floating bar and cookie notice block for Gutenberg — make any "
+"content follow your visitors as they scroll."
+msgstr ""
+"Sticky-Header-, Floating-Bar- und Cookie-Hinweis-Block für Gutenberg — lässt "
+"beliebige Inhalte den Besuchern beim Scrollen folgen."
 
 #. Author of the plugin
 #: wpwing-sticky-block.php
@@ -36,635 +41,625 @@ msgstr "WPWing"
 msgid "https://wpwing.com/"
 msgstr "https://wpwing.com/"
 
-#: wpwing-sticky-block.php:31
+#: wpwing-sticky-block.php:30
+msgid "Live Demo"
+msgstr "Live-Demo"
+
+#: wpwing-sticky-block.php:42
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: build/index.js:1
-#: src/variations.js:7
+#: assets/public/index.js:1 assets/src/variations.js:7
 msgid "Sticky Nav Bar"
 msgstr "Sticky-Navigationsleiste"
 
-#: build/index.js:1
-#: src/variations.js:8
-msgid "A site title and navigation menu that sticks to the top of the viewport."
-msgstr "Ein Website-Titel und ein Navigationsmenü, die oben im Anzeigebereich fixiert bleiben."
+#: assets/public/index.js:1 assets/src/variations.js:8
+msgid ""
+"A site title and navigation menu that sticks to the top of the viewport."
+msgstr ""
+"Ein Website-Titel und ein Navigationsmenü, die oben im Anzeigebereich "
+"fixiert bleiben."
 
-#: build/index.js:1
-#: src/variations.js:32
+#: assets/public/index.js:1 assets/src/variations.js:41
 msgid "Cookie Notice Bar"
 msgstr "Cookie-Hinweisleiste"
 
-#: build/index.js:1
-#: src/variations.js:33
-msgid "A dismissible bar anchored to the bottom of the viewport, with an accept button."
-msgstr "Eine schließbare Leiste am unteren Rand des Anzeigebereichs mit einer Zustimmen-Schaltfläche."
+#: assets/public/index.js:1 assets/src/variations.js:42
+msgid ""
+"A dismissible bar anchored to the bottom of the viewport, with an accept "
+"button."
+msgstr ""
+"Eine schließbare Leiste am unteren Rand des Anzeigebereichs mit einer "
+"Zustimmen-Schaltfläche."
 
-#: build/index.js:1
-#: src/variations.js:50
-msgid "We use cookies to improve your experience on this site. By continuing to browse, you agree to our use of cookies."
-msgstr "Wir verwenden Cookies, um Ihre Erfahrung auf dieser Website zu verbessern. Wenn Sie weiter surfen, stimmen Sie unserer Verwendung von Cookies zu."
+#: assets/public/index.js:1 assets/src/variations.js:68
+msgid ""
+"We use cookies to improve your experience on this site. By continuing to "
+"browse, you agree to our use of cookies."
+msgstr ""
+"Wir verwenden Cookies, um Ihre Erfahrung auf dieser Website zu verbessern. "
+"Wenn Sie weiter surfen, stimmen Sie unserer Verwendung von Cookies zu."
 
-#: build/index.js:1
-#: src/variations.js:56
+#: assets/public/index.js:1 assets/src/variations.js:80
 msgid "Accept"
 msgstr "Akzeptieren"
 
-#: build/index.js:1
-#: src/variations.js:63
+#: assets/public/index.js:1 assets/src/variations.js:90
 msgid "Floating CTA"
 msgstr "Schwebender CTA"
 
-#: build/index.js:1
-#: src/variations.js:64
-msgid "A corner-anchored call-to-action button that reveals after the visitor scrolls."
-msgstr "Eine in der Ecke verankerte Call-to-Action-Schaltfläche, die nach dem Scrollen des Besuchers erscheint."
+#: assets/public/index.js:1 assets/src/variations.js:91
+msgid ""
+"A corner-anchored call-to-action button that reveals after the visitor "
+"scrolls."
+msgstr ""
+"Eine in der Ecke verankerte Call-to-Action-Schaltfläche, die nach dem "
+"Scrollen des Besuchers erscheint."
 
-#: build/index.js:1
-#: src/variations.js:77
+#: assets/public/index.js:1 assets/src/variations.js:113
 msgid "Get Started"
 msgstr "Loslegen"
 
-#: build/index.js:1
-#: src/variations.js:82
+#: assets/public/index.js:1 assets/src/variations.js:121
 msgid "Back to Top"
 msgstr "Nach oben"
 
-#: build/index.js:1
-#: src/variations.js:83
-msgid "A pill-shaped button that appears after scrolling and returns the visitor to the top of the page."
-msgstr "Eine pillenförmige Schaltfläche, die nach dem Scrollen erscheint und den Besucher zum Seitenanfang zurückbringt."
+#: assets/public/index.js:1 assets/src/variations.js:122
+msgid ""
+"A pill-shaped button that appears after scrolling and returns the visitor to "
+"the top of the page."
+msgstr ""
+"Eine pillenförmige Schaltfläche, die nach dem Scrollen erscheint und den "
+"Besucher zum Seitenanfang zurückbringt."
 
-#: build/index.js:1
-#: src/variations.js:98
+#: assets/public/index.js:1 assets/src/variations.js:144
 msgid "↑ Back to top"
 msgstr "↑ Nach oben"
 
-#: build/index.js:1
-#: src/edit.js:113
+#: assets/public/index.js:1 assets/src/edit.js:148
 msgid "Preview sticky styles"
 msgstr "Sticky-Stile in der Vorschau anzeigen"
 
-#: build/index.js:1
-#: src/edit.js:121
+#: assets/public/index.js:1 assets/src/edit.js:160
 msgid "Sticky Options"
 msgstr "Sticky-Optionen"
 
-#: build/index.js:1
-#: src/edit.js:124
+#: assets/public/index.js:1 assets/src/edit.js:164
 msgid "Sticky mode"
 msgstr "Sticky-Modus"
 
-#: build/index.js:1
-#: src/edit.js:127
+#: assets/public/index.js:1 assets/src/edit.js:171
 msgid "Whole page (viewport)"
 msgstr "Ganze Seite (Ansichtsfenster)"
 
-#: build/index.js:1
-#: src/edit.js:128
+#: assets/public/index.js:1 assets/src/edit.js:178
 msgid "Within parent container"
 msgstr "Innerhalb des übergeordneten Containers"
 
-#: build/index.js:1
-#: src/edit.js:131
-msgid "\"Whole page\" keeps the block on screen for the rest of the page. \"Within parent container\" keeps it sticky only while its parent container is in view, then lets it scroll away - ideal for sticky sidebars next to long content. The parent must be taller than the block."
-msgstr "„Ganze Seite“ hält den Block für den Rest der Seite auf dem Bildschirm. „Innerhalb des übergeordneten Containers“ hält ihn nur fixiert, solange sein übergeordneter Container sichtbar ist, und lässt ihn danach mitscrollen - ideal für Sticky-Seitenleisten neben langen Inhalten. Der übergeordnete Container muss höher als der Block sein."
+#: assets/public/index.js:1 assets/src/edit.js:188
+msgid ""
+"\"Whole page\" keeps the block on screen for the rest of the page. \"Within "
+"parent container\" keeps it sticky only while its parent container is in "
+"view, then lets it scroll away - ideal for sticky sidebars next to long "
+"content. The parent must be taller than the block."
+msgstr ""
+"„Ganze Seite“ hält den Block für den Rest der Seite auf dem Bildschirm. "
+"„Innerhalb des übergeordneten Containers“ hält ihn nur fixiert, solange sein "
+"übergeordneter Container sichtbar ist, und lässt ihn danach mitscrollen - "
+"ideal für Sticky-Seitenleisten neben langen Inhalten. Der übergeordnete "
+"Container muss höher als der Block sein."
 
-#: build/index.js:1
-#: src/edit.js:139
+#: assets/public/index.js:1 assets/src/edit.js:196
 msgid "Sticky position"
 msgstr "Sticky-Position"
 
-#: build/index.js:1
-#: src/edit.js:142
+#: assets/public/index.js:1 assets/src/edit.js:203
 msgid "Top"
 msgstr "Oben"
 
-#: build/index.js:1
-#: src/edit.js:143
+#: assets/public/index.js:1 assets/src/edit.js:210
 msgid "Bottom"
 msgstr "Unten"
 
-#: build/index.js:1
-#: src/edit.js:146
+#: assets/public/index.js:1 assets/src/edit.js:220
 msgid "Stick the block to the top or bottom of the viewport."
 msgstr "Fixiert den Block oben oder unten im Anzeigebereich."
 
-#: build/index.js:1
-#: src/edit.js:155
+#: assets/public/index.js:1 assets/src/edit.js:229
 msgid "Space from top (px)"
 msgstr "Abstand von oben (px)"
 
-#: build/index.js:1
-#: src/edit.js:162
+#: assets/public/index.js:1 assets/src/edit.js:241
 msgid "Gap between the top of the viewport and the sticky block."
-msgstr "Abstand zwischen dem oberen Rand des Anzeigebereichs und dem Sticky-Block."
+msgstr ""
+"Abstand zwischen dem oberen Rand des Anzeigebereichs und dem Sticky-Block."
 
-#: build/index.js:1
-#: src/edit.js:172
+#: assets/public/index.js:1 assets/src/edit.js:251
 msgid "Space from bottom (px)"
 msgstr "Abstand von unten (px)"
 
-#: build/index.js:1
-#: src/edit.js:179
+#: assets/public/index.js:1 assets/src/edit.js:263
 msgid "Gap between the bottom of the viewport and the sticky block."
-msgstr "Abstand zwischen dem unteren Rand des Anzeigebereichs und dem Sticky-Block."
+msgstr ""
+"Abstand zwischen dem unteren Rand des Anzeigebereichs und dem Sticky-Block."
 
-#: build/index.js:1
-#: src/edit.js:189
+#: assets/public/index.js:1 assets/src/edit.js:273
 msgid "Account for admin toolbar"
 msgstr "Admin-Symbolleiste berücksichtigen"
 
-#: build/index.js:1
-#: src/edit.js:193
+#: assets/public/index.js:1 assets/src/edit.js:277
 msgid "Shifts the block down by the admin bar height for logged-in users."
-msgstr "Verschiebt den Block für angemeldete Benutzer um die Höhe der Admin-Leiste nach unten."
+msgstr ""
+"Verschiebt den Block für angemeldete Benutzer um die Höhe der Admin-Leiste "
+"nach unten."
 
-#: build/index.js:1
-#: src/edit.js:206
+#: assets/public/index.js:1 assets/src/edit.js:292
 msgid "Z-index"
 msgstr "Z-Index"
 
-#: build/index.js:1
-#: src/edit.js:211
+#: assets/public/index.js:1 assets/src/edit.js:299
 msgid "Stack order when the block is sticky."
 msgstr "Stapelreihenfolge, wenn der Block fixiert ist."
 
-#: build/index.js:1
-#: src/edit.js:220
+#: assets/public/index.js:1 assets/src/edit.js:308
 msgid "Behavior"
 msgstr "Verhalten"
 
-#: build/index.js:1
-#: src/edit.js:225
-msgid "Reveal, scroll direction, and stop-before options apply to whole-page mode only - in container mode the parent's edges already control when the block sticks and releases."
-msgstr "Die Optionen für Anzeige, Scrollrichtung und Stopp-davor gelten nur im Ganzseitenmodus - im Container-Modus bestimmen bereits die Ränder des übergeordneten Elements, wann der Block fixiert und gelöst wird."
+#: assets/public/index.js:1 assets/src/edit.js:313
+msgid ""
+"Reveal, scroll direction, and stop-before options apply to whole-page mode "
+"only - in container mode the parent's edges already control when the block "
+"sticks and releases."
+msgstr ""
+"Die Optionen für Anzeige, Scrollrichtung und Stopp-davor gelten nur im "
+"Ganzseitenmodus - im Container-Modus bestimmen bereits die Ränder des "
+"übergeordneten Elements, wann der Block fixiert und gelöst wird."
 
-#: build/index.js:1
-#: src/edit.js:235
+#: assets/public/index.js:1 assets/src/edit.js:323
 msgid "Reveal"
 msgstr "Anzeige"
 
-#: build/index.js:1
-#: src/edit.js:239
+#: assets/public/index.js:1 assets/src/edit.js:330
 msgid "Immediately"
 msgstr "Sofort"
 
-#: build/index.js:1
-#: src/edit.js:243
+#: assets/public/index.js:1 assets/src/edit.js:337
 msgid "After scrolling"
 msgstr "Nach dem Scrollen"
 
-#: build/index.js:1
-#: src/edit.js:247
+#: assets/public/index.js:1 assets/src/edit.js:344
 msgid "After time delay"
 msgstr "Nach zeitlicher Verzögerung"
 
-#: build/index.js:1
-#: src/edit.js:257
+#: assets/public/index.js:1 assets/src/edit.js:358
 msgid "Choose when the block becomes visible and sticky."
 msgstr "Wählen Sie, wann der Block sichtbar und sticky wird."
 
-#: build/index.js:1
-#: src/edit.js:266
+#: assets/public/index.js:1 assets/src/edit.js:367
 msgid "Delay (seconds)"
 msgstr "Verzögerung (Sekunden)"
 
-#: build/index.js:1
-#: src/edit.js:273
+#: assets/public/index.js:1 assets/src/edit.js:379
 msgid "Reveal the block after this many seconds."
 msgstr "Zeigt den Block nach dieser Anzahl von Sekunden an."
 
-#: build/index.js:1
-#: src/edit.js:283
+#: assets/public/index.js:1 assets/src/edit.js:389
 msgid "Trigger unit"
 msgstr "Auslöser-Einheit"
 
-#: build/index.js:1
-#: src/edit.js:287
+#: assets/public/index.js:1 assets/src/edit.js:396
 msgid "Pixels"
 msgstr "Pixel"
 
-#: build/index.js:1
-#: src/edit.js:291
+#: assets/public/index.js:1 assets/src/edit.js:403
 msgid "Percentage of page"
 msgstr "Prozentsatz der Seite"
 
-#: build/index.js:1
-#: src/edit.js:304
+#: assets/public/index.js:1 assets/src/edit.js:422
 msgid "Scroll trigger (%)"
 msgstr "Scroll-Auslöser (%)"
 
-#: build/index.js:1
-#: src/edit.js:311
+#: assets/public/index.js:1 assets/src/edit.js:435
 msgid "Reveal after this percentage of the page has been scrolled."
 msgstr "Wird angezeigt, nachdem dieser Prozentsatz der Seite gescrollt wurde."
 
-#: build/index.js:1
-#: src/edit.js:320
+#: assets/public/index.js:1 assets/src/edit.js:445
 msgid "Scroll trigger offset (px)"
 msgstr "Scroll-Auslöser-Versatz (px)"
 
-#: build/index.js:1
-#: src/edit.js:327
-msgid "Stick only after the visitor has scrolled at least this many pixels. 0 = stick as soon as the block reaches the viewport edge."
-msgstr "Wird erst fixiert, nachdem der Besucher mindestens so viele Pixel gescrollt hat. 0 = fixieren, sobald der Block den Rand des Anzeigebereichs erreicht."
+#: assets/public/index.js:1 assets/src/edit.js:458
+msgid ""
+"Stick only after the visitor has scrolled at least this many pixels. 0 = "
+"stick as soon as the block reaches the viewport edge."
+msgstr ""
+"Wird erst fixiert, nachdem der Besucher mindestens so viele Pixel gescrollt "
+"hat. 0 = fixieren, sobald der Block den Rand des Anzeigebereichs erreicht."
 
-#: build/index.js:1
-#: src/edit.js:337
+#: assets/public/index.js:1 assets/src/edit.js:468
 msgid "Stick when"
 msgstr "Fixieren wenn"
 
-#: build/index.js:1
-#: src/edit.js:341
+#: assets/public/index.js:1 assets/src/edit.js:475
 msgid "Always"
 msgstr "Immer"
 
-#: build/index.js:1
-#: src/edit.js:345
+#: assets/public/index.js:1 assets/src/edit.js:482
 msgid "Only while scrolling up"
 msgstr "Nur beim Hochscrollen"
 
-#: build/index.js:1
-#: src/edit.js:355
-msgid "\"Only while scrolling up\" hides the block when scrolling down and reveals it on scroll up — a common pattern for sticky headers."
-msgstr "„Nur beim Hochscrollen“ blendet den Block beim Herunterscrollen aus und zeigt ihn beim Hochscrollen an — ein gängiges Muster für Sticky-Header."
+#: assets/public/index.js:1 assets/src/edit.js:494
+msgid ""
+"\"Only while scrolling up\" hides the block when scrolling down and reveals "
+"it on scroll up — a common pattern for sticky headers."
+msgstr ""
+"„Nur beim Hochscrollen“ blendet den Block beim Herunterscrollen aus und "
+"zeigt ihn beim Hochscrollen an — ein gängiges Muster für Sticky-Header."
 
-#: build/index.js:1
-#: src/edit.js:363
+#: assets/public/index.js:1 assets/src/edit.js:502
 msgid "Stop before element (CSS selector)"
 msgstr "Vor Element stoppen (CSS-Selektor)"
 
-#: build/index.js:1
-#: src/edit.js:369
+#: assets/public/index.js:1 assets/src/edit.js:513
 msgid "Un-sticks the block when it reaches this element. E.g. #footer"
 msgstr "Löst den Block, wenn er dieses Element erreicht. Z. B. #footer"
 
-#: build/index.js:1
-#: src/edit.js:379
+#: assets/public/index.js:1 assets/src/edit.js:523
 msgid "Show a dismiss (×) button"
 msgstr "Schließen-Schaltfläche (×) anzeigen"
 
-#: build/index.js:1
-#: src/edit.js:384
-msgid "Adds a close button so visitors can dismiss the block. Ideal for cookie bars and floating CTAs."
-msgstr "Fügt eine Schließen-Schaltfläche hinzu, mit der Besucher den Block schließen können. Ideal für Cookie-Leisten und schwebende CTAs."
+#: assets/public/index.js:1 assets/src/edit.js:533
+msgid ""
+"Adds a close button so visitors can dismiss the block. Ideal for cookie bars "
+"and floating CTAs."
+msgstr ""
+"Fügt eine Schließen-Schaltfläche hinzu, mit der Besucher den Block schließen "
+"können. Ideal für Cookie-Leisten und schwebende CTAs."
 
-#: build/index.js:1
-#: src/edit.js:394
+#: assets/public/index.js:1 assets/src/edit.js:543
 msgid "Remember dismissal for (days)"
 msgstr "Schließen merken für (Tage)"
 
-#: build/index.js:1
-#: src/edit.js:401
-msgid "How long to keep the block hidden after a visitor dismisses it. 0 = until the page is reloaded."
-msgstr "Wie lange der Block ausgeblendet bleibt, nachdem ein Besucher ihn geschlossen hat. 0 = bis die Seite neu geladen wird."
+#: assets/public/index.js:1 assets/src/edit.js:555
+msgid ""
+"How long to keep the block hidden after a visitor dismisses it. 0 = until "
+"the page is reloaded."
+msgstr ""
+"Wie lange der Block ausgeblendet bleibt, nachdem ein Besucher ihn "
+"geschlossen hat. 0 = bis die Seite neu geladen wird."
 
-#: build/index.js:1
-#: src/edit.js:409
+#: assets/public/index.js:1 assets/src/edit.js:563
 msgid "Dismiss button position"
 msgstr "Position der Schließen-Schaltfläche"
 
-#: build/index.js:1
-#: src/edit.js:412
+#: assets/public/index.js:1 assets/src/edit.js:570
 msgid "Right"
 msgstr "Rechts"
 
-#: build/index.js:1
-#: src/edit.js:413
+#: assets/public/index.js:1 assets/src/edit.js:577
 msgid "Left"
 msgstr "Links"
 
-#: build/index.js:1
-#: src/edit.js:422
+#: assets/public/index.js:1 assets/src/edit.js:593
 msgid "Dismiss button size (px)"
 msgstr "Größe der Schließen-Schaltfläche (px)"
 
-#: build/index.js:1
-#: src/edit.js:429
+#: assets/public/index.js:1 assets/src/edit.js:605
 msgid "Diameter of the close button. The × icon scales with it."
-msgstr "Durchmesser der Schließen-Schaltfläche. Das ×-Symbol skaliert entsprechend."
+msgstr ""
+"Durchmesser der Schließen-Schaltfläche. Das ×-Symbol skaliert entsprechend."
 
-#: build/index.js:1
-#: src/edit.js:436
+#: assets/public/index.js:1 assets/src/edit.js:613
 msgid "Dismiss icon color"
 msgstr "Farbe des Schließen-Symbols"
 
-#: build/index.js:1
-#: src/edit.js:446
+#: assets/public/index.js:1 assets/src/edit.js:629
 msgid "Dismiss button background"
 msgstr "Hintergrund der Schließen-Schaltfläche"
 
-#: build/index.js:1
-#: src/edit.js:460
+#: assets/public/index.js:1 assets/src/edit.js:649
 msgid "Responsive"
 msgstr "Responsiv"
 
-#: build/index.js:1
-#: src/edit.js:465
+#: assets/public/index.js:1 assets/src/edit.js:654
 msgid "Disable sticky on mobile"
 msgstr "Sticky auf Mobilgeräten deaktivieren"
 
-#: build/index.js:1
-#: src/edit.js:475
+#: assets/public/index.js:1 assets/src/edit.js:669
 msgid "Mobile breakpoint (px)"
 msgstr "Mobiler Breakpoint (px)"
 
-#: build/index.js:1
-#: src/edit.js:485
+#: assets/public/index.js:1 assets/src/edit.js:681
 msgid "Sticky is disabled when the viewport is narrower than this value."
-msgstr "Sticky wird deaktiviert, wenn der Anzeigebereich schmaler als dieser Wert ist."
+msgstr ""
+"Sticky wird deaktiviert, wenn der Anzeigebereich schmaler als dieser Wert "
+"ist."
 
-#: build/index.js:1
-#: src/edit.js:494
+#: assets/public/index.js:1 assets/src/edit.js:690
 msgid "Disable sticky on desktop"
 msgstr "Sticky auf Desktop deaktivieren"
 
-#: build/index.js:1
-#: src/edit.js:504
+#: assets/public/index.js:1 assets/src/edit.js:705
 msgid "Desktop breakpoint (px)"
 msgstr "Desktop-Breakpoint (px)"
 
-#: build/index.js:1
-#: src/edit.js:514
+#: assets/public/index.js:1 assets/src/edit.js:717
 msgid "Sticky is disabled when the viewport is wider than this value."
-msgstr "Sticky wird deaktiviert, wenn der Anzeigebereich breiter als dieser Wert ist."
+msgstr ""
+"Sticky wird deaktiviert, wenn der Anzeigebereich breiter als dieser Wert ist."
 
-#: build/index.js:1
-#: src/edit.js:524
+#: assets/public/index.js:1 assets/src/edit.js:727
 msgid "Sticky State Styles"
 msgstr "Sticky-Zustand-Stile"
 
-#: build/index.js:1
-#: src/edit.js:529
+#: assets/public/index.js:1 assets/src/edit.js:735
 msgid "Preview sticky styles in editor"
 msgstr "Sticky-Stile im Editor als Vorschau anzeigen"
 
-#: build/index.js:1
-#: src/edit.js:530
-msgid "Apply sticky-state colours, shadow, and padding to the block canvas so you can see how it will look when stuck."
-msgstr "Wendet Farben, Schatten und Innenabstand des Sticky-Zustands auf die Blockfläche an, damit Sie sehen, wie es im fixierten Zustand aussieht."
+#: assets/public/index.js:1 assets/src/edit.js:739
+msgid ""
+"Apply sticky-state colours, shadow, and padding to the block canvas so you "
+"can see how it will look when stuck."
+msgstr ""
+"Wendet Farben, Schatten und Innenabstand des Sticky-Zustands auf die "
+"Blockfläche an, damit Sie sehen, wie es im fixierten Zustand aussieht."
 
-#: build/index.js:1
-#: src/edit.js:542
+#: assets/public/index.js:1 assets/src/edit.js:760
 msgid "Background color when sticky"
 msgstr "Hintergrundfarbe im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:553
+#: assets/public/index.js:1 assets/src/edit.js:777
 msgid "Text color when sticky"
 msgstr "Textfarbe im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:565
+#: assets/public/index.js:1 assets/src/edit.js:794
 msgid "Opacity when sticky (%)"
 msgstr "Deckkraft im Sticky-Zustand (%)"
 
-#: build/index.js:1
-#: src/edit.js:572
-msgid "Makes the block semi-transparent while it is sticky. 100 = fully opaque."
-msgstr "Macht den Block halbtransparent, während er sticky ist. 100 = vollständig deckend."
+#: assets/public/index.js:1 assets/src/edit.js:806
+msgid ""
+"Makes the block semi-transparent while it is sticky. 100 = fully opaque."
+msgstr ""
+"Macht den Block halbtransparent, während er sticky ist. 100 = vollständig "
+"deckend."
 
-#: build/index.js:1
-#: src/edit.js:580
+#: assets/public/index.js:1 assets/src/edit.js:814
 msgid "Shadow when sticky"
 msgstr "Schatten im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:584
-#: src/edit.js:642
-#: src/edit.js:735
+#: assets/public/index.js:1 assets/src/edit.js:821 assets/src/edit.js:916
+#: assets/src/edit.js:1104
 msgid "None"
 msgstr "Keine"
 
-#: build/index.js:1
-#: src/edit.js:588
+#: assets/public/index.js:1 assets/src/edit.js:828
 msgid "Small"
 msgstr "Klein"
 
-#: build/index.js:1
-#: src/edit.js:592
+#: assets/public/index.js:1 assets/src/edit.js:835
 msgid "Medium"
 msgstr "Mittel"
 
-#: build/index.js:1
-#: src/edit.js:596
+#: assets/public/index.js:1 assets/src/edit.js:842
 msgid "Large"
 msgstr "Groß"
 
-#: build/index.js:1
-#: src/edit.js:603
+#: assets/public/index.js:1 assets/src/edit.js:852
 msgid "Adds a drop shadow beneath the block once it becomes sticky."
-msgstr "Fügt einen Schlagschatten unter dem Block hinzu, sobald er sticky wird."
+msgstr ""
+"Fügt einen Schlagschatten unter dem Block hinzu, sobald er sticky wird."
 
-#: build/index.js:1
-#: src/edit.js:613
+#: assets/public/index.js:1 assets/src/edit.js:868
 msgid "Padding when sticky (px)"
 msgstr "Innenabstand im Sticky-Zustand (px)"
 
-#: build/index.js:1
-#: src/edit.js:629
+#: assets/public/index.js:1 assets/src/edit.js:893
 msgid "Padding applied to all sides only while the block is sticky."
-msgstr "Innenabstand, der nur auf allen Seiten angewendet wird, während der Block sticky ist."
+msgstr ""
+"Innenabstand, der nur auf allen Seiten angewendet wird, während der Block "
+"sticky ist."
 
-#: build/index.js:1
-#: src/edit.js:639
+#: assets/public/index.js:1 assets/src/edit.js:909
 msgid "Border when sticky"
 msgstr "Rahmen im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:643
+#: assets/public/index.js:1 assets/src/edit.js:923
 msgid "Solid"
 msgstr "Durchgezogen"
 
-#: build/index.js:1
-#: src/edit.js:644
+#: assets/public/index.js:1 assets/src/edit.js:930
 msgid "Dashed"
 msgstr "Gestrichelt"
 
-#: build/index.js:1
-#: src/edit.js:649
+#: assets/public/index.js:1 assets/src/edit.js:942
 msgid "Adds a border only while the block is sticky."
 msgstr "Fügt einen Rahmen nur hinzu, während der Block sticky ist."
 
-#: build/index.js:1
-#: src/edit.js:659
+#: assets/public/index.js:1 assets/src/edit.js:952
 msgid "Border width (px)"
 msgstr "Rahmenbreite (px)"
 
-#: build/index.js:1
-#: src/edit.js:669
+#: assets/public/index.js:1 assets/src/edit.js:968
 msgid "Border color when sticky"
 msgstr "Rahmenfarbe im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:682
+#: assets/public/index.js:1 assets/src/edit.js:986
 msgid "Border radius when sticky (px)"
 msgstr "Rahmenradius im Sticky-Zustand (px)"
 
-#: build/index.js:1
-#: src/edit.js:689
+#: assets/public/index.js:1 assets/src/edit.js:998
 msgid "Rounds the block's corners only while it is sticky."
 msgstr "Rundet die Ecken des Blocks nur ab, während er sticky ist."
 
-#: build/index.js:1
-#: src/edit.js:701
+#: assets/public/index.js:1 assets/src/edit.js:1016
 msgid "Full width when sticky"
 msgstr "Volle Breite im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:706
+#: assets/public/index.js:1 assets/src/edit.js:1027
 msgid "Expands the block to span the full viewport width when sticky."
-msgstr "Erweitert den Block auf die volle Breite des Anzeigebereichs im Sticky-Zustand."
+msgstr ""
+"Erweitert den Block auf die volle Breite des Anzeigebereichs im Sticky-"
+"Zustand."
 
-#: build/index.js:1
-#: src/edit.js:715
+#: assets/public/index.js:1 assets/src/edit.js:1036
+msgid "Min width when sticky (px)"
+msgstr "Mindestbreite im Sticky-Zustand (px)"
+
+#: assets/public/index.js:1 assets/src/edit.js:1048
+msgid ""
+"Prevents the block from shrinking below this width while sticky. 0 = no "
+"minimum."
+msgstr ""
+"Verhindert, dass der Block im Sticky-Zustand unter diese Breite schrumpft. 0 "
+"= kein Minimum."
+
+#: assets/public/index.js:1 assets/src/edit.js:1056
+msgid "Max width when sticky (px)"
+msgstr "Maximale Breite im Sticky-Zustand (px)"
+
+#: assets/public/index.js:1 assets/src/edit.js:1068
+msgid "Caps the block's width while sticky. 0 = no maximum."
+msgstr "Begrenzt die Breite des Blocks im Sticky-Zustand. 0 = kein Maximum."
+
+#: assets/public/index.js:1 assets/src/edit.js:1076
 msgid "Scale when sticky (%)"
 msgstr "Skalierung im Sticky-Zustand (%)"
 
-#: build/index.js:1
-#: src/edit.js:722
-msgid "Shrinks the block to this percentage of its size when sticky. Useful for logos or nav bars that scale down on scroll."
-msgstr "Verkleinert den Block im Sticky-Zustand auf diesen Prozentsatz seiner Größe. Nützlich für Logos oder Navigationsleisten, die beim Scrollen kleiner werden."
+#: assets/public/index.js:1 assets/src/edit.js:1088
+msgid ""
+"Shrinks the block to this percentage of its size when sticky. Useful for "
+"logos or nav bars that scale down on scroll."
+msgstr ""
+"Verkleinert den Block im Sticky-Zustand auf diesen Prozentsatz seiner Größe. "
+"Nützlich für Logos oder Navigationsleisten, die beim Scrollen kleiner werden."
 
-#: build/index.js:1
-#: src/edit.js:731
+#: assets/public/index.js:1 assets/src/edit.js:1097
 msgid "Entry & exit transition"
 msgstr "Ein- und Ausblendübergang"
 
-#: build/index.js:1
-#: src/edit.js:739
+#: assets/public/index.js:1 assets/src/edit.js:1111
 msgid "Fade"
 msgstr "Überblenden"
 
-#: build/index.js:1
-#: src/edit.js:743
+#: assets/public/index.js:1 assets/src/edit.js:1118
 msgid "Slide"
 msgstr "Gleiten"
 
-#: build/index.js:1
-#: src/edit.js:747
+#: assets/public/index.js:1 assets/src/edit.js:1125
 msgid "Fade + Slide"
 msgstr "Überblenden + Gleiten"
 
-#: build/index.js:1
-#: src/edit.js:754
+#: assets/public/index.js:1 assets/src/edit.js:1137
 msgid "Animation played when the block enters and exits the sticky state."
-msgstr "Animation, die abgespielt wird, wenn der Block in den Sticky-Zustand wechselt und ihn verlässt."
+msgstr ""
+"Animation, die abgespielt wird, wenn der Block in den Sticky-Zustand "
+"wechselt und ihn verlässt."
 
-#: build/index.js:1
-#: src/edit.js:765
+#: assets/public/index.js:1 assets/src/edit.js:1148
 msgid "Transition duration (ms)"
 msgstr "Übergangsdauer (ms)"
 
-#: build/index.js:1
-#: src/edit.js:775
+#: assets/public/index.js:1 assets/src/edit.js:1160
 msgid "How long the entry animation takes in milliseconds."
 msgstr "Wie lange die Eintrittsanimation in Millisekunden dauert."
 
-#: build/index.js:1
-#: src/edit.js:783
+#: assets/public/index.js:1 assets/src/edit.js:1168
 msgid "Transition easing"
 msgstr "Übergangs-Easing"
 
-#: build/index.js:1
-#: src/edit.js:786
+#: assets/public/index.js:1 assets/src/edit.js:1175
 msgid "Ease (default)"
 msgstr "Ease (Standard)"
 
-#: build/index.js:1
-#: src/edit.js:787
+#: assets/public/index.js:1 assets/src/edit.js:1182
 msgid "Ease in"
 msgstr "Ease-in"
 
-#: build/index.js:1
-#: src/edit.js:788
+#: assets/public/index.js:1 assets/src/edit.js:1189
 msgid "Ease out"
 msgstr "Ease-out"
 
-#: build/index.js:1
-#: src/edit.js:789
+#: assets/public/index.js:1 assets/src/edit.js:1196
 msgid "Ease in-out"
 msgstr "Ease-in-out"
 
-#: build/index.js:1
-#: src/edit.js:790
+#: assets/public/index.js:1 assets/src/edit.js:1203
 msgid "Linear"
 msgstr "Linear"
 
-#: build/index.js:1
-#: src/edit.js:795
+#: assets/public/index.js:1 assets/src/edit.js:1215
 msgid "Controls the acceleration curve of the animation."
 msgstr "Steuert die Beschleunigungskurve der Animation."
 
-#: build/index.js:1
-#: src/edit.js:806
+#: assets/public/index.js:1 assets/src/edit.js:1226
 msgid "Accessibility"
 msgstr "Barrierefreiheit"
 
-#: build/index.js:1
-#: src/edit.js:811
+#: assets/public/index.js:1 assets/src/edit.js:1231
 msgid "ARIA label"
 msgstr "ARIA-Label"
 
-#: build/index.js:1
-#: src/edit.js:813
+#: assets/public/index.js:1 assets/src/edit.js:1236
 msgid "e.g. Site navigation"
 msgstr "z. B. Website-Navigation"
 
-#: build/index.js:1
-#: src/edit.js:817
-msgid "Adds an aria-label attribute to the sticky wrapper, improving screen reader context. Leave blank to omit."
-msgstr "Fügt dem Sticky-Wrapper ein aria-label-Attribut hinzu, das den Kontext für Screenreader verbessert. Leer lassen, um es wegzulassen."
+#: assets/public/index.js:1 assets/src/edit.js:1243
+msgid ""
+"Adds an aria-label attribute to the sticky wrapper, improving screen reader "
+"context. Leave blank to omit."
+msgstr ""
+"Fügt dem Sticky-Wrapper ein aria-label-Attribut hinzu, das den Kontext für "
+"Screenreader verbessert. Leer lassen, um es wegzulassen."
 
-#: build/index.js:1
-#: src/edit.js:826
+#: assets/public/index.js:1 assets/src/edit.js:1252
 msgid "Advanced"
 msgstr "Erweitert"
 
-#: build/index.js:1
-#: src/edit.js:831
+#: assets/public/index.js:1 assets/src/edit.js:1257
 msgid "CSS class when sticky"
 msgstr "CSS-Klasse im Sticky-Zustand"
 
-#: build/index.js:1
-#: src/edit.js:837
-msgid "Extra CSS classes added to the block when it is sticky. Separate multiple classes with spaces."
-msgstr "Zusätzliche CSS-Klassen, die dem Block im Sticky-Zustand hinzugefügt werden. Mehrere Klassen durch Leerzeichen trennen."
+#: assets/public/index.js:1 assets/src/edit.js:1266
+msgid ""
+"Extra CSS classes added to the block when it is sticky. Separate multiple "
+"classes with spaces."
+msgstr ""
+"Zusätzliche CSS-Klassen, die dem Block im Sticky-Zustand hinzugefügt werden. "
+"Mehrere Klassen durch Leerzeichen trennen."
 
-#: build/index.js:1
-#: src/edit.js:852
-#: src/save.js:110
+#: assets/public/index.js:1 assets/src/edit.js:1285 assets/src/save.js:163
 msgid "Dismiss"
 msgstr "Schließen"
 
-#: build/block.json
-#: src/block.json
+#: assets/public/block.json assets/src/block.json
 msgctxt "block title"
 msgid "Sticky Block for Gutenberg"
 msgstr "Sticky-Block für Gutenberg"
 
-#: build/block.json
-#: src/block.json
+#: assets/public/block.json assets/src/block.json
 msgctxt "block keyword"
 msgid "Sticky"
 msgstr "Sticky"
 
-#: build/block.json
-#: src/block.json
+#: assets/public/block.json assets/src/block.json
 msgctxt "block keyword"
 msgid "Sticky Block"
 msgstr "Sticky-Block"
 
-#: build/block.json
-#: src/block.json
+#: assets/public/block.json assets/src/block.json
 msgctxt "block keyword"
 msgid "WPWing"
 msgstr "WPWing"
 
-#: build/block.json
-#: src/block.json
+#: assets/public/block.json assets/src/block.json
 msgctxt "block description"
-msgid "A container block that sticks to the top of the viewport as visitors scroll — with entry/exit transitions, sticky-state styles, full-width mode, and more."
-msgstr "Ein Container-Block, der beim Scrollen der Besucher oben im Anzeigebereich fixiert bleibt — mit Ein-/Ausblendübergängen, Sticky-Zustand-Stilen, Vollbreitenmodus und mehr."
+msgid ""
+"A container block that sticks to the top of the viewport as visitors scroll "
+"— with entry/exit transitions, sticky-state styles, full-width mode, and "
+"more."
+msgstr ""
+"Ein Container-Block, der beim Scrollen der Besucher oben im Anzeigebereich "
+"fixiert bleibt — mit Ein-/Ausblendübergängen, Sticky-Zustand-Stilen, "
+"Vollbreitenmodus und mehr."
 
+#~ msgid "Sticky Block for Gutenberg"
+#~ msgstr "Sticky-Block für Gutenberg"
