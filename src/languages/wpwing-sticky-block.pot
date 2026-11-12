@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sticky Header & Floating Bar Block by WPWing 2.14.0\n"
+"Project-Id-Version: Sticky Header & Floating Bar Block by WPWing 2.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpwing-sticky-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-29T07:06:23+00:00\n"
+"POT-Creation-Date: 2026-11-12T09:39:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpwing-sticky-block\n"
@@ -34,12 +34,43 @@ msgstr ""
 msgid "https://wpwing.com/"
 msgstr ""
 
-#: wpwing-sticky-block.php:30
+#: wpwing-sticky-block.php:129
 msgid "Live Demo"
 msgstr ""
 
-#: wpwing-sticky-block.php:42
+#: wpwing-sticky-block.php:132
+#: wpwing-sticky-block.php:147
 msgid "Documentation"
+msgstr ""
+
+#: wpwing-sticky-block.php:135
+msgid "Support"
+msgstr ""
+
+#: wpwing-sticky-block.php:150
+msgid "Support Forum"
+msgstr ""
+
+#: assets/public/index.js:1
+#: assets/src/ReviewPrompt.js:61
+msgid "Enjoying Sticky Block?"
+msgstr ""
+
+#: assets/public/index.js:1
+#: assets/src/ReviewPrompt.js:65
+msgid "You have been using Sticky Block for over 30 days! If it has been helpful, please consider leaving a 5-star review on WordPress.org — it helps others find us and keeps development active."
+msgstr ""
+
+#: assets/public/index.js:1
+#: assets/src/ReviewPrompt.js:79
+msgid "Leave a Review"
+msgstr ""
+
+#: assets/public/index.js:1
+#: assets/src/edit.js:1287
+#: assets/src/ReviewPrompt.js:86
+#: assets/src/save.js:163
+msgid "Dismiss"
 msgstr ""
 
 #: assets/public/index.js:1
@@ -103,561 +134,555 @@ msgid "↑ Back to top"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:148
+#: assets/src/edit.js:149
 msgid "Preview sticky styles"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:160
+#: assets/src/edit.js:162
 msgid "Sticky Options"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:164
+#: assets/src/edit.js:166
 msgid "Sticky mode"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:171
+#: assets/src/edit.js:173
 msgid "Whole page (viewport)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:178
+#: assets/src/edit.js:180
 msgid "Within parent container"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:188
+#: assets/src/edit.js:190
 msgid "\"Whole page\" keeps the block on screen for the rest of the page. \"Within parent container\" keeps it sticky only while its parent container is in view, then lets it scroll away - ideal for sticky sidebars next to long content. The parent must be taller than the block."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:196
+#: assets/src/edit.js:198
 msgid "Sticky position"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:203
+#: assets/src/edit.js:205
 msgid "Top"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:210
+#: assets/src/edit.js:212
 msgid "Bottom"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:220
+#: assets/src/edit.js:222
 msgid "Stick the block to the top or bottom of the viewport."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:229
+#: assets/src/edit.js:231
 msgid "Space from top (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:241
+#: assets/src/edit.js:243
 msgid "Gap between the top of the viewport and the sticky block."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:251
+#: assets/src/edit.js:253
 msgid "Space from bottom (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:263
+#: assets/src/edit.js:265
 msgid "Gap between the bottom of the viewport and the sticky block."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:273
+#: assets/src/edit.js:275
 msgid "Account for admin toolbar"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:277
+#: assets/src/edit.js:279
 msgid "Shifts the block down by the admin bar height for logged-in users."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:292
+#: assets/src/edit.js:294
 msgid "Z-index"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:299
+#: assets/src/edit.js:301
 msgid "Stack order when the block is sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:308
+#: assets/src/edit.js:310
 msgid "Behavior"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:313
+#: assets/src/edit.js:315
 msgid "Reveal, scroll direction, and stop-before options apply to whole-page mode only - in container mode the parent's edges already control when the block sticks and releases."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:323
+#: assets/src/edit.js:325
 msgid "Reveal"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:330
+#: assets/src/edit.js:332
 msgid "Immediately"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:337
+#: assets/src/edit.js:339
 msgid "After scrolling"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:344
+#: assets/src/edit.js:346
 msgid "After time delay"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:358
+#: assets/src/edit.js:360
 msgid "Choose when the block becomes visible and sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:367
+#: assets/src/edit.js:369
 msgid "Delay (seconds)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:379
+#: assets/src/edit.js:381
 msgid "Reveal the block after this many seconds."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:389
+#: assets/src/edit.js:391
 msgid "Trigger unit"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:396
+#: assets/src/edit.js:398
 msgid "Pixels"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:403
+#: assets/src/edit.js:405
 msgid "Percentage of page"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:422
+#: assets/src/edit.js:424
 msgid "Scroll trigger (%)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:435
+#: assets/src/edit.js:437
 msgid "Reveal after this percentage of the page has been scrolled."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:445
+#: assets/src/edit.js:447
 msgid "Scroll trigger offset (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:458
+#: assets/src/edit.js:460
 msgid "Stick only after the visitor has scrolled at least this many pixels. 0 = stick as soon as the block reaches the viewport edge."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:468
+#: assets/src/edit.js:470
 msgid "Stick when"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:475
+#: assets/src/edit.js:477
 msgid "Always"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:482
+#: assets/src/edit.js:484
 msgid "Only while scrolling up"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:494
+#: assets/src/edit.js:496
 msgid "\"Only while scrolling up\" hides the block when scrolling down and reveals it on scroll up — a common pattern for sticky headers."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:502
+#: assets/src/edit.js:504
 msgid "Stop before element (CSS selector)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:513
+#: assets/src/edit.js:515
 msgid "Un-sticks the block when it reaches this element. E.g. #footer"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:523
+#: assets/src/edit.js:525
 msgid "Show a dismiss (×) button"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:533
+#: assets/src/edit.js:535
 msgid "Adds a close button so visitors can dismiss the block. Ideal for cookie bars and floating CTAs."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:543
+#: assets/src/edit.js:545
 msgid "Remember dismissal for (days)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:555
+#: assets/src/edit.js:557
 msgid "How long to keep the block hidden after a visitor dismisses it. 0 = until the page is reloaded."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:563
+#: assets/src/edit.js:565
 msgid "Dismiss button position"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:570
+#: assets/src/edit.js:572
 msgid "Right"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:577
+#: assets/src/edit.js:579
 msgid "Left"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:593
+#: assets/src/edit.js:595
 msgid "Dismiss button size (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:605
+#: assets/src/edit.js:607
 msgid "Diameter of the close button. The × icon scales with it."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:613
+#: assets/src/edit.js:615
 msgid "Dismiss icon color"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:629
+#: assets/src/edit.js:631
 msgid "Dismiss button background"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:649
+#: assets/src/edit.js:651
 msgid "Responsive"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:654
+#: assets/src/edit.js:656
 msgid "Disable sticky on mobile"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:669
+#: assets/src/edit.js:671
 msgid "Mobile breakpoint (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:681
+#: assets/src/edit.js:683
 msgid "Sticky is disabled when the viewport is narrower than this value."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:690
+#: assets/src/edit.js:692
 msgid "Disable sticky on desktop"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:705
+#: assets/src/edit.js:707
 msgid "Desktop breakpoint (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:717
+#: assets/src/edit.js:719
 msgid "Sticky is disabled when the viewport is wider than this value."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:727
+#: assets/src/edit.js:729
 msgid "Sticky State Styles"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:735
+#: assets/src/edit.js:737
 msgid "Preview sticky styles in editor"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:739
+#: assets/src/edit.js:741
 msgid "Apply sticky-state colours, shadow, and padding to the block canvas so you can see how it will look when stuck."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:760
+#: assets/src/edit.js:762
 msgid "Background color when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:777
+#: assets/src/edit.js:779
 msgid "Text color when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:794
+#: assets/src/edit.js:796
 msgid "Opacity when sticky (%)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:806
+#: assets/src/edit.js:808
 msgid "Makes the block semi-transparent while it is sticky. 100 = fully opaque."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:814
+#: assets/src/edit.js:816
 msgid "Shadow when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:821
-#: assets/src/edit.js:916
-#: assets/src/edit.js:1104
+#: assets/src/edit.js:823
+#: assets/src/edit.js:918
+#: assets/src/edit.js:1106
 msgid "None"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:828
+#: assets/src/edit.js:830
 msgid "Small"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:835
+#: assets/src/edit.js:837
 msgid "Medium"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:842
+#: assets/src/edit.js:844
 msgid "Large"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:852
+#: assets/src/edit.js:854
 msgid "Adds a drop shadow beneath the block once it becomes sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:868
+#: assets/src/edit.js:870
 msgid "Padding when sticky (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:893
+#: assets/src/edit.js:895
 msgid "Padding applied to all sides only while the block is sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:909
+#: assets/src/edit.js:911
 msgid "Border when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:923
+#: assets/src/edit.js:925
 msgid "Solid"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:930
+#: assets/src/edit.js:932
 msgid "Dashed"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:942
+#: assets/src/edit.js:944
 msgid "Adds a border only while the block is sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:952
+#: assets/src/edit.js:954
 msgid "Border width (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:968
+#: assets/src/edit.js:970
 msgid "Border color when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:986
+#: assets/src/edit.js:988
 msgid "Border radius when sticky (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:998
+#: assets/src/edit.js:1000
 msgid "Rounds the block's corners only while it is sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1016
+#: assets/src/edit.js:1018
 msgid "Full width when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1027
+#: assets/src/edit.js:1029
 msgid "Expands the block to span the full viewport width when sticky."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1036
+#: assets/src/edit.js:1038
 msgid "Min width when sticky (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1048
+#: assets/src/edit.js:1050
 msgid "Prevents the block from shrinking below this width while sticky. 0 = no minimum."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1056
+#: assets/src/edit.js:1058
 msgid "Max width when sticky (px)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1068
+#: assets/src/edit.js:1070
 msgid "Caps the block's width while sticky. 0 = no maximum."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1076
+#: assets/src/edit.js:1078
 msgid "Scale when sticky (%)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1088
+#: assets/src/edit.js:1090
 msgid "Shrinks the block to this percentage of its size when sticky. Useful for logos or nav bars that scale down on scroll."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1097
+#: assets/src/edit.js:1099
 msgid "Entry & exit transition"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1111
+#: assets/src/edit.js:1113
 msgid "Fade"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1118
+#: assets/src/edit.js:1120
 msgid "Slide"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1125
+#: assets/src/edit.js:1127
 msgid "Fade + Slide"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1137
+#: assets/src/edit.js:1139
 msgid "Animation played when the block enters and exits the sticky state."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1148
+#: assets/src/edit.js:1150
 msgid "Transition duration (ms)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1160
+#: assets/src/edit.js:1162
 msgid "How long the entry animation takes in milliseconds."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1168
+#: assets/src/edit.js:1170
 msgid "Transition easing"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1175
+#: assets/src/edit.js:1177
 msgid "Ease (default)"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1182
+#: assets/src/edit.js:1184
 msgid "Ease in"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1189
+#: assets/src/edit.js:1191
 msgid "Ease out"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1196
+#: assets/src/edit.js:1198
 msgid "Ease in-out"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1203
+#: assets/src/edit.js:1205
 msgid "Linear"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1215
+#: assets/src/edit.js:1217
 msgid "Controls the acceleration curve of the animation."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1226
+#: assets/src/edit.js:1228
 msgid "Accessibility"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1231
+#: assets/src/edit.js:1233
 msgid "ARIA label"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1236
+#: assets/src/edit.js:1238
 msgid "e.g. Site navigation"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1243
+#: assets/src/edit.js:1245
 msgid "Adds an aria-label attribute to the sticky wrapper, improving screen reader context. Leave blank to omit."
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1252
+#: assets/src/edit.js:1254
 msgid "Advanced"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1257
+#: assets/src/edit.js:1259
 msgid "CSS class when sticky"
 msgstr ""
 
 #: assets/public/index.js:1
-#: assets/src/edit.js:1266
+#: assets/src/edit.js:1268
 msgid "Extra CSS classes added to the block when it is sticky. Separate multiple classes with spaces."
-msgstr ""
-
-#: assets/public/index.js:1
-#: assets/src/edit.js:1285
-#: assets/src/save.js:163
-msgid "Dismiss"
 msgstr ""
 
 #: assets/public/block.json

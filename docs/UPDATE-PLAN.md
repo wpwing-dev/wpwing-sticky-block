@@ -286,6 +286,8 @@ which of the two tracks we actually ran. Write the next plan against that, not a
 5. `make version V=x.y.z`, then `make dist` and install the zip once from the WordPress admin
 6. Screenshots via `make screenshots` when the UI changed
 7. Listing touch: one keyword, "Tested up to", and the demo link still working
+8. Support-thread follow-up habit: check WordPress.org support forum, answer any open threads within
+   48 hours, mark resolved once addressed, and ask the participant for a review once
 
 ## 6. Ongoing (not release-gated)
 

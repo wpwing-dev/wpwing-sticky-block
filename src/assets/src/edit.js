@@ -22,6 +22,7 @@ import {
 } from '@wordpress/components';
 
 import './editor.scss';
+import ReviewPrompt from './ReviewPrompt';
 
 const SHADOWS = {
 	sm: '0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08)',
@@ -155,6 +156,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				</ToolbarGroup>
 			</BlockControls>
 			<InspectorControls>
+				<ReviewPrompt />
 				<Panel>
 					<PanelBody
 						title={ __( 'Sticky Options', 'wpwing-sticky-block' ) }

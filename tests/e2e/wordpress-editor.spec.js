@@ -46,6 +46,47 @@ test.describe( 'WordPress editor integration', () => {
 		);
 	} );
 
+	test( 'shows review prompt in editor sidebar when eligible and dismisses permanently', async ( {
+		page,
+	} ) => {
+		await login( page );
+		const pageId = await findDemoPageId( page );
+		await page.goto(
+			`/wp-admin/post.php?post=${ pageId }&action=edit&wpwing_review_test=1`
+		);
+		const closeGuide = page.getByRole( 'button', { name: 'Close' } );
+		if ( await closeGuide.count() ) {
+			await closeGuide.first().click();
+		}
+
+		// Select the sticky block and open the block inspector sidebar
+		await page.evaluate( () => {
+			const blocks = wp.data.select( 'core/block-editor' ).getBlocks();
+			const stickyBlock = blocks.find(
+				( b ) => b.name === 'wpwing/sticky-block'
+			);
+			if ( stickyBlock ) {
+				wp.data
+					.dispatch( 'core/block-editor' )
+					.selectBlock( stickyBlock.clientId );
+			}
+			if ( wp.data.dispatch( 'core/edit-post' )?.openGeneralSidebar ) {
+				wp.data
+					.dispatch( 'core/edit-post' )
+					.openGeneralSidebar( 'edit-post/block' );
+			}
+		} );
+
+		const prompt = page.locator( '.wpwing-sticky-review-prompt' );
+		await expect( prompt ).toBeVisible();
+		await expect( prompt ).toContainText( 'Enjoying Sticky Block?' );
+
+		// Dismiss prompt
+		const dismissBtn = prompt.getByRole( 'button', { name: 'Dismiss' } );
+		await dismissBtn.click();
+		await expect( prompt ).toBeHidden();
+	} );
+
 	test( 'serves the seeded reveal page on the frontend', async ( {
 		page,
 	} ) => {
