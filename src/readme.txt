@@ -5,7 +5,7 @@ Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.14.0
+Stable tag:        2.15.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -119,6 +119,10 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.15.0 - 2026-11-12 =
+* New: Added quick-access Support and Documentation entry points to plugin action links and row meta on the Plugins screen.
+* New: Added an unobtrusive, one-time review prompt in the block editor sidebar after 30 days of active use, permanently dismissible per site.
 
 = 2.14.0 - 2026-10-29 =
 * Improvement: Updated Spanish (es_ES), German (de_DE), and French (fr_FR) translations to 100% completion covering all block controls, sticky-state settings, and admin links.
