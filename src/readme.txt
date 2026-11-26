@@ -5,7 +5,7 @@ Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.15.0
+Stable tag:        2.16.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -119,6 +119,11 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.16.0 - 2026-11-26 =
+* Improvement: Full compatibility and automated test coverage for block theme template parts (headers & footers in the Site Editor).
+* Improvement: Verified and documented full-width sticky navigation and automatic admin toolbar offset inside template parts.
+* Documentation: Added step-by-step recipe and FAQ guide for creating sticky site headers using block template parts.
 
 = 2.15.0 - 2026-11-12 =
 * New: Added quick-access Support and Documentation entry points to plugin action links and row meta on the Plugins screen.

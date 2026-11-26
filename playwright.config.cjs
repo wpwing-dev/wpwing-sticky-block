@@ -7,7 +7,10 @@ module.exports = defineConfig( {
 	projects: [
 		{
 			name: 'frontend',
-			testMatch: '**/sticky-behavior.spec.js',
+			testMatch: [
+				'**/sticky-behavior.spec.js',
+				'**/template-part.spec.js',
+			],
 			use: {
 				browserName: 'chromium',
 				headless: true,

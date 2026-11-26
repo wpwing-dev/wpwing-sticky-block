@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<style media="screen">
+		html { margin-top: 32px !important; }
+		@media screen and ( max-width: 782px ) {
+			html { margin-top: 46px !important; }
+		}
+	</style>
+	<link rel="stylesheet" href="../../src/assets/public/style-index.css">
+	<style>
+		body { margin: 0; padding: 0; font-family: sans-serif; }
+		#wpadminbar { height: 32px; background: #1d2327; position: fixed; top: 0; left: 0; right: 0; z-index: 99999; }
+		.wp-site-blocks { display: flex; flex-direction: column; min-height: 100vh; }
+		header.wp-block-template-part { width: 100%; }
+		.site-header-content { background: #eee; padding: 15px 20px; display: flex; justify-content: space-between; }
+		.content-area { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+	</style>
+</head>
+<body>
+	<div id="wpadminbar"></div>
+	<div class="wp-site-blocks">
+		<header class="wp-block-template-part">
+			<div class="wp-block-wpwing-sticky-block" data-top-space="0" data-check-for-admin="true" data-z-index="100" data-full-width-when-sticky="true">
+				<div class="site-header-content">
+					<div>Site Title</div>
+					<nav>Nav Link 1 | Nav Link 2</nav>
+				</div>
+			</div>
+		</header>
+		<main class="content-area">
+			<h1>Page Content</h1>
+			<p>Testing sticky template part header outside of post content.</p>
+			<div style="height: 2000px;">Long content...</div>
+		</main>
+	</div>
+	<script>
+		window.__events = [];
+		document.addEventListener( 'wpwing:sticky', () => window.__events.push( 'sticky' ) );
+		document.addEventListener( 'wpwing:unsticky', () => window.__events.push( 'unsticky' ) );
+	</script>
+	<script src="../../src/assets/public/frontend.js"></script>
+</body>
+</html>

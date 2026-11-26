@@ -713,6 +713,19 @@
 			</div>
 
 			<div class="recipe">
+				<h3>Sticky theme header in a block template part</h3>
+				<p>Make your entire site header stick across all pages using WordPress Site Editor template parts (header and footer).</p>
+				<ol>
+					<li>In your WordPress admin, go to <strong>Appearance → Editor</strong> (or <strong>Site Editor</strong>) and select <strong>Patterns → Header</strong> (or <strong>Template Parts → Header</strong>).</li>
+					<li>Wrap your header content (site title, navigation, buttons) inside a <strong>Sticky Block</strong>.</li>
+					<li>In <strong>Sticky Options</strong>, keep <strong>Check for admin toolbar</strong> enabled so the header cleanly offsets below the admin bar for logged-in users.</li>
+					<li>In <strong>Sticky State Styles</strong>, turn on <strong>Full width when sticky</strong> so the header stretches edge to edge across the viewport even if your template part has constrained layout rules.</li>
+					<li>Set a <strong>Background color when sticky</strong> (e.g. solid white or your dark theme color) and optionally a subtle <strong>Shadow</strong> or bottom border.</li>
+					<li>Save the template part. Your sticky header is now active across all templates using that header.</li>
+				</ol>
+			</div>
+
+			<div class="recipe">
 				<h3>Full-width sticky navigation bar</h3>
 				<p>A sticky nav that stretches edge to edge the moment it locks — regardless of how wide your page container is.</p>
 				<ol>
@@ -758,6 +771,11 @@
 
 		<section id="faq">
 			<h2>FAQ</h2>
+
+			<details>
+				<summary>Does it work inside block theme template parts (headers & footers)?</summary>
+				<p>Yes. You can place a Sticky Block directly inside any block theme template part in the Site Editor (under <em>Appearance → Editor → Patterns / Template Parts</em>). When placed in a header, the block automatically handles the WordPress admin bar offset for logged-in users. Enable <strong>Full width when sticky</strong> in <strong>Sticky State Styles</strong> to have the sticky header span the full viewport width regardless of any constrained parent containers.</p>
+			</details>
 
 			<details>
 				<summary>Can I add more than one sticky block on a page?</summary>
