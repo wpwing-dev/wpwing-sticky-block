@@ -27,15 +27,45 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		window.matchMedia &&
 		window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
-	blocks.forEach( ( block, index ) => {
+	blocks.forEach( ( marker, index ) => {
 		// v3 format: data-* on the block root.
 		// v1 format (deprecated save): data-* on an inner [data-top-space] child.
-		const dataEl = block.hasAttribute( 'data-top-space' )
-			? block
-			: block.querySelector( '[data-top-space]' );
+		const dataEl = marker.hasAttribute( 'data-top-space' )
+			? marker
+			: marker.querySelector( '[data-top-space]' );
 
 		if ( ! dataEl ) {
 			return;
+		}
+
+		// Selector Mode: hide the marker block and apply sticky behavior to the matched element.
+		const isSelectorMode = dataEl.dataset.selectorMode === 'true';
+		let block = marker;
+		if ( isSelectorMode ) {
+			marker.style.display = 'none';
+			const targetSelector = (
+				dataEl.dataset.targetSelector ?? ''
+			).trim();
+			if ( ! targetSelector ) {
+				return;
+			}
+			try {
+				block = document.querySelector( targetSelector );
+			} catch {
+				return;
+			}
+			if (
+				! block ||
+				block === document.body ||
+				block === document.documentElement
+			) {
+				return;
+			}
+			block.classList.add( 'wpwing-sticky-target' );
+			const ariaLabel = dataEl.getAttribute( 'aria-label' );
+			if ( ariaLabel && ! block.hasAttribute( 'aria-label' ) ) {
+				block.setAttribute( 'aria-label', ariaLabel );
+			}
 		}
 
 		// --- Read attributes ---
@@ -176,7 +206,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		const dismissStore =
 			dismissExpiry === 0 ? window.sessionStorage : window.localStorage;
 		const dismissKey = `wpwing-sticky-dismissed:${
-			block.id || `${ location.pathname }#${ index }`
+			block.id || marker.id || `${ location.pathname }#${ index }`
 		}`;
 
 		if ( dismissible ) {
@@ -192,7 +222,15 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					dismissStore.removeItem( dismissKey );
 				}
 			} catch {
-				// storage unavailable (private mode, disabled) — fall through and show the block
+				// storage unavailable (private mode, disabled) - fall through and show the block
+			}
+			if ( isSelectorMode ) {
+				const markerBtn = marker.querySelector(
+					'.wpwing-sticky-dismiss'
+				);
+				if ( markerBtn ) {
+					block.appendChild( markerBtn );
+				}
 			}
 		}
 
@@ -485,7 +523,9 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			spacer = document.createElement( 'div' );
 			spacer.style.height = `${ naturalHeight }px`;
 			spacer.setAttribute( 'aria-hidden', 'true' );
-			block.parentNode.insertBefore( spacer, block );
+			if ( block.parentNode ) {
+				block.parentNode.insertBefore( spacer, block );
+			}
 
 			// Width and horizontal position. Pin both edges instead of using 100vw so the
 			// bar spans the viewport minus the scrollbar — no horizontal overflow/shift.
