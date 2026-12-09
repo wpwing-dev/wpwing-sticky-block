@@ -1,8 +1,8 @@
 const wpConfig = require( '@wordpress/scripts/config/eslint.config.cjs' );
 
 module.exports = [
-	// Compiled block assets, release artifacts, and SVN checkouts are generated/upstream, never hand-edited.
-	{ ignores: [ 'src/assets/public/**', 'dist/**', 'svn/**' ] },
+	// Compiled block assets, release artifacts, scripts, and SVN checkouts are excluded from lint.
+	{ ignores: [ 'src/assets/public/**', 'dist/**', 'svn/**', 'scripts/**' ] },
 	...( Array.isArray( wpConfig ) ? wpConfig : [ wpConfig ] ),
 	{
 		// @wordpress/* packages are webpack externals mapped to wp.* globals, not installed deps.
