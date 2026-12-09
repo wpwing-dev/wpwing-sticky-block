@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Sticky Header & Floating Bar Block by WPWing
  * Description:       Sticky header, floating bar and cookie notice block for Gutenberg — make any content follow your visitors as they scroll.
- * Version:           2.16.0
+ * Version:           2.17.0
  * Requires at least: 5.8
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -143,10 +143,13 @@ if ( ! function_exists( 'wpwing_sticky_block_action_links' ) ) {
 if ( ! function_exists( 'wpwing_sticky_block_row_meta' ) ) {
 	function wpwing_sticky_block_row_meta( array $links, string $file ): array {
 		if ( plugin_basename( __FILE__ ) === $file ) {
-			$links[] = '<a href="' . esc_url( plugins_url( 'docs/index.html', __FILE__ ) ) . '" target="_blank" rel="noopener noreferrer">'
-				. esc_html__( 'Documentation', 'wpwing-sticky-block' )
+			$links[] = '<a href="' . esc_url( 'https://wpwing.com/docs/sticky-block/' ) . '" target="_blank" rel="noopener noreferrer">'
+				. esc_html__( 'User Manual', 'wpwing-sticky-block' )
 				. '</a>';
-			$links[] = '<a href="https://wordpress.org/support/plugin/wpwing-sticky-block/" target="_blank" rel="noopener noreferrer">'
+			$links[] = '<a href="' . esc_url( 'https://wpwing.com/docs/sticky-block/developer/' ) . '" target="_blank" rel="noopener noreferrer">'
+				. esc_html__( 'Developer Docs', 'wpwing-sticky-block' )
+				. '</a>';
+			$links[] = '<a href="' . esc_url( 'https://wordpress.org/support/plugin/wpwing-sticky-block/' ) . '" target="_blank" rel="noopener noreferrer">'
 				. esc_html__( 'Support Forum', 'wpwing-sticky-block' )
 				. '</a>';
 		}

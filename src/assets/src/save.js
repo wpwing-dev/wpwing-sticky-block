@@ -48,6 +48,8 @@ export default function save( { attributes } ) {
 		stickyBorderRadius,
 		stickyMinWidth,
 		stickyMaxWidth,
+		selectorMode,
+		targetSelector,
 	} = attributes;
 
 	// CSS vars consumed by .wpwing-sticky-dismiss; omitted at defaults so the
@@ -149,6 +151,11 @@ export default function save( { attributes } ) {
 				'data-sticky-border-radius': stickyBorderRadius || undefined,
 				'data-sticky-min-width': stickyMinWidth || undefined,
 				'data-sticky-max-width': stickyMaxWidth || undefined,
+				'data-selector-mode': selectorMode || undefined,
+				'data-target-selector':
+					selectorMode && targetSelector.trim()
+						? targetSelector.trim()
+						: undefined,
 			} ) }
 		>
 			{ dismissible && (
@@ -178,7 +185,7 @@ export default function save( { attributes } ) {
 					</svg>
 				</button>
 			) }
-			<InnerBlocks.Content />
+			{ ! selectorMode && <InnerBlocks.Content /> }
 		</div>
 	);
 }

@@ -3,20 +3,28 @@
  * and in the editor.
  */
 
+// Hide selector-mode marker blocks immediately on the frontend.
+.wp-block-wpwing-sticky-block[data-selector-mode="true"] {
+	display: none;
+}
+
 // Positioning context for the dismiss button in the block's natural state.
 // Must come before the sticky rules: it ties them on specificity, so source
-// order decides — later sticky/fixed rules win while the block is stuck.
-.wp-block-wpwing-sticky-block:has(> .wpwing-sticky-dismiss) {
+// order decides - later sticky/fixed rules win while the block is stuck.
+.wp-block-wpwing-sticky-block:has(> .wpwing-sticky-dismiss),
+.wpwing-sticky-target:has(> .wpwing-sticky-dismiss) {
 	position: relative;
 }
 
-.wp-block-wpwing-sticky-block.is-sticky {
+.wp-block-wpwing-sticky-block.is-sticky,
+.wpwing-sticky-target.is-sticky {
 	position: fixed;
 	top: var(--sticky-top, 0);
 	z-index: var(--sticky-z-index, 1);
 }
 
-.wp-block-wpwing-sticky-block.is-sticky.is-sticky--bottom {
+.wp-block-wpwing-sticky-block.is-sticky.is-sticky--bottom,
+.wpwing-sticky-target.is-sticky.is-sticky--bottom {
 	top: auto;
 	bottom: var(--sticky-bottom, 0);
 }
@@ -25,7 +33,9 @@
 // variant outranks the position:fixed rule above, so the fixed styles never
 // apply.
 .wp-block-wpwing-sticky-block.is-mode-container,
-.wp-block-wpwing-sticky-block.is-mode-container.is-sticky {
+.wp-block-wpwing-sticky-block.is-mode-container.is-sticky,
+.wpwing-sticky-target.is-mode-container,
+.wpwing-sticky-target.is-mode-container.is-sticky {
 	position: sticky;
 	top: var(--sticky-top, auto);
 	bottom: var(--sticky-bottom, auto);

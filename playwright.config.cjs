@@ -10,6 +10,7 @@ module.exports = defineConfig( {
 			testMatch: [
 				'**/sticky-behavior.spec.js',
 				'**/template-part.spec.js',
+				'**/selector-mode.spec.js',
 			],
 			use: {
 				browserName: 'chromium',

@@ -5,7 +5,7 @@ Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
 Tested up to:      7.1
 Requires PHP:      7.4
-Stable tag:        2.16.0
+Stable tag:        2.17.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -23,6 +23,7 @@ Unlike CSS `position: sticky`, which only works within its parent scroll contain
 
 = Key Features =
 
+* **Selector Mode (stick any existing element)** - target a theme header, navigation bar, or any existing DOM element using a CSS selector (for example `header.site-header` or `#masthead`) with the full sticky style, offset, breakpoint, and trigger set.
 * **Ready-made patterns** — insert a Sticky Nav Bar, Cookie Notice Bar, Floating CTA, or Back to Top button pre-configured with sensible defaults, right from the block inserter.
 * **Translations** — the editor UI is available in Spanish, French, and German, with more locales welcome via translate.wordpress.org.
 * **Multiple sticky blocks per page** — place as many sticky blocks as you need, each with its own settings.
@@ -79,6 +80,10 @@ Unlike CSS `position: sticky`, which only works within its parent scroll contain
 
 == Frequently Asked Questions ==
 
+= Can I stick my existing theme header without rebuilding it inside the block? =
+
+Yes. Enable **Stick an existing element (Selector Mode)** in the Sticky Options sidebar and enter a CSS selector for your theme header (for example `header.site-header`, `#masthead`, or `.site-navigation`). The block hides itself on the frontend and applies all of your sticky settings directly to the matched element. If the selector matches nothing on a page, it degrades safely with no console errors.
+
 = Can I add more than one sticky block on a page? =
 
 Yes — you can place as many sticky blocks as you need on the same page. Each one has its own independent settings.
@@ -119,6 +124,12 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.17.0 - 09/12/2026 =
+* New: Selector Mode - stick any existing element on the page (such as `header.site-header`, `#masthead`, or `.site-navigation`) using a CSS selector while reusing the full sticky style, offset, breakpoint, and trigger engine.
+* New: Editor guardrails for Selector Mode - real-time CSS selector validation with clear warning and error notices in the sidebar and a visual placeholder in the block canvas.
+* Improvement: Unmatched or invalid CSS selectors degrade cleanly on the frontend with zero console errors and hide the empty marker element.
+* Improvement: Updated plugin row meta links to point directly to the online User Manual and Developer Docs on wpwing.com.
 
 = 2.16.0 - 2026-11-26 =
 * Improvement: Full compatibility and automated test coverage for block theme template parts (headers & footers in the Site Editor).

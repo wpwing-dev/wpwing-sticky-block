@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../../src/assets/public/style-index.css">
+	<style>
+		body { margin: 0; }
+		.top-banner { height: 200px; background: #f4f4f4; }
+		header.site-header { height: 64px; width: 960px; margin: 0 auto; background: #e8eef5; }
+		.page-content { height: 2400px; }
+	</style>
+</head>
+<body>
+	<div class="top-banner">Announcement</div>
+	<header class="site-header">Theme Header</header>
+	<main class="page-content">
+		<div
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="0"
+			data-check-for-admin="true"
+			data-z-index="100"
+			data-scroll-direction="always"
+			data-selector-mode="true"
+			data-target-selector="header.site-header"
+			data-sticky-bg="rgb(255, 255, 255)"
+			data-sticky-shadow="md"
+			data-full-width-when-sticky="true"
+			data-sticky-extra-class="is-header-stuck"
+		></div>
+	</main>
+	<script>
+		window.__events = [];
+		document.addEventListener( 'wpwing:sticky', ( e ) => window.__events.push( 'sticky:' + e.target.tagName ) );
+		document.addEventListener( 'wpwing:unsticky', ( e ) => window.__events.push( 'unsticky:' + e.target.tagName ) );
+	</script>
+	<script src="../../src/assets/public/frontend.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../../src/assets/public/style-index.css">
+	<style>
+		body { margin: 0; }
+		.page-content { height: 2400px; }
+	</style>
+</head>
+<body>
+	<main class="page-content">
+		<div
+			id="marker-unmatched"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="0"
+			data-selector-mode="true"
+			data-target-selector="#does-not-exist"
+		></div>
+		<div
+			id="marker-invalid"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="0"
+			data-selector-mode="true"
+			data-target-selector="header[invalid=="
+		></div>
+		<div
+			id="marker-empty"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="0"
+			data-selector-mode="true"
+		></div>
+		<p id="regular-content">Normal content stays unaffected.</p>
+	</main>
+	<script src="../../src/assets/public/frontend.js"></script>
+</body>
+</html>

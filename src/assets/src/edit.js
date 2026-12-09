@@ -9,6 +9,7 @@ import {
 import {
 	BaseControl,
 	BoxControl,
+	Notice,
 	Panel,
 	PanelBody,
 	PanelRow,
@@ -29,6 +30,19 @@ const SHADOWS = {
 	md: '0 4px 6px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.08)',
 	lg: '0 10px 15px rgba(0,0,0,.12), 0 4px 6px rgba(0,0,0,.08)',
 };
+
+function validateSelector( selector ) {
+	const trimmed = ( selector || '' ).trim();
+	if ( ! trimmed ) {
+		return 'empty';
+	}
+	try {
+		document.createDocumentFragment().querySelector( trimmed );
+		return 'valid';
+	} catch {
+		return 'invalid';
+	}
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -76,55 +90,67 @@ export default function Edit( { attributes, setAttributes } ) {
 		stickyBorderRadius,
 		stickyMinWidth,
 		stickyMaxWidth,
+		selectorMode,
+		targetSelector,
 	} = attributes;
 
 	const [ previewSticky, setPreviewSticky ] = useState( false );
 
+	const trimmedSelector = ( targetSelector || '' ).trim();
+	const selectorStatus = selectorMode
+		? validateSelector( targetSelector )
+		: 'valid';
+
 	// Viewport-only controls are hidden in container mode.
 	const isContainerMode = stickyMode === 'container';
 
-	const previewStyle = previewSticky
-		? {
-				backgroundColor: stickyBackground || undefined,
-				color: stickyTextColor || undefined,
-				boxShadow: SHADOWS[ stickyShadow ] || undefined,
-				paddingTop: stickyPaddingTop
-					? `${ stickyPaddingTop }px`
-					: undefined,
-				paddingBottom: stickyPaddingBottom
-					? `${ stickyPaddingBottom }px`
-					: undefined,
-				paddingLeft: stickyPaddingLeft
-					? `${ stickyPaddingLeft }px`
-					: undefined,
-				paddingRight: stickyPaddingRight
-					? `${ stickyPaddingRight }px`
-					: undefined,
-				borderStyle:
-					stickyBorderStyle !== 'none'
-						? stickyBorderStyle
+	const previewStyle =
+		! selectorMode && previewSticky
+			? {
+					backgroundColor: stickyBackground || undefined,
+					color: stickyTextColor || undefined,
+					boxShadow: SHADOWS[ stickyShadow ] || undefined,
+					paddingTop: stickyPaddingTop
+						? `${ stickyPaddingTop }px`
 						: undefined,
-				borderWidth:
-					stickyBorderStyle !== 'none'
-						? `${ stickyBorderWidth }px`
+					paddingBottom: stickyPaddingBottom
+						? `${ stickyPaddingBottom }px`
 						: undefined,
-				borderColor:
-					stickyBorderStyle !== 'none' && stickyBorderColor
-						? stickyBorderColor
+					paddingLeft: stickyPaddingLeft
+						? `${ stickyPaddingLeft }px`
 						: undefined,
-				borderRadius: stickyBorderRadius
-					? `${ stickyBorderRadius }px`
-					: undefined,
-				minWidth: stickyMinWidth ? `${ stickyMinWidth }px` : undefined,
-				maxWidth: stickyMaxWidth ? `${ stickyMaxWidth }px` : undefined,
-				opacity:
-					stickyOpacity !== 100 ? stickyOpacity / 100 : undefined,
-				transform:
-					stickyScale !== 100
-						? `scale(${ stickyScale / 100 })`
+					paddingRight: stickyPaddingRight
+						? `${ stickyPaddingRight }px`
 						: undefined,
-		  }
-		: {};
+					borderStyle:
+						stickyBorderStyle !== 'none'
+							? stickyBorderStyle
+							: undefined,
+					borderWidth:
+						stickyBorderStyle !== 'none'
+							? `${ stickyBorderWidth }px`
+							: undefined,
+					borderColor:
+						stickyBorderStyle !== 'none' && stickyBorderColor
+							? stickyBorderColor
+							: undefined,
+					borderRadius: stickyBorderRadius
+						? `${ stickyBorderRadius }px`
+						: undefined,
+					minWidth: stickyMinWidth
+						? `${ stickyMinWidth }px`
+						: undefined,
+					maxWidth: stickyMaxWidth
+						? `${ stickyMaxWidth }px`
+						: undefined,
+					opacity:
+						stickyOpacity !== 100 ? stickyOpacity / 100 : undefined,
+					transform:
+						stickyScale !== 100
+							? `scale(${ stickyScale / 100 })`
+							: undefined,
+			  }
+			: {};
 
 	const blockProps = useBlockProps( { style: previewStyle } );
 
@@ -142,25 +168,96 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	return (
 		<div { ...blockProps }>
-			<BlockControls>
-				<ToolbarGroup>
-					<ToolbarButton
-						icon="visibility"
-						label={ __(
-							'Preview sticky styles',
-							'wpwing-sticky-block'
-						) }
-						isPressed={ previewSticky }
-						onClick={ () => setPreviewSticky( ! previewSticky ) }
-					/>
-				</ToolbarGroup>
-			</BlockControls>
+			{ ! selectorMode && (
+				<BlockControls>
+					<ToolbarGroup>
+						<ToolbarButton
+							icon="visibility"
+							label={ __(
+								'Preview sticky styles',
+								'wpwing-sticky-block'
+							) }
+							isPressed={ previewSticky }
+							onClick={ () =>
+								setPreviewSticky( ! previewSticky )
+							}
+						/>
+					</ToolbarGroup>
+				</BlockControls>
+			) }
 			<InspectorControls>
 				<ReviewPrompt />
 				<Panel>
 					<PanelBody
 						title={ __( 'Sticky Options', 'wpwing-sticky-block' ) }
 					>
+						<PanelRow>
+							<ToggleControl
+								label={ __(
+									'Stick an existing element (Selector Mode)',
+									'wpwing-sticky-block'
+								) }
+								help={ __(
+									'Apply sticky behavior to an existing element on the page (such as a theme header) using a CSS selector instead of wrapping inner blocks.',
+									'wpwing-sticky-block'
+								) }
+								checked={ selectorMode }
+								onChange={ () =>
+									setAttributes( {
+										selectorMode: ! selectorMode,
+									} )
+								}
+							/>
+						</PanelRow>
+						{ selectorMode && (
+							<>
+								<PanelRow>
+									<TextControl
+										label={ __(
+											'Target CSS selector',
+											'wpwing-sticky-block'
+										) }
+										value={ targetSelector }
+										placeholder="header.site-header"
+										onChange={ ( value ) =>
+											setAttributes( {
+												targetSelector: value,
+											} )
+										}
+										help={ __(
+											'Examples: header.site-header, #masthead, .site-navigation. If nothing matches on the frontend, the block does nothing safely.',
+											'wpwing-sticky-block'
+										) }
+									/>
+								</PanelRow>
+								{ selectorStatus === 'empty' && (
+									<div className="wpwing-sticky-selector-notice">
+										<Notice
+											status="warning"
+											isDismissible={ false }
+										>
+											{ __(
+												'Enter a CSS selector (for example, header.site-header or #masthead). Without a selector, this block has no effect on the frontend.',
+												'wpwing-sticky-block'
+											) }
+										</Notice>
+									</div>
+								) }
+								{ selectorStatus === 'invalid' && (
+									<div className="wpwing-sticky-selector-notice">
+										<Notice
+											status="error"
+											isDismissible={ false }
+										>
+											{ __(
+												'Invalid CSS selector syntax. Check for typos or unmatched brackets - invalid selectors are ignored on the frontend.',
+												'wpwing-sticky-block'
+											) }
+										</Notice>
+									</div>
+								) }
+							</>
+						) }
 						<PanelRow>
 							<SelectControl
 								label={ __(
@@ -1275,36 +1372,91 @@ export default function Edit( { attributes, setAttributes } ) {
 				</Panel>
 			</InspectorControls>
 
-			{ dismissible && (
-				<button
-					type="button"
-					className={ `wpwing-sticky-dismiss wpwing-sticky-dismiss--${ dismissButtonPosition }` }
-					style={
-						Object.keys( dismissStyle ).length
-							? dismissStyle
-							: undefined
-					}
-					aria-label={ __( 'Dismiss', 'wpwing-sticky-block' ) }
-					onClick={ ( e ) => e.preventDefault() }
+			{ selectorMode ? (
+				<div
+					className={ `wpwing-sticky-selector-placeholder${
+						selectorStatus === 'empty' ? ' is-warning' : ''
+					}${ selectorStatus === 'invalid' ? ' is-error' : '' }` }
 				>
-					<svg
-						width="14"
-						height="14"
-						viewBox="0 0 14 14"
-						aria-hidden="true"
-						focusable="false"
-					>
-						<path
-							d="M1 1l12 12M13 1L1 13"
-							stroke="currentColor"
-							strokeWidth="2"
-							fill="none"
-						/>
-					</svg>
-				</button>
-			) }
+					<p className="wpwing-sticky-selector-placeholder__title">
+						{ __(
+							'Sticky Block - Selector Mode',
+							'wpwing-sticky-block'
+						) }
+					</p>
+					{ selectorStatus === 'valid' && (
+						<>
+							<p className="wpwing-sticky-selector-placeholder__target">
+								{ __( 'Target:', 'wpwing-sticky-block' ) }{ ' ' }
+								<code>{ trimmedSelector }</code>
+							</p>
+							<p className="wpwing-sticky-selector-placeholder__note">
+								{ __(
+									'Hidden on the frontend. Applies your sticky settings to the first element matching this selector, or degrades safely if no element matches.',
+									'wpwing-sticky-block'
+								) }
+							</p>
+						</>
+					) }
+					{ selectorStatus === 'empty' && (
+						<p className="wpwing-sticky-selector-placeholder__note">
+							{ __(
+								'No CSS selector configured. Enter a target selector (e.g. header.site-header or #masthead) in the Sticky Options sidebar.',
+								'wpwing-sticky-block'
+							) }
+						</p>
+					) }
+					{ selectorStatus === 'invalid' && (
+						<p className="wpwing-sticky-selector-placeholder__note">
+							{ __(
+								'Invalid CSS selector:',
+								'wpwing-sticky-block'
+							) }{ ' ' }
+							<code>{ trimmedSelector }</code>{ ' ' }
+							{ __(
+								'- fix the selector in the Sticky Options sidebar.',
+								'wpwing-sticky-block'
+							) }
+						</p>
+					) }
+				</div>
+			) : (
+				<>
+					{ dismissible && (
+						<button
+							type="button"
+							className={ `wpwing-sticky-dismiss wpwing-sticky-dismiss--${ dismissButtonPosition }` }
+							style={
+								Object.keys( dismissStyle ).length
+									? dismissStyle
+									: undefined
+							}
+							aria-label={ __(
+								'Dismiss',
+								'wpwing-sticky-block'
+							) }
+							onClick={ ( e ) => e.preventDefault() }
+						>
+							<svg
+								width="14"
+								height="14"
+								viewBox="0 0 14 14"
+								aria-hidden="true"
+								focusable="false"
+							>
+								<path
+									d="M1 1l12 12M13 1L1 13"
+									stroke="currentColor"
+									strokeWidth="2"
+									fill="none"
+								/>
+							</svg>
+						</button>
+					) }
 
-			<InnerBlocks />
+					<InnerBlocks />
+				</>
+			) }
 		</div>
 	);
 }
