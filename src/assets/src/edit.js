@@ -694,7 +694,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											'wpwing-sticky-block'
 										) }
 										value={ dismissButtonSize }
-										min={ 16 }
+										min={ 24 }
 										max={ 48 }
 										onChange={ ( value ) =>
 											setAttributes( {
@@ -829,30 +829,34 @@ export default function Edit( { attributes, setAttributes } ) {
 						) }
 						initialOpen={ true }
 					>
-						<PanelRow>
-							<ToggleControl
-								label={ __(
-									'Preview sticky styles in editor',
-									'wpwing-sticky-block'
-								) }
-								help={ __(
-									'Apply sticky-state colours, shadow, and padding to the block canvas so you can see how it will look when stuck.',
-									'wpwing-sticky-block'
-								) }
-								checked={ previewSticky }
-								onChange={ () =>
-									setPreviewSticky( ! previewSticky )
-								}
-							/>
-						</PanelRow>
+						{ ! selectorMode && (
+							<>
+								<PanelRow>
+									<ToggleControl
+										label={ __(
+											'Preview sticky styles in editor',
+											'wpwing-sticky-block'
+										) }
+										help={ __(
+											'Apply sticky-state colours, shadow, and padding to the block canvas so you can see how it will look when stuck.',
+											'wpwing-sticky-block'
+										) }
+										checked={ previewSticky }
+										onChange={ () =>
+											setPreviewSticky( ! previewSticky )
+										}
+									/>
+								</PanelRow>
 
-						<hr
-							style={ {
-								margin: '8px 0 16px',
-								borderColor: 'rgba(0,0,0,.1)',
-								borderStyle: 'solid',
-							} }
-						/>
+								<hr
+									style={ {
+										margin: '8px 0 16px',
+										borderColor: 'rgba(0,0,0,.1)',
+										borderStyle: 'solid',
+									} }
+								/>
+							</>
+						) }
 
 						<BaseControl>
 							<BaseControl.VisualLabel>

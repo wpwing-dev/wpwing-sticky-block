@@ -3,9 +3,9 @@
 Contributors:      wpwing, voboghure
 Tags:              sticky, sticky header, sticky block, floating, cookie bar
 Requires at least: 5.8
-Tested up to:      7.1
+Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        2.17.0
+Stable tag:        2.17.1
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -124,6 +124,16 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.17.1 - 16/12/2026 =
+* Security: Added direct-access guard (`ABSPATH` check), restricted review prompt visibility and dismissal to `manage_options`, and gated debug review reset helpers behind `WP_DEBUG`.
+* Improvement: Added `uninstall.php` to clean up plugin options on uninstall.
+* Improvement: Verified compatibility with WordPress 7.2.
+* Fix: Preserved pre-existing inline styles on sticky blocks and Selector Mode targets when unsticking instead of clearing all inline style properties.
+* Fix: Prevented Selector Mode from self-targeting, targeting an ancestor of the marker block, or binding twice to the same element.
+* Fix: Dynamically recalculated the WordPress admin bar offset, stuck width, and trigger position when resizing across breakpoints.
+* Accessibility: Moved keyboard focus safely to the next focusable element or landmark before hiding a dismissed block, added `:focus-visible` outlines and reduced-motion rules for the dismiss button, and enforced a 24px minimum dismiss button size in the editor.
+* Fix: Hid the inactive "Preview sticky styles in editor" sidebar toggle when Selector Mode is enabled.
 
 = 2.17.0 - 09/12/2026 =
 * New: Selector Mode - stick any existing element on the page (such as `header.site-header`, `#masthead`, or `.site-navigation`) using a CSS selector while reusing the full sticky style, offset, breakpoint, and trigger engine.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../../src/assets/public/style-index.css">
+	<style>
+		body { margin: 0; }
+		#wpadminbar { position: fixed; top: 0; left: 0; right: 0; height: 32px; z-index: 99999; }
+		.top-spacer { height: 220px; }
+		.wrap { width: 80%; margin: 0 auto; }
+		header.custom-header { height: 60px; box-sizing: border-box; }
+		.page-body { height: 2400px; }
+	</style>
+</head>
+<body>
+	<div id="wpadminbar">Admin Bar</div>
+	<div class="top-spacer"></div>
+	<div class="wrap">
+		<header class="custom-header" style="background-color: rgb(10, 20, 30); padding-left: 12px; opacity: 0.9;">
+			Header
+		</header>
+	</div>
+	<div class="ancestor-guard">
+		<div
+			id="marker-primary"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="10"
+			data-check-for-admin="true"
+			data-z-index="50"
+			data-selector-mode="true"
+			data-target-selector="header.custom-header"
+			data-sticky-bg="rgb(255, 255, 255)"
+		></div>
+		<div
+			id="marker-duplicate"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="10"
+			data-selector-mode="true"
+			data-target-selector="header.custom-header"
+		></div>
+		<div
+			id="marker-ancestor"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="10"
+			data-selector-mode="true"
+			data-target-selector=".ancestor-guard"
+		></div>
+		<div
+			id="marker-self"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="10"
+			data-selector-mode="true"
+			data-target-selector="#marker-self"
+		></div>
+	</div>
+	<div
+		id="dismiss-block"
+		class="wp-block-wpwing-sticky-block"
+		data-top-space="0"
+		data-dismissible="true"
+		data-dismiss-expiry="0"
+	>
+		<button type="button" class="wpwing-sticky-dismiss" aria-label="Dismiss">×</button>
+		<span>Notice</span>
+	</div>
+	<main class="page-body">
+		<a id="next-link" href="#content">Continue reading</a>
+	</main>
+	<script>
+		window.__stickyCount = 0;
+		document.addEventListener( 'wpwing:sticky', ( e ) => {
+			if ( e.target.matches( 'header.custom-header' ) ) {
+				window.__stickyCount++;
+			}
+		} );
+	</script>
+	<script src="../../src/assets/public/frontend.js"></script>
+</body>
+</html>
