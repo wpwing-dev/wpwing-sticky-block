@@ -76,6 +76,12 @@
 		opacity: 1;
 	}
 
+	&:focus-visible {
+		opacity: 1;
+		outline: 2px solid currentcolor;
+		outline-offset: 2px;
+	}
+
 	// Icon scales with the button (24px button = 14px icon, overriding the
 	// fixed width/height attributes on the inline SVG).
 	svg {
@@ -89,5 +95,12 @@
 
 	&--left {
 		left: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wpwing-sticky-dismiss {
+		transition: none;
 	}
 }

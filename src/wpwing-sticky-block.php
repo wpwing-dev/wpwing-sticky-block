@@ -3,9 +3,9 @@
 /**
  * Plugin Name:       Sticky Header & Floating Bar Block by WPWing
  * Description:       Sticky header, floating bar and cookie notice block for Gutenberg — make any content follow your visitors as they scroll.
- * Version:           2.17.0
+ * Version:           2.17.1
  * Requires at least: 5.8
- * Tested up to:      7.1
+ * Tested up to:      7.2
  * Requires PHP:      7.4
  * Author:            WPWing
  * Author URI:        https://wpwing.com/
@@ -16,6 +16,10 @@
  *
  * @package           wpwing-sticky-block
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 if ( ! function_exists( 'wpwing_sticky_block_init' ) ) {
 	function wpwing_sticky_block_init(): void {
@@ -40,7 +44,11 @@ if ( ! function_exists( 'wpwing_sticky_block_activate' ) ) {
 
 if ( ! function_exists( 'wpwing_sticky_block_should_show_review_prompt' ) ) {
 	function wpwing_sticky_block_should_show_review_prompt(): bool {
-		if ( isset( $_GET['wpwing_review_test'] ) && current_user_can( 'edit_posts' ) ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return false;
+		}
+
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG && isset( $_GET['wpwing_review_test'] ) ) {
 			return true;
 		}
 
@@ -87,22 +95,24 @@ if ( ! function_exists( 'wpwing_sticky_block_register_rest_routes' ) ) {
 				'methods'             => 'POST',
 				'callback'            => 'wpwing_sticky_block_rest_dismiss_review',
 				'permission_callback' => function(): bool {
-					return current_user_can( 'edit_posts' );
+					return current_user_can( 'manage_options' );
 				},
 			)
 		);
 
-		register_rest_route(
-			'wpwing-sticky-block/v1',
-			'/reset-review',
-			array(
-				'methods'             => 'POST',
-				'callback'            => 'wpwing_sticky_block_rest_reset_review',
-				'permission_callback' => function(): bool {
-					return current_user_can( 'edit_posts' );
-				},
-			)
-		);
+		if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+			register_rest_route(
+				'wpwing-sticky-block/v1',
+				'/reset-review',
+				array(
+					'methods'             => 'POST',
+					'callback'            => 'wpwing_sticky_block_rest_reset_review',
+					'permission_callback' => function(): bool {
+						return current_user_can( 'manage_options' );
+					},
+				)
+			);
+		}
 	}
 	add_action( 'rest_api_init', 'wpwing_sticky_block_register_rest_routes' );
 }

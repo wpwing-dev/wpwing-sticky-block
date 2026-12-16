@@ -15,12 +15,49 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		return;
 	}
 
-	// Admin bar offset is the same for every block on the page.
-	// Below 783px the admin bar is position:absolute and scrolls away with the
-	// page, so it never overlaps a fixed block — no offset needed there.
 	const adminBarEl = document.getElementById( 'wpadminbar' );
-	const adminBarHeight =
-		adminBarEl && window.innerWidth >= 783 ? adminBarEl.offsetHeight : 0;
+	function getAdminBarHeight() {
+		return adminBarEl && window.innerWidth >= 783
+			? adminBarEl.offsetHeight
+			: 0;
+	}
+
+	const FOCUSABLE =
+		'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+	function moveFocusBeforeHide( el ) {
+		if ( ! el.contains( el.ownerDocument.activeElement ) ) {
+			return;
+		}
+		const nodes = document.querySelectorAll( FOCUSABLE );
+		let next = null;
+		for ( let i = 0; i < nodes.length; i++ ) {
+			const node = nodes[ i ];
+			if (
+				! el.contains( node ) &&
+				node.getClientRects().length &&
+				// eslint-disable-next-line no-bitwise
+				el.compareDocumentPosition( node ) &
+					window.Node.DOCUMENT_POSITION_FOLLOWING
+			) {
+				next = node;
+				break;
+			}
+		}
+		const target =
+			next ||
+			el.parentElement?.closest(
+				'main,[role="main"],nav,header,footer,section,article'
+			) ||
+			document.querySelector( 'main,[role="main"]' ) ||
+			document.body;
+		if ( target && ! el.contains( target ) ) {
+			if ( ! next && ! target.hasAttribute( 'tabindex' ) ) {
+				target.setAttribute( 'tabindex', '-1' );
+			}
+			target.focus( { preventScroll: true } );
+		}
+	}
 
 	// Respect the visitor's reduced-motion preference page-wide.
 	const prefersReducedMotion =
@@ -57,7 +94,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			if (
 				! block ||
 				block === document.body ||
-				block === document.documentElement
+				block === document.documentElement ||
+				block === marker ||
+				block.contains( marker ) ||
+				block.classList.contains( 'wpwing-sticky-target' )
 			) {
 				return;
 			}
@@ -234,10 +274,25 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			}
 		}
 
-		// Top-sticky uses topSpace + optional admin bar. Bottom-sticky ignores admin bar.
-		const offset = isBottomSticky
-			? 0
-			: topSpace + ( checkForAdmin ? adminBarHeight : 0 );
+		function getOffset() {
+			return isBottomSticky
+				? 0
+				: topSpace + ( checkForAdmin ? getAdminBarHeight() : 0 );
+		}
+
+		let currentOffset = getOffset();
+
+		function syncStickyTop() {
+			const nextOffset = getOffset();
+			if ( ! isBottomSticky && nextOffset !== currentOffset ) {
+				currentOffset = nextOffset;
+				block.style.setProperty(
+					'--sticky-top',
+					`${ currentOffset }px`
+				);
+			}
+			return currentOffset;
+		}
 
 		// Feature 9: active when viewport is within the enabled range.
 		function isActive() {
@@ -251,28 +306,23 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			return true;
 		}
 
+		let savedStyles = null;
+
+		function setStyle( prop, val ) {
+			if ( savedStyles && ! ( prop in savedStyles ) ) {
+				savedStyles[ prop ] = block.style[ prop ];
+			}
+			block.style[ prop ] = val;
+		}
+
 		function clearStickyStyles() {
-			block.style.width = '';
-			block.style.minWidth = '';
-			block.style.maxWidth = '';
-			block.style.left = '';
-			block.style.right = '';
-			block.style.bottom = '';
-			block.style.backgroundColor = '';
-			block.style.boxShadow = '';
-			block.style.paddingTop = '';
-			block.style.paddingBottom = '';
-			block.style.paddingLeft = '';
-			block.style.paddingRight = '';
-			block.style.borderStyle = '';
-			block.style.borderWidth = '';
-			block.style.borderColor = '';
-			block.style.borderRadius = '';
-			block.style.color = '';
-			block.style.transition = '';
-			block.style.transform = '';
-			block.style.transformOrigin = '';
-			block.style.opacity = '';
+			if ( ! savedStyles ) {
+				return;
+			}
+			Object.keys( savedStyles ).forEach( ( prop ) => {
+				block.style[ prop ] = savedStyles[ prop ];
+			} );
+			savedStyles = null;
 		}
 
 		// --- Container mode: CSS position:sticky confines the block to its parent,
@@ -287,7 +337,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					`${ bottomSpace }px`
 				);
 			} else {
-				block.style.setProperty( '--sticky-top', `${ offset }px` );
+				block.style.setProperty(
+					'--sticky-top',
+					`${ currentOffset }px`
+				);
 			}
 			block.style.setProperty( '--sticky-z-index', String( zIndex ) );
 			block.classList.add( 'is-not-sticky' );
@@ -300,50 +353,54 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			let containerDismissed = false;
 
 			function applyStuckStyles() {
+				savedStyles = {};
 				if ( stickyBg ) {
-					block.style.backgroundColor = stickyBg;
+					setStyle( 'backgroundColor', stickyBg );
 				}
 				if ( stickyShadow ) {
-					block.style.boxShadow = stickyShadow;
+					setStyle( 'boxShadow', stickyShadow );
 				}
 				if ( stickyPaddingTop ) {
-					block.style.paddingTop = `${ stickyPaddingTop }px`;
+					setStyle( 'paddingTop', `${ stickyPaddingTop }px` );
 				}
 				if ( stickyPaddingBottom ) {
-					block.style.paddingBottom = `${ stickyPaddingBottom }px`;
+					setStyle( 'paddingBottom', `${ stickyPaddingBottom }px` );
 				}
 				if ( stickyPaddingLeft ) {
-					block.style.paddingLeft = `${ stickyPaddingLeft }px`;
+					setStyle( 'paddingLeft', `${ stickyPaddingLeft }px` );
 				}
 				if ( stickyPaddingRight ) {
-					block.style.paddingRight = `${ stickyPaddingRight }px`;
+					setStyle( 'paddingRight', `${ stickyPaddingRight }px` );
 				}
 				if ( hasBorder ) {
-					block.style.borderStyle = stickyBorderStyle;
-					block.style.borderWidth = `${ stickyBorderWidth }px`;
+					setStyle( 'borderStyle', stickyBorderStyle );
+					setStyle( 'borderWidth', `${ stickyBorderWidth }px` );
 					if ( stickyBorderColor ) {
-						block.style.borderColor = stickyBorderColor;
+						setStyle( 'borderColor', stickyBorderColor );
 					}
 				}
 				if ( stickyBorderRadius ) {
-					block.style.borderRadius = `${ stickyBorderRadius }px`;
+					setStyle( 'borderRadius', `${ stickyBorderRadius }px` );
 				}
 				if ( stickyMinWidth ) {
-					block.style.minWidth = `${ stickyMinWidth }px`;
+					setStyle( 'minWidth', `${ stickyMinWidth }px` );
 				}
 				if ( stickyMaxWidth ) {
-					block.style.maxWidth = `${ stickyMaxWidth }px`;
+					setStyle( 'maxWidth', `${ stickyMaxWidth }px` );
 				}
 				if ( stickyTextColor ) {
-					block.style.color = stickyTextColor;
+					setStyle( 'color', stickyTextColor );
 				}
 				if ( hasScale ) {
-					block.style.transformOrigin = isBottomSticky
-						? 'bottom center'
-						: 'top center';
-					block.style.transform = `scale(${ scaleVal })`;
+					setStyle(
+						'transformOrigin',
+						isBottomSticky ? 'bottom center' : 'top center'
+					);
+					setStyle( 'transform', `scale(${ scaleVal })` );
 				}
-				block.style.opacity = opacityTarget;
+				if ( opacityTarget ) {
+					setStyle( 'opacity', opacityTarget );
+				}
 			}
 
 			function containerUpdate() {
@@ -351,6 +408,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					containerTicking = false;
 					return;
 				}
+				const offset = syncStickyTop();
 				// Responsive disable: drop position:sticky entirely when out of range.
 				const active = isActive();
 				block.classList.toggle( 'is-mode-container', active );
@@ -428,6 +486,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 						} catch {
 							// storage unavailable — dismissal just won't persist
 						}
+						moveFocusBeforeHide( block );
 						block.style.display = 'none';
 						block.dispatchEvent(
 							new CustomEvent( 'wpwing:dismiss', {
@@ -457,16 +516,14 @@ document.addEventListener( 'DOMContentLoaded', () => {
 			}
 		}
 
-		// divTop is the scroll position at which the block leaves its natural position.
-		// It's a `let` so the resize handler can recalculate it after layout reflows.
 		let divTop =
-			block.getBoundingClientRect().top + window.scrollY - offset;
+			block.getBoundingClientRect().top + window.scrollY - currentOffset;
 
-		// Write CSS custom properties once — scroll handler only toggles a class.
+		// Write CSS custom properties once - scroll handler only toggles a class.
 		if ( isBottomSticky ) {
 			block.style.setProperty( '--sticky-bottom', `${ bottomSpace }px` );
 		} else {
-			block.style.setProperty( '--sticky-top', `${ offset }px` );
+			block.style.setProperty( '--sticky-top', `${ currentOffset }px` );
 		}
 		block.style.setProperty( '--sticky-z-index', String( zIndex ) );
 
@@ -497,14 +554,17 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		}
 
 		function applySticky() {
-			// If an exit animation is in flight, cancel it and snap back — no re-entry
+			// If an exit animation is in flight, cancel it and snap back - no re-entry
 			// animation needed since the block never actually left the sticky position.
 			if ( exitTimer !== null ) {
 				clearTimeout( exitTimer );
 				exitTimer = null;
-				block.style.transition = '';
-				block.style.transform = hasScale ? `scale(${ scaleVal })` : '';
-				block.style.opacity = opacityTarget;
+				block.style.transition = savedStyles?.transition ?? '';
+				block.style.transform = hasScale
+					? `scale(${ scaleVal })`
+					: savedStyles?.transform ?? '';
+				block.style.opacity =
+					opacityTarget || ( savedStyles?.opacity ?? '' );
 				isSticky = true;
 				return;
 			}
@@ -527,61 +587,64 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				block.parentNode.insertBefore( spacer, block );
 			}
 
+			savedStyles = {};
+
 			// Width and horizontal position. Pin both edges instead of using 100vw so the
-			// bar spans the viewport minus the scrollbar — no horizontal overflow/shift.
+			// bar spans the viewport minus the scrollbar - no horizontal overflow/shift.
 			if ( fullWidthWhenSticky ) {
-				block.style.left = '0';
-				block.style.right = '0';
-				block.style.width = 'auto';
+				setStyle( 'left', '0' );
+				setStyle( 'right', '0' );
+				setStyle( 'width', 'auto' );
 			} else {
-				block.style.width = `${ naturalWidth }px`;
+				setStyle( 'width', `${ naturalWidth }px` );
 			}
 
 			// Anchor scaling to the stuck edge so a shrunk block stays flush with the
 			// viewport instead of pulling away and leaving a gap.
 			if ( hasScale ) {
-				block.style.transformOrigin = isBottomSticky
-					? 'bottom center'
-					: 'top center';
+				setStyle(
+					'transformOrigin',
+					isBottomSticky ? 'bottom center' : 'top center'
+				);
 			}
 
 			// Sticky-state styles.
 			if ( stickyBg ) {
-				block.style.backgroundColor = stickyBg;
+				setStyle( 'backgroundColor', stickyBg );
 			}
 			if ( stickyShadow ) {
-				block.style.boxShadow = stickyShadow;
+				setStyle( 'boxShadow', stickyShadow );
 			}
 			if ( stickyPaddingTop ) {
-				block.style.paddingTop = `${ stickyPaddingTop }px`;
+				setStyle( 'paddingTop', `${ stickyPaddingTop }px` );
 			}
 			if ( stickyPaddingBottom ) {
-				block.style.paddingBottom = `${ stickyPaddingBottom }px`;
+				setStyle( 'paddingBottom', `${ stickyPaddingBottom }px` );
 			}
 			if ( stickyPaddingLeft ) {
-				block.style.paddingLeft = `${ stickyPaddingLeft }px`;
+				setStyle( 'paddingLeft', `${ stickyPaddingLeft }px` );
 			}
 			if ( stickyPaddingRight ) {
-				block.style.paddingRight = `${ stickyPaddingRight }px`;
+				setStyle( 'paddingRight', `${ stickyPaddingRight }px` );
 			}
 			if ( hasBorder ) {
-				block.style.borderStyle = stickyBorderStyle;
-				block.style.borderWidth = `${ stickyBorderWidth }px`;
+				setStyle( 'borderStyle', stickyBorderStyle );
+				setStyle( 'borderWidth', `${ stickyBorderWidth }px` );
 				if ( stickyBorderColor ) {
-					block.style.borderColor = stickyBorderColor;
+					setStyle( 'borderColor', stickyBorderColor );
 				}
 			}
 			if ( stickyBorderRadius ) {
-				block.style.borderRadius = `${ stickyBorderRadius }px`;
+				setStyle( 'borderRadius', `${ stickyBorderRadius }px` );
 			}
 			if ( stickyMinWidth ) {
-				block.style.minWidth = `${ stickyMinWidth }px`;
+				setStyle( 'minWidth', `${ stickyMinWidth }px` );
 			}
 			if ( stickyMaxWidth ) {
-				block.style.maxWidth = `${ stickyMaxWidth }px`;
+				setStyle( 'maxWidth', `${ stickyMaxWidth }px` );
 			}
 			if ( stickyTextColor ) {
-				block.style.color = stickyTextColor;
+				setStyle( 'color', stickyTextColor );
 			}
 
 			// Add sticky class (applies position: fixed via CSS) and any extra classes.
@@ -599,7 +662,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				new CustomEvent( 'wpwing:sticky', { bubbles: true } )
 			);
 
-			// Animate entry: set initial state → force reflow → set transition → animate to rest.
+			// Animate entry: set initial state -> force reflow -> set transition -> animate to rest.
 			// Scale is composed into the same transform property as slide to avoid overriding it.
 			if ( hasTransition ) {
 				const initParts = [
@@ -607,12 +670,12 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					useSlide ? slideInitial : '',
 				].filter( Boolean );
 				if ( initParts.length ) {
-					block.style.transform = initParts.join( ' ' );
+					setStyle( 'transform', initParts.join( ' ' ) );
 				}
 				if ( useFade ) {
-					block.style.opacity = '0';
-				} else {
-					block.style.opacity = opacityTarget;
+					setStyle( 'opacity', '0' );
+				} else if ( opacityTarget ) {
+					setStyle( 'opacity', opacityTarget );
 				}
 
 				// Force layout recalculation so the browser registers the initial state.
@@ -629,22 +692,30 @@ document.addEventListener( 'DOMContentLoaded', () => {
 						`opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
 					);
 				}
-				block.style.transition = transProps.join( ', ' );
+				setStyle( 'transition', transProps.join( ', ' ) );
 
 				requestAnimationFrame( () => {
-					block.style.transform = hasScale
-						? `scale(${ scaleVal })`
-						: '';
+					setStyle(
+						'transform',
+						hasScale
+							? `scale(${ scaleVal })`
+							: savedStyles?.transform ?? ''
+					);
 					// Fade-in lands on the configured sticky opacity, not always full.
 					if ( useFade ) {
-						block.style.opacity = opacityTarget;
+						setStyle(
+							'opacity',
+							opacityTarget || ( savedStyles?.opacity ?? '' )
+						);
 					}
 				} );
 			} else {
 				if ( hasScale ) {
-					block.style.transform = `scale(${ scaleVal })`;
+					setStyle( 'transform', `scale(${ scaleVal })` );
 				}
-				block.style.opacity = opacityTarget;
+				if ( opacityTarget ) {
+					setStyle( 'opacity', opacityTarget );
+				}
 			}
 		}
 
@@ -674,19 +745,22 @@ document.addEventListener( 'DOMContentLoaded', () => {
 						`opacity ${ stickyTransitionDuration }ms ${ stickyTransitionEasing }`
 					);
 				}
-				block.style.transition = transProps.join( ', ' );
+				setStyle( 'transition', transProps.join( ', ' ) );
 
 				requestAnimationFrame( () => {
 					if ( useSlide ) {
 						// Keep scale during the slide-out so the transform doesn't snap.
-						block.style.transform = hasScale
-							? `scale(${ scaleVal }) ${ slideInitial }`
-							: slideInitial;
+						setStyle(
+							'transform',
+							hasScale
+								? `scale(${ scaleVal }) ${ slideInitial }`
+								: slideInitial
+						);
 					} else if ( hasScale ) {
-						block.style.transform = '';
+						setStyle( 'transform', savedStyles?.transform ?? '' );
 					}
 					if ( useFade ) {
-						block.style.opacity = '0';
+						setStyle( 'opacity', '0' );
 					}
 				} );
 
@@ -774,7 +848,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					}
 				} else {
 					const stopTop = stopEl.getBoundingClientRect().top;
-					if ( stopTop <= offset + block.offsetHeight ) {
+					if ( stopTop <= currentOffset + block.offsetHeight ) {
 						stopReached = true;
 					}
 				}
@@ -804,13 +878,18 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		}
 
 		function onResize() {
-			// Recalculate the trigger position after layout reflows (images loading,
-			// accordion expand, font swap, etc.) — only valid when block is in flow.
-			// exitTimer being set means the block is still position:fixed mid-animation,
-			// so getBoundingClientRect() would return the fixed position, not the natural one.
+			const offset = syncStickyTop();
 			if ( ! isSticky && exitTimer === null ) {
 				divTop =
 					block.getBoundingClientRect().top + window.scrollY - offset;
+			} else if ( isSticky && spacer ) {
+				divTop =
+					spacer.getBoundingClientRect().top +
+					window.scrollY -
+					offset;
+				if ( ! fullWidthWhenSticky ) {
+					block.style.width = `${ spacer.offsetWidth }px`;
+				}
 			}
 			onScroll();
 		}
@@ -831,8 +910,9 @@ document.addEventListener( 'DOMContentLoaded', () => {
 								  )
 						);
 					} catch {
-						// storage unavailable — dismissal just won't persist
+						// storage unavailable - dismissal just won't persist
 					}
+					moveFocusBeforeHide( block );
 					if ( spacer ) {
 						spacer.remove();
 						spacer = null;
