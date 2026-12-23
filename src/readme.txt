@@ -142,6 +142,7 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 6. The Floating CTA preset stuck in the corner of the viewport, widened to a minimum sticky width.
 7. The Cookie Notice Bar preset stuck at the bottom of the viewport with a dismiss button.
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
+9. Universal Global Sticky Rules (WPWing -> Sticky Block) for Classic Themes, Page Builders, WooCommerce, and FSE, plus the [wpwing_sticky] shortcode reference.
 
 == Changelog ==
 
