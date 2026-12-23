@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<link rel="stylesheet" href="../../src/assets/public/style-index.css">
+	<style>
+		body { margin: 0; }
+		.top-banner { height: 180px; background: #f4f4f4; }
+		#masthead { height: 64px; width: 960px; margin: 0 auto; background: #e8eef5; }
+		.site-header-primary-section { height: 48px; width: 960px; margin: 40px auto 0; background: #dbeafe; }
+		.shortcode-bar { height: 50px; background: #fef3c7; }
+		.page-content { height: 2600px; }
+	</style>
+</head>
+<body>
+	<div class="top-banner">Announcement</div>
+	<header id="masthead">Classic Theme Masthead</header>
+	<nav class="site-header-primary-section">Astra Primary Nav</nav>
+
+	<main class="page-content">
+		<!-- Shortcode wrapper mode: [wpwing_sticky position="bottom" offset="16" z_index="250" sticky_bg="#111827"] -->
+		<div
+			id="shortcode-wrapper"
+			class="wp-block-wpwing-sticky-block shortcode-bar"
+			data-top-space="0"
+			data-check-for-admin="true"
+			data-z-index="250"
+			data-scroll-direction="always"
+			data-sticky-position="bottom"
+			data-bottom-space="16"
+			data-sticky-bg="#111827"
+		>Floating Promo Bar</div>
+
+		<!-- Shortcode selector mode with scroll_direction="down" -->
+		<div
+			id="shortcode-selector-marker"
+			class="wp-block-wpwing-sticky-block"
+			data-top-space="80"
+			data-check-for-admin="true"
+			data-z-index="150"
+			data-scroll-direction="down"
+			data-selector-mode="true"
+			data-target-selector=".site-header-primary-section"
+		></div>
+	</main>
+
+	<!-- Global Sticky Rule marker printed in wp_footer -->
+	<div
+		id="global-rule-marker"
+		class="wp-block-wpwing-sticky-block"
+		data-top-space="12"
+		data-check-for-admin="true"
+		data-z-index="999"
+		data-scroll-direction="always"
+		data-selector-mode="true"
+		data-target-selector="#masthead"
+		data-full-width-when-sticky="true"
+		data-sticky-bg="#ffffff"
+		data-sticky-shadow="md"
+	></div>
+
+	<script src="../../src/assets/public/frontend.js"></script>
+</body>
+</html>

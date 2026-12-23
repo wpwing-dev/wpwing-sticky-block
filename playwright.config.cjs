@@ -11,6 +11,7 @@ module.exports = defineConfig( {
 				'**/sticky-behavior.spec.js',
 				'**/template-part.spec.js',
 				'**/selector-mode.spec.js',
+				'**/universal-sticky.spec.js',
 			],
 			use: {
 				browserName: 'chromium',

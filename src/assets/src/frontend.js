@@ -541,6 +541,7 @@ document.addEventListener( 'DOMContentLoaded', () => {
 		let revealReady = revealMode !== 'delay' || revealDelay === 0;
 		let ticking = false;
 		let lastScrollY = window.scrollY;
+		let lastDirection = '';
 		// Timer ID for the exit animation cleanup; non-null while an exit is in flight.
 		let exitTimer = null;
 		// Placeholder that holds the block's natural space while it is position:fixed.
@@ -819,8 +820,10 @@ document.addEventListener( 'DOMContentLoaded', () => {
 				return;
 			}
 			const scrollY = window.scrollY;
-			const scrollingUp = scrollY < lastScrollY;
-			lastScrollY = scrollY;
+			if ( scrollY !== lastScrollY ) {
+				lastDirection = scrollY < lastScrollY ? 'up' : 'down';
+				lastScrollY = scrollY;
+			}
 
 			// max() so the offset can only delay sticking, never fire while the
 			// block is still in view above its natural position.
@@ -831,7 +834,11 @@ document.addEventListener( 'DOMContentLoaded', () => {
 					? ( pageScrollHeight * scrollTriggerPercent ) / 100
 					: scrollTriggerOffset;
 			const belowTrigger = scrollY >= Math.max( divTop, scrollTrigger );
-			const directionOk = scrollDirection === 'always' || scrollingUp;
+			const directionOk =
+				scrollDirection === 'always' ||
+				( scrollDirection === 'down'
+					? lastDirection === 'down'
+					: lastDirection === 'up' );
 
 			// Check stopEl regardless of isSticky to prevent a one-frame flicker
 			// where applySticky() fires before the stop condition is evaluated.
