@@ -1,28 +1,36 @@
-=== Sticky Header & Floating Bar Block by WPWing ===
+=== Sticky Header, Menu & Floating Bar Block - WPWing ===
 
 Contributors:      wpwing, voboghure
-Tags:              sticky, sticky header, sticky block, floating, cookie bar
+Tags:              sticky, sticky header, sticky menu, floating bar, sticky block
 Requires at least: 5.8
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        2.17.1
+Stable tag:        2.18.0
 License:           GPL-3.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-3.0.html
 
-Sticky headers, floating CTAs, and cookie bars for Gutenberg. Fix any block to the viewport as visitors scroll — lightweight with zero dependencies.
+Sticky headers, menus, and floating bars for Classic themes, Page Builders, Gutenberg, and FSE. Zero dependencies, under 4 KB.
 
 == Description ==
 
-[Try the Live Demo](https://playground.wordpress.net/?plugin=wpwing-sticky-block) — test all four presets in WordPress Playground directly in your browser with zero setup.
+[Try the Live Demo](https://playground.wordpress.net/?plugin=wpwing-sticky-block) - test all four presets in WordPress Playground directly in your browser with zero setup.
 
-**Why not core `position: sticky`?** Core's sticky position only keeps a block pinned while its parent container is on screen, and it cannot hide, reveal, dismiss, or restyle a block as the visitor scrolls. This block uses `position: fixed` with scroll detection, so a header, cookie bar, or call-to-action stays in view in any layout - with an offset, a reveal trigger, sticky-state styles, and a dismiss button.
+**Works everywhere in WordPress** - **Classic Themes** (Astra, GeneratePress, Storefront, Kadence, OceanWP), **Page Builders** (Elementor, Divi), **Gutenberg**, and **Full Site Editing (FSE)**. Make any existing site header, navigation menu, announcement bar, or custom container follow visitors as they scroll without writing a line of JavaScript.
 
-**Sticky Header & Floating Bar Block** is a container block that sticks to the top or bottom of the page once the visitor scrolls past it. Drop any blocks inside — a navigation menu, a call-to-action, a contact button, a sidebar widget — and they will follow the reader down the page.
+**Why not core `position: sticky`?** Core's sticky position only keeps a block pinned while its parent container is on screen, and it cannot hide, reveal, dismiss, or restyle an element as the visitor scrolls. This plugin uses `position: fixed` with scroll detection, so a header, menu, cookie bar, or call-to-action stays in view in any layout - with an offset, a reveal trigger, sticky-state styles, and a dismiss button.
 
-Unlike CSS `position: sticky`, which only works within its parent scroll container, the block works reliably in any layout. And when confinement is exactly what you want - a sidebar that follows the reader but stops at the end of its section - switch the block to the "Within parent container" mode.
+**Three flexible ways to stick anything:**
+
+1. **Universal Sitewide Sticky Rules (`WPWing -> Sticky Block`)** - stick your existing theme header or navigation menu across the entire site, Front Page, Posts, Pages, or WooCommerce pages using 1-click theme selector presets (`#masthead`, `header.site-header`, `.wp-block-template-part`, `.site-header-primary-section`, `#site-header`). Zero-overhead conditional loading outputs 0 bytes and loads no scripts on pages where no enabled rule matches.
+2. **Classic Editor & Page Builder Shortcode (`[wpwing_sticky]`)** - wrap any content (`[wpwing_sticky]...[/wpwing_sticky]`) or target an existing DOM element (`[wpwing_sticky selector="#masthead"]`) in Elementor, Divi, Classic Editor, or widgets. Frontend assets load only on pages where the shortcode is used.
+3. **Gutenberg & Full Site Editing (FSE) Block** - drop any blocks inside the Sticky Block container (a Navigation menu, Button, Group, or Widget) or use per-block Selector Mode in posts, pages, and Site Editor template parts.
+
+Unlike CSS `position: sticky`, which only works within its parent scroll container, the plugin works reliably in any layout. And when confinement is exactly what you want - a sidebar that follows the reader but stops at the end of its section - switch the block to the "Within parent container" mode.
 
 = Key Features =
 
+* **Universal Sitewide Sticky Rules (`WPWing -> Sticky Block`)** - configure one or more sitewide sticky elements for Classic Themes (Astra, GeneratePress, Storefront, Kadence), Page Builders (Elementor, Divi), and FSE themes with 1-click selector presets, page scope rules (Entire Site, Front Page, Posts, Pages, WooCommerce), and zero-overhead conditional loading.
+* **Classic Editor & Page Builder Shortcode (`[wpwing_sticky]`)** - stick wrapped content or target any CSS selector in Classic Editor, Elementor, Divi, or widgets, loading the < 4 KB frontend script only when present.
 * **Selector Mode (stick any existing element)** - target a theme header, navigation bar, or any existing DOM element using a CSS selector (for example `header.site-header` or `#masthead`) with the full sticky style, offset, breakpoint, and trigger set.
 * **Ready-made patterns** — insert a Sticky Nav Bar, Cookie Notice Bar, Floating CTA, or Back to Top button pre-configured with sensible defaults, right from the block inserter.
 * **Translations** — the editor UI is available in Spanish, French, and German, with more locales welcome via translate.wordpress.org.
@@ -80,6 +88,18 @@ Unlike CSS `position: sticky`, which only works within its parent scroll contain
 
 == Frequently Asked Questions ==
 
+= Does this work with Classic Themes (Astra, GeneratePress, Storefront, Kadence) and Page Builders (Elementor, Divi)? =
+
+Yes. Go to **WPWing -> Sticky Block** in your WordPress admin to add a Global Sticky Rule targeting your theme's header or navigation menu (1-click presets for `#masthead`, `header.site-header`, `.wp-block-template-part`, `.site-header-primary-section`, and `#site-header` are built in). You can also use the `[wpwing_sticky]` shortcode inside Classic Editor, Elementor, or Divi.
+
+= How does the `[wpwing_sticky]` shortcode work? =
+
+Wrap any content with `[wpwing_sticky position="top" offset="0" z_index="100" full_width="true" sticky_bg="#ffffff" sticky_shadow="md"]Your content[/wpwing_sticky]`, or target an existing element with `[wpwing_sticky selector="#masthead" z_index="999" full_width="true"]`. Frontend assets are enqueued conditionally only on pages where the shortcode renders.
+
+= Does it slow down pages where no sticky element is active? =
+
+No. Global Sticky Rules use zero-overhead conditional loading: if no enabled rule matches the current page's scope (Entire Site, Front Page, Posts, Pages, or WooCommerce), the plugin outputs 0 bytes and does not enqueue `frontend.js` or `style-index.css`. When active, the vanilla JS engine is under 4 KB gzipped with zero dependencies.
+
 = Can I stick my existing theme header without rebuilding it inside the block? =
 
 Yes. Enable **Stick an existing element (Selector Mode)** in the Sticky Options sidebar and enter a CSS selector for your theme header (for example `header.site-header`, `#masthead`, or `.site-navigation`). The block hides itself on the frontend and applies all of your sticky settings directly to the matched element. If the selector matches nothing on a page, it degrades safely with no console errors.
@@ -124,6 +144,14 @@ It should not conflict, but if both your theme and the plugin apply `position: f
 8. Two independent sticky blocks - top and bottom - active on the same page, each with its own trigger and styles.
 
 == Changelog ==
+
+= 2.18.0 - 23/12/2026 =
+* New: Universal Sitewide Sticky Rules (`WPWing -> Sticky Block`) - stick any theme header, navigation menu, or element across Classic Themes (Astra, GeneratePress, Storefront, Kadence), Page Builders (Elementor, Divi), Gutenberg, and Full Site Editing (FSE) with 1-click theme selector presets (`#masthead`, `header.site-header`, `.wp-block-template-part`, `.site-header-primary-section`, `#site-header`) and display scopes (Entire Site, Front Page, Posts, Pages, WooCommerce).
+* New: Classic Editor & Page Builder shortcode (`[wpwing_sticky]`) supporting both content wrapping and CSS selector mode with conditional asset loading.
+* Improvement: Zero-overhead conditional frontend rendering - outputs 0 bytes and loads no scripts or styles on pages where no enabled global rule matches.
+* Improvement: Added scroll-down sticky direction support (`scroll_direction="down"`) alongside always and scroll-up modes.
+* Improvement: Renamed plugin to "Sticky Header, Menu & Floating Bar Block - WPWing" to reflect universal Classic Theme, Page Builder, Gutenberg, and FSE support (slug and existing blocks remain unchanged).
+* Improvement: Added cleanup of `wpwing_sticky_block_global_rules` option on plugin uninstall.
 
 = 2.17.1 - 16/12/2026 =
 * Security: Added direct-access guard (`ABSPATH` check), restricted review prompt visibility and dismissal to `manage_options`, and gated debug review reset helpers behind `WP_DEBUG`.

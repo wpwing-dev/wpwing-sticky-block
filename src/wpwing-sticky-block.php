@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Plugin Name:       Sticky Header & Floating Bar Block by WPWing
- * Description:       Sticky header, floating bar and cookie notice block for Gutenberg — make any content follow your visitors as they scroll.
- * Version:           2.17.1
+ * Plugin Name:       Sticky Header, Menu & Floating Bar Block - WPWing
+ * Description:       Sticky header, navigation menu, and floating bar for Classic themes, Page Builders, Gutenberg, and FSE - make any element stick as visitors scroll.
+ * Version:           2.18.0
  * Requires at least: 5.8
  * Tested up to:      7.2
  * Requires PHP:      7.4
@@ -20,6 +20,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/includes/global-rules.php';
+require_once __DIR__ . '/includes/shortcode.php';
+require_once __DIR__ . '/includes/admin-menu.php';
 
 if ( ! function_exists( 'wpwing_sticky_block_init' ) ) {
 	function wpwing_sticky_block_init(): void {
@@ -135,6 +139,9 @@ if ( ! function_exists( 'wpwing_sticky_block_rest_reset_review' ) ) {
 if ( ! function_exists( 'wpwing_sticky_block_action_links' ) ) {
 	function wpwing_sticky_block_action_links( array $links ): array {
 		$custom_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=wpwing-sticky-block' ) ) . '">'
+				. esc_html__( 'Settings', 'wpwing-sticky-block' )
+				. '</a>',
 			'<a href="https://playground.wordpress.net/?plugin=wpwing-sticky-block" target="_blank" rel="noopener noreferrer">'
 				. esc_html__( 'Live Demo', 'wpwing-sticky-block' )
 				. '</a>',
